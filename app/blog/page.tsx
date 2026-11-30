@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import SiteHeader from '@/components/site-header';
+import SiteFooter from '@/components/site-footer';
+import '../legal.css';
+
+export const metadata: Metadata = {
+  title: 'TripSignal Blog',
+  description: 'Notes from TripSignal on flight prices, fare alerts, and booking smarter.',
+};
+
+const posts = [
+  {
+    href: '/blog/why-flight-prices-change',
+    title: 'Why flight prices change every day',
+    description: 'The same seat can cost three different prices in a week. Here\u2019s what\u2019s moving it \u2014 and what you can actually do about it.',
+    date: 'November 30, 2026',
+  },
+  {
+    href: '/blog/when-your-fare-alert-fires',
+    title: 'What to do when your fare alert fires',
+    description: 'Your alert just fired and the fare is under your target. Here\u2019s how to turn that email into a booked ticket \u2014 fast.',
+    date: 'November 30, 2026',
+  },
+];
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'TripSignal Blog',
+  description: 'Notes from TripSignal on flight prices, fare alerts, and booking smarter.',
+};
+
+export default function BlogPage() {
+  return (
+    <main className="legal-page">
+      <SiteHeader />
+      <article className="legal-content shell">
+        <header className="legal-heading">
+          <p className="section-kicker">TripSignal</p>
+          <h1>Blog</h1>
+          <p>Notes on flight prices, fare alerts, and booking smarter. No hype \u2014 just what works.</p>
+        </header>
+        <div className="legal-body">
+          {posts.map((post) => (
+            <section key={post.href}>
+              <h2><a href={post.href}>{post.title}</a></h2>
+              <p style={{ color: 'var(--muted)', fontSize: 13 }}>{post.date}</p>
+              <p>{post.description}</p>
+            </section>
+          ))}
+          <p style={{ marginTop: 48 }}>
+            Questions? <a href="/faq">Read the FAQ</a> or <a href="/contact">contact us</a>.
+          </p>
+        </div>
+      </article>
+      <SiteFooter />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
+    </main>
+  );
+}

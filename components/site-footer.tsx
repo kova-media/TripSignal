@@ -18,6 +18,7 @@ export default function SiteFooter({ className = '' }: { className?: string }) {
         <a href="/anywhere">Anywhere</a>
         <a href="/lounges">Lounges</a>
         <a href="/guides">Guides</a>
+        <a href="/blog">Blog</a>
         <a href="/faq">FAQ</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>

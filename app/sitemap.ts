@@ -88,6 +88,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${base}/blog`,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/blog/why-flight-prices-change`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/blog/when-your-fare-alert-fires`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${base}/deals`,
       changeFrequency: 'daily',
       priority: 0.7,
