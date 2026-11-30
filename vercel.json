@@ -11,6 +11,10 @@
     {
       "path": "/api/cron/alerts",
       "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/cron/seed-routes",
+      "schedule": "0 13 * * *"
     }
   ],
   "buildCommand": "npm run build"
