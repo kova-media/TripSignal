@@ -77,12 +77,14 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
         </header>
         <div className="legal-body">
           <form className="deal-filters" method="get" action="/deals">
-            <label>From
-              <select name="origin" defaultValue={origin ?? ''}>
-                <option value="">Any origin</option>
-                {origins.map((code) => <option key={code} value={code}>{code}</option>)}
-              </select>
-            </label>
+            {origins.length > 1 ? (
+              <label>From
+                <select name="origin" defaultValue={origin ?? ''}>
+                  <option value="">Any origin</option>
+                  {origins.map((code) => <option key={code} value={code}>{code}</option>)}
+                </select>
+              </label>
+            ) : null}
             <label>Cabin
               <select name="cabin" defaultValue={cabin ?? ''}>
                 <option value="">Any cabin</option>
