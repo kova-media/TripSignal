@@ -3,6 +3,7 @@ import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import { getDeals, getRecentDeals, getDealOrigins, type Deal } from '@/lib/deals';
+import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
 
 export const metadata: Metadata = {
@@ -31,6 +32,10 @@ function tripLabel(tripType: string | null) {
   return 'Round trip';
 }
 
+function dealKey(deal: Deal) {
+  return `${deal.origin}-${deal.destination}-${deal.cabin}-${deal.tripType}`;
+}
+
 function priceLabel(value: number) {
   return `$${Math.round(value).toLocaleString()}`;
 }
@@ -52,6 +57,15 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
     recentDeals = [];
     origins = [];
   }
+
+  // Destination weather for the cards on show — fetched in parallel, and
+  // a missing forecast just omits the line instead of breaking the page.
+  const shownDeals = deals.length ? deals : recentDeals;
+  const weatherByKey = new Map<string, DestinationWeather>();
+  await Promise.all(shownDeals.map(async (deal) => {
+    const weather = await getDestinationWeather(deal.destinationMode ?? '', deal.destination);
+    if (weather) weatherByKey.set(dealKey(deal), weather);
+  }));
 
   const dealsJsonLd = {
     '@context': 'https://schema.org',
@@ -103,18 +117,18 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                 </>
               )}
               <div className="deal-list">
-                {(deals.length ? deals : recentDeals).map((deal) => (
-                  <article className="deal-card" key={`${deal.origin}-${deal.destination}-${deal.cabin}-${deal.tripType}`}>
+                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); return (
+                  <article className="deal-card" key={dealKey(deal)}>
                     <div className="deal-route">
                       <strong>{deal.origin} → {destinationLabel(deal)}</strong>
-                      <small>{cabinLabel(deal.cabin)} · {tripLabel(deal.tripType)} · spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</small>
+                      <small>{cabinLabel(deal.cabin)} · {tripLabel(deal.tripType)} · spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
                     </div>
                     <div className="deal-drop">
                       <strong>−{deal.dropPercent}%</strong>
                       <small>{priceLabel(deal.latestPrice)} <s>{priceLabel(deal.previousPrice)}</s></small>
                     </div>
                   </article>
-                ))}
+                ); })}
               </div>
             </>
           ) : (

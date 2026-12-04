@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
 import './brand.css';
 import './tech.css';
@@ -70,7 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: driveScript }}
         />
       </head>
-      <body><script dangerouslySetInnerHTML={{ __html: themeScript }} />{children}</body>
+      <body><script dangerouslySetInnerHTML={{ __html: themeScript }} />{children}<Analytics /></body>
     </html>
   );
 }
