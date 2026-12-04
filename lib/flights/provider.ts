@@ -1,4 +1,5 @@
-import { createQuery, getFlights, Passengers, type Flights } from 'fast-flights-ts';
+import { createQuery, getFlights, Passengers, type Flights, type Query } from 'fast-flights-ts';
+import { ScrapingAntIntegration } from './scrapingant';
 import type { FlightOffer, FlightProvider, FlightSearchCriteria, FlightSegment } from './types';
 import { getAirportsForCountry } from './country-airports';
 
@@ -90,6 +91,23 @@ function itineraryToOffer(result: Flights, origin: string, destination: string, 
   } satisfies FlightOffer;
 }
 
+// ScrapingAnt (free tier) sits in front of the scraper when
+// SCRAPINGANT_API_KEY is set: the Google Flights HTML fetch exits from
+// ScrapingAnt's IPs instead of Vercel's shared egress IPs. If the
+// ScrapingAnt fetch fails, fall back to the direct RPC fetch (the old
+// behavior) instead of failing the check.
+async function getFlightsWithFallback(query: Query) {
+  const apiKey = process.env.SCRAPINGANT_API_KEY;
+  const baseOpts = { timeout: 15000, maxRetries: 2, retryDelay: 1500 };
+  if (!apiKey) return getFlights(query, baseOpts);
+  try {
+    return await getFlights(query, { ...baseOpts, integration: new ScrapingAntIntegration(apiKey) });
+  } catch (error) {
+    console.warn('TripSignal ScrapingAnt fetch failed, falling back to direct Google Flights fetch:', error instanceof Error ? error.message : error);
+    return getFlights(query, baseOpts);
+  }
+}
+
 async function searchOne(origin: string, destination: string, departureDate: string, returnDate: string, criteria: FlightSearchCriteria): Promise<FlightOffer[]> {
   const flights = [{
     date: departureDate,
@@ -119,7 +137,7 @@ async function searchOne(origin: string, destination: string, departureDate: str
   const maxAttempts = 4; // first try + up to 3 retries when Google rate-limits
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     try {
-      const results = await getFlights(query, { timeout: 15000, maxRetries: 2, retryDelay: 1500 });
+      const results = await getFlightsWithFallback(query);
       return results
         .filter((result) => Number.isFinite(result.price) && result.price > 0)
         .filter((result) => criteria.airlines.length === 0 || result.airlines.some((airline) => criteria.airlines.includes(airline)))
