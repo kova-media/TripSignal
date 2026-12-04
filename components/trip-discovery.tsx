@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import TripExtras from '@/components/trip-extras';
+import DestinationWeather from '@/components/destination-weather';
 import type { AffiliateContext } from '@/lib/affiliates';
 
 const DiscoveryMap = dynamic(() => import('@/components/discovery-map'), {
@@ -242,7 +243,12 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
         </div>
         <DiscoveryMap originCoordinates={originCoordinates} destinationCoordinates={destinationCoordinates} />
       </div>
-      {typedDestination ? <TripExtras context={affiliateContext} /> : null}
+      {typedDestination ? (
+        <>
+          <DestinationWeather code={typedDestination} />
+          <TripExtras context={affiliateContext} />
+        </>
+      ) : null}
     </section>
   );
 }

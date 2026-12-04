@@ -4,6 +4,7 @@ import { FormEvent, useState } from 'react';
 import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import DestinationWeather from '@/components/destination-weather';
 
 const REGIONS = [
   'Europe',
@@ -157,6 +158,7 @@ export default function AnywherePage() {
                         {formatDate(result.offer.departureDate)} → {formatDate(result.offer.returnDate)}
                         {' · '}{result.offer.stops === 0 ? 'Nonstop' : `${result.offer.stops} stop${result.offer.stops === 1 ? '' : 's'}`}
                       </small>
+                      <DestinationWeather code={result.destination} />
                       <a className="text-link" href="/alerts">Watch this fare</a>
                     </article>
                   ))}
