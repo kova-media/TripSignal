@@ -31,6 +31,12 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
   const [tripType, setTripType] = useState<TripType>('round-trip');
   const [controlsHost, setControlsHost] = useState<HTMLElement | null>(null);
 
+  // Prefill the flight type from a deal link (?trip=one-way).
+  useEffect(() => {
+    const trip = new URLSearchParams(window.location.search).get('trip');
+    if (trip === 'one-way' || trip === 'round-trip') setTripType(trip);
+  }, []);
+
   useEffect(() => {
     if (!accountEmail) return;
     const syncAccountEmail = () => {

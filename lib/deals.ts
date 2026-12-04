@@ -10,7 +10,38 @@ export type Deal = {
   previousPrice: number;
   dropPercent: number;
   observedAt: string;
+  // True when this price is the cheapest the route (origin → destination,
+  // same cabin + trip type) has been in the last 30 days, on at least
+  // 3 observations — so a single sighting can't claim the badge.
+  lowest30d: boolean;
 };
+
+function routeKey(d: { origin: string; destinationMode: string | null; destination: string; tripType: string | null; cabin: string | null }) {
+  return [d.origin, d.destinationMode ?? '', d.destination, d.tripType ?? '', d.cabin ?? ''].join('|');
+}
+
+// Cheapest observed fare per route over the last 30 days, with how many
+// observations back it — the "lowest in 30 days" badge on deal cards.
+async function getLowest30dByRoute(): Promise<Map<string, { min: number; count: number }>> {
+  const result = await getDb().query<{ origin: string; destinationMode: string | null; destination: string; tripType: string | null; cabin: string | null; min: number; count: number }>(`
+    select origin, destination_mode as "destinationMode", destination, trip_type as "tripType", cabin,
+           min(price)::float as min, count(*)::int as count
+    from fare_observations
+    where origin is not null and destination is not null
+      and observed_at > now() - interval '30 days'
+    group by origin, destination_mode, destination, trip_type, cabin
+  `);
+  const map = new Map<string, { min: number; count: number }>();
+  for (const row of result.rows) map.set(routeKey(row), { min: row.min, count: row.count });
+  return map;
+}
+
+function withLowest30d(deals: Deal[], lowest: Map<string, { min: number; count: number }>): Deal[] {
+  return deals.map((deal) => {
+    const low = lowest.get(routeKey(deal));
+    return { ...deal, lowest30d: !!low && low.count >= 3 && deal.latestPrice <= low.min };
+  });
+}
 
 function dealsSql() {
   return `
@@ -60,16 +91,22 @@ const DEALS_SQL = dealsSql();
 
 export async function getDeals(filters?: { origin?: string; cabin?: string }): Promise<Deal[]> {
   await ensureSchema();
-  const result = await getDb().query<Deal>(DEALS_SQL, [filters?.origin ?? null, filters?.cabin ?? null, 7]);
-  return result.rows;
+  const [result, lowest] = await Promise.all([
+    getDb().query<Deal>(DEALS_SQL, [filters?.origin ?? null, filters?.cabin ?? null, 7]),
+    getLowest30dByRoute(),
+  ]);
+  return withLowest30d(result.rows, lowest);
 }
 
 // Latest drops seen in the last 30 days, shown only when nothing dropped
 // in the last 7 — so the page has something real instead of an empty state.
 export async function getRecentDeals(filters?: { origin?: string; cabin?: string }): Promise<Deal[]> {
   await ensureSchema();
-  const result = await getDb().query<Deal>(DEALS_SQL, [filters?.origin ?? null, filters?.cabin ?? null, 30]);
-  return result.rows;
+  const [result, lowest] = await Promise.all([
+    getDb().query<Deal>(DEALS_SQL, [filters?.origin ?? null, filters?.cabin ?? null, 30]),
+    getLowest30dByRoute(),
+  ]);
+  return withLowest30d(result.rows, lowest);
 }
 
 // Origins with a deal in the last 30 days, plus origins with any recent

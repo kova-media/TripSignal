@@ -183,6 +183,42 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
     return () => window.removeEventListener('tripsignal:destination-change', handleDestinationChange);
   }, []);
 
+  // Prefill from a deal link (/alerts?origin=MCI&destination=ORD&price=257&cabin=economy&trip=round-trip).
+  // The form ignored URL details until now; this reads them once on mount
+  // and fills the fields, then nudges the fare preview to refresh.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const originParam = (params.get('origin') ?? '').toUpperCase();
+    const destinationParam = (params.get('destination') ?? '').toUpperCase();
+    const priceParam = params.get('price') ?? '';
+    const cabinParamValue = (params.get('cabin') ?? '').toLowerCase();
+    let changed = false;
+    if (/^[A-Z]{3}$/.test(originParam)) {
+      setOrigin(originParam);
+      setOriginSearch(originParam);
+      setOriginCoordinate(airportCoordinates[originParam]);
+      changed = true;
+    }
+    if (/^[A-Z]{3}$/.test(destinationParam)) {
+      setDestinationAirport(destinationParam);
+      setDestinationSearch(destinationParam);
+      setTypedDestination(destinationParam);
+      setDestinationCoordinate(airportCoordinates[destinationParam]);
+      changed = true;
+    }
+    if (/^\d+$/.test(priceParam)) { setBudget(priceParam); changed = true; }
+    const cabinMatch = cabinOptions.find((item) => cabinParam(item) === cabinParamValue);
+    if (cabinMatch) { setCabin(cabinMatch); changed = true; }
+    if (!changed) return;
+    const timer = window.setTimeout(() => {
+      for (const id of ['airport-from', 'airport-destination', 'discovery-budget']) {
+        const element = document.getElementById(id);
+        if (element) element.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }, 100);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // A typed code ("BCN", with no dropdown selection) never fires the
   // destination-change event, so track the destination field directly.
   // The extras section gates on this, so it appears as soon as a valid

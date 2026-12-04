@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import ShareDeal from '@/components/share-deal';
+import DealsSignup from '@/components/deals-signup';
 import { getDeals, getRecentDeals, getDealOrigins, type Deal } from '@/lib/deals';
 import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
@@ -38,6 +40,25 @@ function dealKey(deal: Deal) {
 
 function priceLabel(value: number) {
   return `$${Math.round(value).toLocaleString()}`;
+}
+
+// One-click watch: opens the alert form prefilled with this deal's route
+// and price. Airport deals only — country deals have no airport code to
+// prefill, so they keep the generic "Create a watch" link below.
+function watchHref(deal: Deal) {
+  if (deal.destinationMode !== 'airport' || !/^[A-Za-z]{3}$/.test(deal.destination)) return null;
+  const params = new URLSearchParams({
+    origin: deal.origin,
+    destination: deal.destination.toUpperCase(),
+    price: String(Math.round(deal.latestPrice)),
+    trip: deal.tripType === 'one-way' ? 'one-way' : 'round-trip',
+  });
+  if (deal.cabin) params.set('cabin', deal.cabin);
+  return `/alerts?${params.toString()}`;
+}
+
+function shareText(deal: Deal) {
+  return `${deal.origin} → ${destinationLabel(deal)} ${tripLabel(deal.tripType)} ${priceLabel(deal.latestPrice)} (was ${priceLabel(deal.previousPrice)}, down ${deal.dropPercent}%)`;
 }
 
 const CABINS = ['economy', 'premium_economy', 'business', 'first'];
@@ -117,11 +138,16 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                 </>
               )}
               <div className="deal-list">
-                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); return (
+                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); const watch = watchHref(deal); return (
                   <article className="deal-card" key={dealKey(deal)}>
                     <div className="deal-route">
                       <strong>{deal.origin} → {destinationLabel(deal)}</strong>
+                      {deal.lowest30d ? <span className="deal-lowest">Lowest in 30 days</span> : null}
                       <small>{cabinLabel(deal.cabin)} · {tripLabel(deal.tripType)} · spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
+                      <div className="deal-actions">
+                        {watch ? <a className="text-link" href={watch}>Watch this fare</a> : null}
+                        <ShareDeal text={shareText(deal)} />
+                      </div>
                     </div>
                     <div className="deal-drop">
                       <strong>−{deal.dropPercent}%</strong>
@@ -134,6 +160,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
           ) : (
             <p>No fresh deals right now — check back soon.</p>
           )}
+          <DealsSignup />
           <p style={{ marginTop: 48 }}>
             Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops.
           </p>
@@ -154,7 +181,19 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
         .deal-drop strong{color:#2e7d4f;font-size:24px;letter-spacing:-.02em}
         .deal-drop small{display:block;color:var(--muted);font-size:13px;margin-top:5px}
         .deal-drop s{color:var(--quiet)}
-        @media(max-width:560px){.deal-card{flex-direction:column;align-items:flex-start}.deal-drop{text-align:left}}
+        .deal-lowest{display:inline-block;margin-left:10px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;vertical-align:middle}
+        .deal-actions{display:flex;gap:14px;margin-top:8px;font-size:13px}
+        .deal-actions .text-link{font-size:13px}
+        .deal-share{padding:0}
+        .deals-signup{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+        .deals-signup label{font-weight:600;font-size:15px}
+        .deals-signup-row{display:flex;gap:10px;margin-top:12px}
+        .deals-signup-row input{flex:1;min-width:0;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:11px 12px;color:var(--ink);font:inherit;outline:none}
+        .deals-signup-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+        .deals-signup small{display:block;color:var(--muted);font-size:12px;margin-top:10px}
+        .deals-signup-error{color:#b3261e;font-size:13px;margin-top:10px}
+        .deals-signup-done{margin-top:40px;font-weight:600}
+        @media(max-width:560px){.deal-card{flex-direction:column;align-items:flex-start}.deal-drop{text-align:left}.deals-signup-row{flex-direction:column}}
       ` }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dealsJsonLd) }} />
     </main>

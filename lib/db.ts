@@ -162,6 +162,15 @@ export async function ensureSchema() {
       create index if not exists fare_observations_alert_idx on fare_observations (alert_id, observed_at asc);
       create index if not exists fare_observations_route_idx on fare_observations (origin, destination_mode, destination, trip_type, observed_at desc);
 
+      create table if not exists deal_subscribers (
+        id uuid primary key default gen_random_uuid(),
+        email text not null unique,
+        created_at timestamptz not null default now(),
+        unsubscribed_at timestamptz
+      );
+
+      create index if not exists deal_subscribers_active_idx on deal_subscribers (created_at) where unsubscribed_at is null;
+
       create table if not exists airport_lounges (
         id uuid primary key default gen_random_uuid(),
         airport text not null,
