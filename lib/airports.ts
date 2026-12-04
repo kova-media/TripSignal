@@ -12,6 +12,7 @@ export type AirportRecord = {
   iso_region: string;
   municipality: string;
   scheduled_service: string;
+  icao_code: string;
   iata_code: string;
   keywords: string;
 };
@@ -85,6 +86,7 @@ function parseAirports(csv: string): AirportRecord[] {
       iso_region: get(row, 'iso_region').trim().toUpperCase(),
       municipality: get(row, 'municipality'),
       scheduled_service: scheduled,
+      icao_code: get(row, 'icao_code').trim().toUpperCase(),
       iata_code: iata,
       keywords: get(row, 'keywords'),
     });
