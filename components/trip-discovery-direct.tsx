@@ -37,6 +37,26 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
     if (trip === 'one-way' || trip === 'round-trip') setTripType(trip);
   }, []);
 
+  // Prefill the destination field from a deal link (?destination=ORD).
+  // On this page the destination input belongs to DestinationChooser, not
+  // TripDiscovery, so the URL prefill has to set it directly — TripDiscovery
+  // state alone leaves the field empty and the fare preview never appears.
+  useEffect(() => {
+    const code = (new URLSearchParams(window.location.search).get('destination') ?? '').toUpperCase();
+    if (!/^[A-Z]{3}$/.test(code)) return;
+    const fill = () => {
+      const input = document.querySelector<HTMLInputElement>('#airport-destination');
+      if (!input) return;
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+      setter?.call(input, code);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const firstFrame = requestAnimationFrame(fill);
+    const timer = window.setTimeout(fill, 100);
+    return () => { cancelAnimationFrame(firstFrame); window.clearTimeout(timer); };
+  }, []);
+
   useEffect(() => {
     if (!accountEmail) return;
     const syncAccountEmail = () => {
