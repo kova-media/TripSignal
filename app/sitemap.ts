@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { SEED_ROUTES, EXTRA_SEED_ROUTES } from '@/lib/seed-routes';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
@@ -131,6 +132,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/deals`,
       changeFrequency: 'daily',
       priority: 0.7,
+    },
+    {
+      url: `${base}/routes`,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+    // One page per route TripSignal tracks — the price-history pages.
+    ...[...SEED_ROUTES, ...EXTRA_SEED_ROUTES].map((route) => ({
+      url: `${base}/routes/${route.origin}/${route.destination}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    })),
+    {
+      url: `${base}/cheapest-dates`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/weekend-getaways`,
+      changeFrequency: 'weekly',
+      priority: 0.6,
     },
     {
       url: `${base}/pricing`,

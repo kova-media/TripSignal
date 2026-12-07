@@ -183,6 +183,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                       <small>{cabinLabel(deal.cabin)} · {tripLabel(deal.tripType)}{dates ? ` · ${dates}` : null} · spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
                       <div className="deal-actions">
                         {watch ? <a className="text-link" href={watch}>Watch this fare</a> : null}
+                        {deal.destinationMode === 'airport' && /^[A-Za-z]{3}$/.test(deal.destination) ? <a className="text-link" href={`/routes/${deal.origin}/${deal.destination.toUpperCase()}`}>Price history</a> : null}
                         <ShareDeal text={shareText(deal)} />
                       </div>
                     </div>

@@ -1,0 +1,189 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import SiteHeader from '@/components/site-header';
+import SiteFooter from '@/components/site-footer';
+import { getRouteStats, type RouteObservation } from '@/lib/route-history';
+import { findAirportByCode } from '@/lib/airports';
+import '../../legal.css';
+
+type Params = { origin: string; destination: string };
+
+function isCode(value: string) {
+  return /^[A-Za-z]{3}$/.test(value);
+}
+
+function priceLabel(value: number | null) {
+  if (value === null) return '—';
+  return `$${Math.round(value).toLocaleString()}`;
+}
+
+function shortDate(value: string | null) {
+  if (!value) return null;
+  const d = new Date(`${value}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+function seenDate(value: string) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { origin, destination } = await params;
+  const o = origin.toUpperCase();
+  const d = destination.toUpperCase();
+  const [from, to] = await Promise.all([findAirportByCode(o).catch(() => null), findAirportByCode(d).catch(() => null)]);
+  const fromName = from?.municipality ?? o;
+  const toName = to?.municipality ?? d;
+  let latest: number | null = null;
+  try {
+    latest = (await getRouteStats(o, d)).latest?.price ?? null;
+  } catch {
+    latest = null;
+  }
+  return {
+    title: `Cheap flights from ${fromName} to ${toName} (${o} → ${d})`,
+    description: latest
+      ? `Latest fare ${fromName} to ${toName} is ${priceLabel(latest)} — see the 30-day low, average and full price history, all from fares TripSignal actually checked.`
+      : `Flight price history for ${fromName} to ${toName} — the latest fare, 30-day low and average, all from fares TripSignal actually checked.`,
+  };
+}
+
+// Price history as a plain SVG line chart — no chart library, no client
+// JS. One point per observation, oldest to newest.
+function PriceChart({ history }: { history: RouteObservation[] }) {
+  const width = 660;
+  const height = 220;
+  const padL = 46;
+  const padR = 14;
+  const padT = 16;
+  const padB = 30;
+  const times = history.map((r) => new Date(r.observedAt).getTime());
+  const prices = history.map((r) => r.price);
+  const tMin = Math.min(...times);
+  const tMax = Math.max(...times);
+  const pMin = Math.min(...prices);
+  const pMax = Math.max(...prices);
+  const yPad = Math.max((pMax - pMin) * 0.15, 5);
+  const yMin = pMin - yPad;
+  const yMax = pMax + yPad;
+  const x = (t: number) => (tMax === tMin ? width / 2 : padL + ((t - tMin) / (tMax - tMin)) * (width - padL - padR));
+  const y = (p: number) => (yMax === yMin ? height / 2 : padT + (1 - (p - yMin) / (yMax - yMin)) * (height - padT - padB));
+  const points = history.map((r) => `${x(new Date(r.observedAt).getTime()).toFixed(1)},${y(r.price).toFixed(1)}`).join(' ');
+  const first = history[0]!;
+  const last = history[history.length - 1]!;
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Price history, low ${priceLabel(pMin)}, high ${priceLabel(pMax)}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
+      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke="var(--line)" strokeWidth="1" />
+      <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} stroke="var(--line)" strokeWidth="1" />
+      <text x={padL - 8} y={y(pMax) + 4} textAnchor="end" fontSize="11" fill="var(--muted)">{priceLabel(pMax)}</text>
+      <text x={padL - 8} y={y(pMin) + 4} textAnchor="end" fontSize="11" fill="var(--muted)">{priceLabel(pMin)}</text>
+      <text x={padL} y={height - 10} fontSize="11" fill="var(--muted)">{seenDate(first.observedAt)}</text>
+      <text x={width - padR} y={height - 10} textAnchor="end" fontSize="11" fill="var(--muted)">{seenDate(last.observedAt)}</text>
+      <polyline points={points} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      {history.map((r) => (
+        <circle key={`${r.observedAt}-${r.price}`} cx={x(new Date(r.observedAt).getTime())} cy={y(r.price)} r="3" fill="var(--accent)" />
+      ))}
+    </svg>
+  );
+}
+
+export default async function RoutePage({ params }: { params: Promise<Params> }) {
+  const { origin, destination } = await params;
+  if (!isCode(origin) || !isCode(destination)) notFound();
+  const o = origin.toUpperCase();
+  const d = destination.toUpperCase();
+
+  let stats;
+  try {
+    stats = await getRouteStats(o, d);
+  } catch {
+    stats = null;
+  }
+  const [from, to] = await Promise.all([findAirportByCode(o).catch(() => null), findAirportByCode(d).catch(() => null)]);
+  const fromName = from?.municipality ? `${from.municipality} (${o})` : o;
+  const toName = to?.municipality ? `${to.municipality} (${d})` : d;
+  const latest = stats?.latest ?? null;
+
+  const watchParams = new URLSearchParams({ origin: o, destination: d, trip: 'round-trip', cabin: 'economy' });
+  if (latest) watchParams.set('price', String(Math.round(latest.price)));
+  const watchHref = `/alerts?${watchParams.toString()}`;
+
+  let verdict: string | null = null;
+  if (latest && stats) {
+    if (stats.low30d !== null && latest.price <= stats.low30d) verdict = `Lowest we've seen in 30 days — a good time to book this route.`;
+    else if (stats.avg30d !== null && latest.price <= stats.avg30d) verdict = `Below the 30-day average of ${priceLabel(stats.avg30d)} — a decent fare for this route.`;
+    else if (stats.avg30d !== null) verdict = `Above the 30-day average of ${priceLabel(stats.avg30d)} — set a watch and we'll tell you when it drops.`;
+  }
+
+  const recent = stats ? [...stats.history].reverse().slice(0, 10) : [];
+
+  return (
+    <main className="legal-page">
+      <SiteHeader />
+      <article className="legal-content shell">
+        <header className="legal-heading">
+          <p className="section-kicker">TripSignal · Price history</p>
+          <h1>{o} → {d}</h1>
+          <p>{fromName} to {toName}, economy round trip. Every fare below is one TripSignal actually checked — no estimates, no made-up prices.</p>
+        </header>
+        <div className="legal-body">
+          {!stats || !latest ? (
+            <>
+              <p>No fares seen for this route yet. The first checks are still laying down a baseline — set a watch and we&rsquo;ll start tracking it for you.</p>
+              <p><a className="button button-primary" href={watchHref}>Watch this route</a></p>
+            </>
+          ) : (
+            <>
+              <div className="route-stats">
+                <div><span>Latest fare</span><strong>{priceLabel(latest.price)}</strong><small>seen {seenDate(latest.observedAt)}{shortDate(latest.departureDate) ? ` · flying ${shortDate(latest.departureDate)}${shortDate(latest.returnDate) ? ` – ${shortDate(latest.returnDate)}` : ''}` : ''}</small></div>
+                <div><span>30-day low</span><strong>{priceLabel(stats.low30d)}</strong><small>{stats.count30d} check{stats.count30d === 1 ? '' : 's'} in 30 days</small></div>
+                <div><span>30-day average</span><strong>{priceLabel(stats.avg30d)}</strong><small>high {priceLabel(stats.high30d)}</small></div>
+                <div><span>90-day low</span><strong>{priceLabel(stats.low90d)}</strong><small>lowest in the last 90 days</small></div>
+              </div>
+              {verdict ? <p className="route-verdict">{verdict}</p> : null}
+              {stats.history.length > 1 ? (
+                <>
+                  <h2>Price history · last 90 days</h2>
+                  <div className="route-chart"><PriceChart history={stats.history} /></div>
+                </>
+              ) : null}
+              <h2>Recent fares we&rsquo;ve seen</h2>
+              <div className="route-history-list">
+                {recent.map((row) => (
+                  <div className="route-history-row" key={`${row.observedAt}-${row.price}`}>
+                    <span>{seenDate(row.observedAt)}</span>
+                    <span>{shortDate(row.departureDate) ? `${shortDate(row.departureDate)}${shortDate(row.returnDate) ? ` – ${shortDate(row.returnDate)}` : ''}` : '—'}</span>
+                    <strong>{priceLabel(row.price)}</strong>
+                  </div>
+                ))}
+              </div>
+              <div className="route-actions">
+                <a className="button button-primary" href={watchHref}>Watch this route</a>
+                <a className="text-link" href={`/cheapest-dates?origin=${o}&destination=${d}`}>Find the cheapest dates</a>
+                <a className="text-link" href="/routes">All routes</a>
+              </div>
+            </>
+          )}
+        </div>
+      </article>
+      <SiteFooter />
+      <style dangerouslySetInnerHTML={{ __html: `
+        .route-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:8px 0 20px}
+        .route-stats>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+        .route-stats span{display:block;color:var(--muted);font-size:12px;font-weight:600}
+        .route-stats strong{display:block;font-size:26px;letter-spacing:-.02em;margin-top:6px}
+        .route-stats small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+        .route-verdict{font-size:16px;font-weight:600}
+        .route-chart{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:8px 0 28px}
+        .route-history-list{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:8px}
+        .route-history-row{display:grid;grid-template-columns:120px 1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+        .route-history-row span{color:var(--muted)}
+        .route-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:28px}
+        .legal-body h2{font-size:22px;margin:28px 0 8px}
+      ` }} />
+    </main>
+  );
+}
