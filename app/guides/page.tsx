@@ -35,6 +35,26 @@ const guides = [
     title: 'How to find cheap Southwest flights',
     description: 'Southwest changed its fares, bags, and seating in 2025–2026. How the new system works and where the cheap seats are.',
   },
+  {
+    href: '/guides/last-minute-flights',
+    title: 'How to find last-minute flights',
+    description: 'Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.',
+  },
+  {
+    href: '/guides/cheap-flights-to-europe',
+    title: 'How to find cheap flights to Europe',
+    description: 'Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that actually cut the price.',
+  },
+  {
+    href: '/guides/points-vs-cash',
+    title: 'Points vs. cash: how to decide',
+    description: 'Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.',
+  },
+  {
+    href: '/guides/flying-with-kids',
+    title: 'Flying with kids without overpaying',
+    description: 'Family flights cost more than the fare: seats together, bags, and school-break prices. How to keep a family trip affordable.',
+  },
 ];
 
 const guidesJsonLd = {
