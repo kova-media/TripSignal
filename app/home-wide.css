@@ -1,0 +1,41 @@
+/* Homepage wide layout (Dec 7, 2026 — Damian: "quit pressing everything
+   into the middle of the page").
+   The hero was a centered 880px column (flighty-ui !important) inside a
+   1320px shell, so on a wide monitor everything sat in the middle third
+   of the screen while the rest of the page already spans the shell.
+   This spreads the hero across the full shell and left-aligns it, to
+   match the sections below it. Desktop only: phones keep their existing
+   centered rules. Imported last in page.tsx so it wins the stack. */
+@media (min-width: 641px) {
+  .home-page .shell {
+    width: min(1600px, calc(100% - 64px)) !important;
+    max-width: 1600px !important;
+  }
+
+  .home-page .home-hero-copy {
+    max-width: none !important;
+    margin-inline: 0 !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  .home-page .home-hero h1 {
+    max-width: none !important;
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+
+  .home-page .home-hero .lede {
+    max-width: 700px;
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+
+  .home-page .home-hero .hero-actions {
+    justify-content: flex-start !important;
+  }
+
+  .home-page .home-hero .hero-note {
+    text-align: left !important;
+  }
+}

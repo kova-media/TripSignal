@@ -5,6 +5,7 @@ import './home-next.css';
 import './home-final.css';
 import './premium-ui.css';
 import './flighty-ui.css';
+import './home-wide.css';
 import Brand from '@/components/brand';
 import SiteFooter from '@/components/site-footer';
 import SiteHeaderAuth from '@/components/site-header-auth';
