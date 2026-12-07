@@ -43,7 +43,7 @@ export async function GET() {
     })
     .join('\n');
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/rss.xsl"?>\n<rss version="2.0"><channel><title>TripSignal fare drops</title><link>${base}/deals</link><description>The biggest flight fare drops TripSignal spotted — real fares from live checks, updated daily.</description>${items}</channel></rss>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="/rss.css"?>\n<rss version="2.0"><channel><title>TripSignal fare drops</title><link>${base}/deals</link><description>The biggest flight fare drops TripSignal spotted — real fares from live checks, updated daily.</description>${items}</channel></rss>`;
 
   return new Response(xml, {
     headers: {
