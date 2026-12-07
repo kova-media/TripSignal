@@ -5,6 +5,8 @@ import SiteFooter from '@/components/site-footer';
 import ShareDeal from '@/components/share-deal';
 import DealsSignup from '@/components/deals-signup';
 import { getDeals, getRecentDeals, getDealOrigins, type Deal } from '@/lib/deals';
+import { SEED_ORIGINS } from '@/lib/seed-routes';
+import { findAirportByCode } from '@/lib/airports';
 import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
 
@@ -79,6 +81,25 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
     origins = [];
   }
 
+  // Origin picker lists every seeded origin, not just ones with deals yet —
+  // a new origin shows up the day its first seed check lands, and picking
+  // it before that just shows the empty state. MCI first, then the rest
+  // alphabetical. City names come from the airport database; a failed
+  // lookup falls back to the bare code instead of breaking the page.
+  const pickerOrigins = [...new Set([...SEED_ORIGINS, ...origins])].sort((a, b) =>
+    a === 'MCI' ? -1 : b === 'MCI' ? 1 : a.localeCompare(b),
+  );
+  const originLabels = new Map<string, string>();
+  try {
+    await Promise.all(pickerOrigins.map(async (code) => {
+      const airport = await findAirportByCode(code).catch(() => null);
+      originLabels.set(code, airport?.municipality ? `${airport.municipality} (${code})` : code);
+    }));
+  } catch {
+    for (const code of pickerOrigins) originLabels.set(code, code);
+  }
+  const originLabel = origin ? (originLabels.get(origin) ?? origin) : null;
+
   // Destination weather for the cards on show — fetched in parallel, and
   // a missing forecast just omits the line instead of breaking the page.
   const shownDeals = deals.length ? deals : recentDeals;
@@ -108,18 +129,16 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Recent fare drops</h1>
-          <p>Routes where TripSignal spotted fares falling in the last 7 days. Real observations from live fare checks — no made-up deals.</p>
+          <p>{originLabel ? `Routes out of ${originLabel} where TripSignal spotted fares falling in the last 7 days.` : `Routes where TripSignal spotted fares falling in the last 7 days. Pick your home airport below to see drops from there.`} Real observations from live fare checks — no made-up deals.</p>
         </header>
         <div className="legal-body">
           <form className="deal-filters" method="get" action="/deals">
-            {origins.length > 1 ? (
-              <label>From
-                <select name="origin" defaultValue={origin ?? ''}>
-                  <option value="">Any origin</option>
-                  {origins.map((code) => <option key={code} value={code}>{code}</option>)}
-                </select>
-              </label>
-            ) : null}
+            <label>From
+              <select name="origin" defaultValue={origin ?? ''}>
+                <option value="">Any origin</option>
+                {pickerOrigins.map((code) => <option key={code} value={code}>{originLabels.get(code) ?? code}</option>)}
+              </select>
+            </label>
             <label>Cabin
               <select name="cabin" defaultValue={cabin ?? ''}>
                 <option value="">Any cabin</option>
@@ -158,7 +177,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
               </div>
             </>
           ) : (
-            <p>No fresh deals right now — check back soon.</p>
+            <p>{originLabel ? `No fresh drops out of ${originLabel} yet — the first checks are still laying down baselines, so check back soon.` : `No fresh deals right now — check back soon.`}</p>
           )}
           <DealsSignup />
           <p style={{ marginTop: 48 }}>
