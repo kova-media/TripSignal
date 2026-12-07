@@ -44,6 +44,23 @@ function priceLabel(value: number) {
   return `$${Math.round(value).toLocaleString()}`;
 }
 
+// Travel dates as "Mar 12 – Mar 19" (round trip) or "Departing Mar 12"
+// (one way). Parsed at local noon so the date never shifts a day.
+function formatShortDate(value: string | null) {
+  if (!value) return null;
+  const d = new Date(`${value}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+function dateRangeLabel(deal: Deal) {
+  const dep = formatShortDate(deal.departureDate);
+  if (!dep) return null;
+  const ret = formatShortDate(deal.returnDate);
+  if (deal.tripType === 'one-way' || !ret) return `Departing ${dep}`;
+  return `${dep} – ${ret}`;
+}
+
 // One-click watch: opens the alert form prefilled with this deal's route
 // and price. Airport deals only — country deals have no airport code to
 // prefill, so they keep the generic "Create a watch" link below.
@@ -60,7 +77,8 @@ function watchHref(deal: Deal) {
 }
 
 function shareText(deal: Deal) {
-  return `${deal.origin} → ${destinationLabel(deal)} ${tripLabel(deal.tripType)} ${priceLabel(deal.latestPrice)} (was ${priceLabel(deal.previousPrice)}, down ${deal.dropPercent}%)`;
+  const dates = dateRangeLabel(deal);
+  return `${deal.origin} → ${destinationLabel(deal)} ${tripLabel(deal.tripType)} ${priceLabel(deal.latestPrice)} (was ${priceLabel(deal.previousPrice)}, down ${deal.dropPercent}%)${dates ? ` · ${dates}` : ''}`;
 }
 
 const CABINS = ['economy', 'premium_economy', 'business', 'first'];
@@ -157,12 +175,12 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                 </>
               )}
               <div className="deal-list">
-                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); const watch = watchHref(deal); return (
+                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); const watch = watchHref(deal); const dates = dateRangeLabel(deal); return (
                   <article className="deal-card" key={dealKey(deal)}>
                     <div className="deal-route">
                       <strong>{deal.origin} → {destinationLabel(deal)}</strong>
                       {deal.lowest30d ? <span className="deal-lowest">Lowest in 30 days</span> : null}
-                      <small>{cabinLabel(deal.cabin)} · {tripLabel(deal.tripType)} · spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
+                      <small>{cabinLabel(deal.cabin)} · {tripLabel(deal.tripType)}{dates ? ` · ${dates}` : null} · spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
                       <div className="deal-actions">
                         {watch ? <a className="text-link" href={watch}>Watch this fare</a> : null}
                         <ShareDeal text={shareText(deal)} />
@@ -181,7 +199,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
           )}
           <DealsSignup />
           <p style={{ marginTop: 48 }}>
-            Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops.
+            Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops. Prefer a feed? <a href="/rss.xml">Subscribe to the RSS feed of fare drops</a>.
           </p>
         </div>
       </article>

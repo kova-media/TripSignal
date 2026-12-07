@@ -1,0 +1,90 @@
+import { getDeals, getRecentDeals, type Deal } from '@/lib/deals';
+
+function countryName(code: unknown) {
+  const value = String(code ?? '').trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(value)) return String(code ?? 'Not set');
+  return new Intl.DisplayNames(['en'], { type: 'region' }).of(value) ?? value;
+}
+
+function destinationLabel(deal: Deal) {
+  if (deal.destinationMode === 'country') return countryName(deal.destination);
+  return String(deal.destination).toUpperCase();
+}
+
+function priceLabel(value: number) {
+  return `$${Math.round(value).toLocaleString()}`;
+}
+
+// Travel dates as "Mar 12 – Mar 19" (round trip) or "Departing Mar 12"
+// (one way). Parsed at local noon so the date never shifts a day.
+function formatShortDate(value: string | null) {
+  if (!value) return null;
+  const d = new Date(`${value}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+function dateRangeLabel(deal: Deal) {
+  const dep = formatShortDate(deal.departureDate);
+  if (!dep) return null;
+  const ret = formatShortDate(deal.returnDate);
+  if (deal.tripType === 'one-way' || !ret) return `Departing ${dep}`;
+  return `${dep} – ${ret}`;
+}
+
+// One-click watch: opens the alert form prefilled with this deal's route
+// and price. Airport deals only — country deals have no airport code to
+// prefill, so the card links to /deals instead.
+function watchHref(deal: Deal) {
+  if (deal.destinationMode !== 'airport' || !/^[A-Za-z]{3}$/.test(deal.destination)) return null;
+  const params = new URLSearchParams({
+    origin: deal.origin,
+    destination: deal.destination.toUpperCase(),
+    price: String(Math.round(deal.latestPrice)),
+    trip: deal.tripType === 'one-way' ? 'one-way' : 'round-trip',
+  });
+  if (deal.cabin) params.set('cabin', deal.cabin);
+  return `/alerts?${params.toString()}`;
+}
+
+// The single biggest fare drop spotted recently, shown in the homepage
+// hero. Renders nothing when there is no deal to show — the hero stands
+// on its own. Any fetch failure also renders nothing, never an error.
+export default async function DealOfTheDay() {
+  let deal: Deal | null = null;
+  try {
+    const deals = await getDeals();
+    deal = deals[0] ?? null;
+    if (!deal) deal = (await getRecentDeals())[0] ?? null;
+  } catch {
+    deal = null;
+  }
+  if (!deal) return null;
+
+  const watch = watchHref(deal);
+  const dates = dateRangeLabel(deal);
+
+  return (
+    <div className="deal-day">
+      <p className="deal-day-kicker">Deal of the day</p>
+      <p className="deal-day-route">
+        {deal.origin} → {destinationLabel(deal)} · {priceLabel(deal.latestPrice)}{' '}
+        <s>{priceLabel(deal.previousPrice)}</s> <strong>−{deal.dropPercent}%</strong>
+      </p>
+      {dates ? <p className="deal-day-dates">{dates} · {deal.tripType === 'one-way' ? 'One way' : 'Round trip'}</p> : null}
+      <p className="deal-day-actions">
+        {watch ? <a className="button button-primary" href={watch}>Watch this fare</a> : null}
+        <a className="text-link" href="/deals">See all fare drops</a>
+      </p>
+      <style dangerouslySetInnerHTML={{ __html: `
+        .deal-day{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:560px}
+        .deal-day-kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+        .deal-day-route{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em}
+        .deal-day-route s{color:var(--quiet);font-weight:400}
+        .deal-day-route strong{color:#2e7d4f}
+        .deal-day-dates{margin:6px 0 0;color:var(--muted);font-size:13px}
+        .deal-day-actions{margin:14px 0 0;display:flex;gap:16px;align-items:center}
+      ` }} />
+    </div>
+  );
+}

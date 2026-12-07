@@ -13,6 +13,7 @@ import HomeDashboard from '@/components/home-dashboard';
 import ProUpgrade from '@/components/pro-upgrade';
 import SampleAlert from '@/components/sample-alert';
 import Testimonials from '@/components/testimonials';
+import DealOfTheDay from '@/components/deal-of-the-day';
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
           <p className="lede">Tell TripSignal where you want to go and what you want to pay. We monitor flight fares and send you a flight price alert when one matches your route, travel window and target price.</p>
           <div className="hero-actions"><a className="button button-primary" href="#explore">Start watching</a><a className="text-link" href="#how-it-works">How it works</a></div>
           <p className="hero-note">You decide when to book. TripSignal keeps watching.</p>
+          <DealOfTheDay />
         </div>
       </section>
       <DiscoveryWithEmail />

@@ -10,6 +10,11 @@ export type Deal = {
   previousPrice: number;
   dropPercent: number;
   observedAt: string;
+  // Travel dates of the fare (YYYY-MM-DD). Latest and previous share the
+  // same dates — the deal partition is per route + dates — so the cards
+  // can show when you'd actually fly.
+  departureDate: string | null;
+  returnDate: string | null;
   // True when this price is the cheapest the route (origin → destination,
   // same cabin + trip type) has been in the last 30 days, on at least
   // 3 observations — so a single sighting can't claim the badge.
@@ -69,7 +74,9 @@ function dealsSql() {
          l.price as "latestPrice",
          p.price as "previousPrice",
          round((((p.price - l.price) / nullif(p.price, 0)) * 100)::numeric, 1)::float as "dropPercent",
-         l.observed_at as "observedAt"
+         l.observed_at as "observedAt",
+         l.departure_date::text as "departureDate",
+         l.return_date::text as "returnDate"
   from latest l
   join previous p
     on p.origin = l.origin

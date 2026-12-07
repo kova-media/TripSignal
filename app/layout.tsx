@@ -57,6 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <link rel="alternate" type="application/rss+xml" title="TripSignal fare drops" href="/rss.xml" />
         <script
           {...({
             nowprocket: '',

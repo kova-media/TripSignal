@@ -15,6 +15,7 @@ export default function SiteFooter({ className = '' }: { className?: string }) {
       <div className="footer-links">
         <a href="/about">About</a>
         <a href="/deals">Deals</a>
+        <a href="/pricing">Pricing</a>
         <a href="/anywhere">Anywhere</a>
         <a href="/lounges">Lounges</a>
         <a href="/guides">Guides</a>
