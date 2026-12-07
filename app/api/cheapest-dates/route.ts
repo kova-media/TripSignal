@@ -124,7 +124,7 @@ export async function POST(request: Request) {
     sampled,
     checkedDates: sampleDates.length,
     unavailable: sampled.length === 0,
-    message: sampled.length === 0 ? 'No fares could be loaded right now. Try again in a moment.' : undefined,
+    message: sampled.length === 0 ? 'TripSignal couldn\'t load fares right now — the fare check itself failed, not the route. Try again in a few minutes.' : undefined,
     failedDates: failures,
   });
 }

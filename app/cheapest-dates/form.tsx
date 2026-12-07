@@ -132,14 +132,16 @@ export default function CheapestDatesForm({ initialOrigin, initialDestination, i
       </form>
 
       {error && <p className="dates-error">{error}</p>}
-      {loading && <p className="dates-note">Scanning {8} dates across the month — this takes about a minute.</p>}
+      {loading && <p className="dates-note">Scanning dates across the month — this takes about a minute.</p>}
 
       {result && !loading && (
         <div className="dates-results">
           <h2>
-            {result.sampled.length
-              ? `Cheapest ${result.tripDays}-night departures in ${monthLabel(result.month)}`
-              : `No fares found for ${result.origin} → ${result.destination}`}
+            {result.unavailable
+              ? `Couldn't check fares right now`
+              : result.sampled.length
+                ? `Cheapest ${result.tripDays}-night departures in ${monthLabel(result.month)}`
+                : `No fares found for ${result.origin} → ${result.destination}`}
           </h2>
           {result.sampled.length ? (
             <>

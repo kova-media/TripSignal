@@ -109,7 +109,7 @@ export async function POST(request: Request) {
     sunday,
     results,
     unavailable: results.length === 0,
-    message: results.length === 0 ? 'No weekend fares could be loaded right now. Try again in a moment.' : undefined,
+    message: results.length === 0 ? 'TripSignal couldn\'t load fares right now — the fare check itself failed, not the route. Try again in a few minutes.' : undefined,
     failedRoutes: failures,
   });
 }

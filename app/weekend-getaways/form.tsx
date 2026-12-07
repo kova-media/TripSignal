@@ -105,9 +105,11 @@ export default function WeekendForm({ origins, weekends, initialOrigin }: {
       {result && !loading && (
         <div className="weekend-results">
           <h2>
-            {result.results.length
-              ? `Cheapest weekends from ${result.origin} · ${dayLabel(result.friday)} – ${dayLabel(result.sunday)}`
-              : `Nothing found for ${dayLabel(result.friday)} – ${dayLabel(result.sunday)}`}
+            {result.unavailable
+              ? `Couldn't check fares right now`
+              : result.results.length
+                ? `Cheapest weekends from ${result.origin} · ${dayLabel(result.friday)} – ${dayLabel(result.sunday)}`
+                : `Nothing found for ${dayLabel(result.friday)} – ${dayLabel(result.sunday)}`}
           </h2>
           {result.results.length ? (
             <>

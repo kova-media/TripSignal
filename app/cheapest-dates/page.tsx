@@ -35,12 +35,12 @@ export default async function CheapestDatesPage({ searchParams }: { searchParams
       </article>
       <SiteFooter />
       <style dangerouslySetInnerHTML={{ __html: `
-        .dates-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:26px}
+        .dates-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:26px}
         .dates-form label{display:flex;flex-direction:column;gap:8px}
         .dates-form label>span{font-size:12px;font-weight:600}
         .dates-form input,.dates-form select{border:1px solid var(--line-strong);background:var(--bg);border-radius:11px;padding:13px 14px;color:var(--ink);outline:none;font-size:15px}
         .dates-form input:focus,.dates-form select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-        .dates-form button{padding:14px 18px;white-space:nowrap}
+        .dates-form button{padding:14px 18px;white-space:nowrap;grid-column:1 / -1}
         .dates-error{color:#a24f4f;font-size:13px;margin:0 0 18px}
         .dates-note{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px}
         .dates-results h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;margin:34px 0 10px}
