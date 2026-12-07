@@ -43,16 +43,16 @@ export async function GET() {
     })
     .join('\n');
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="/rss.css"?>\n<rss version="2.0"><channel><title>TripSignal fare drops</title><link>${base}/deals</link><description>The biggest flight fare drops TripSignal spotted — real fares from live checks, updated daily.</description>${items}</channel></rss>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>TripSignal fare drops</title><link>${base}/deals</link><description>The biggest flight fare drops TripSignal spotted — real fares from live checks, updated daily.</description>${items}</channel></rss>`;
 
-  // application/xml, not application/rss+xml: Chrome renders an
-  // application/rss+xml document as raw text no matter what stylesheet
-  // it references, while application/xml gets the XML document view
-  // and the CSS stylesheet below applies. Feed readers accept
-  // application/xml fine — they parse the XML, not the MIME type.
+  // Plain feed: application/rss+xml is the correct feed MIME type.
+  // No stylesheet — the feed is for feed readers, and /deals is the
+  // human page. (Browser styling was tried Dec 7 and reverted the
+  // same day at Damian's call: the styled view was a bare copy of
+  // /deals with no site header or footer.)
   return new Response(xml, {
     headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
+      'Content-Type': 'application/rss+xml; charset=utf-8',
       'Cache-Control': 's-maxage=3600, stale-while-revalidate=86400',
     },
   });
