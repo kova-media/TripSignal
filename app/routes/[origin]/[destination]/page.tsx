@@ -4,7 +4,7 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import { getRouteStats, type RouteObservation } from '@/lib/route-history';
 import { findAirportByCode } from '@/lib/airports';
-import '../../legal.css';
+import '../../../legal.css';
 
 type Params = { origin: string; destination: string };
 
