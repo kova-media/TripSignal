@@ -45,9 +45,14 @@ export async function GET() {
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="/rss.css"?>\n<rss version="2.0"><channel><title>TripSignal fare drops</title><link>${base}/deals</link><description>The biggest flight fare drops TripSignal spotted — real fares from live checks, updated daily.</description>${items}</channel></rss>`;
 
+  // application/xml, not application/rss+xml: Chrome renders an
+  // application/rss+xml document as raw text no matter what stylesheet
+  // it references, while application/xml gets the XML document view
+  // and the CSS stylesheet below applies. Feed readers accept
+  // application/xml fine — they parse the XML, not the MIME type.
   return new Response(xml, {
     headers: {
-      'Content-Type': 'application/rss+xml; charset=utf-8',
+      'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 's-maxage=3600, stale-while-revalidate=86400',
     },
   });
