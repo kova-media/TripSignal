@@ -10,6 +10,12 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    href: '/blog/before-you-book-that-cheap-fare',
+    title: 'Before you book that cheap fare, check these five things',
+    description: 'A low fare is only a good deal if the ticket actually works for your trip. Five things worth checking before you pay.',
+    date: 'December 7, 2026',
+  },
+  {
     href: '/blog/why-flight-prices-change',
     title: 'Why flight prices change every day',
     description: 'The same seat can cost three different prices in a week. Here\u2019s what\u2019s moving it \u2014 and what you can actually do about it.',
