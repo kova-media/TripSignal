@@ -179,9 +179,9 @@ export default function AnywherePage() {
         .anywhere-shell h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5vw,54px);line-height:1.02;letter-spacing:-.05em;margin:10px 0 14px}
         .anywhere-lede{color:var(--muted);font-size:15px;line-height:1.7;max-width:640px;margin:0 0 30px}
         .anywhere-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:26px}
-        .anywhere-form label{display:flex;flex-direction:column;gap:8px}
+        .anywhere-form label{display:flex;flex-direction:column;gap:8px;min-width:0}
         .anywhere-form label>span{font-size:12px;font-weight:600}
-        .anywhere-form input,.anywhere-form select{border:1px solid var(--line-strong);background:var(--bg);border-radius:11px;padding:13px 14px;color:var(--ink);outline:none;font-size:15px}
+        .anywhere-form input,.anywhere-form select{width:100%;border:1px solid var(--line-strong);background:var(--bg);border-radius:11px;padding:13px 14px;color:var(--ink);outline:none;font-size:15px}
         .anywhere-form input:focus,.anywhere-form select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
         .anywhere-form button{padding:14px 18px;white-space:nowrap}
         .anywhere-error{color:#a24f4f;font-size:13px;margin:0 0 18px}
@@ -194,7 +194,7 @@ export default function AnywherePage() {
         .anywhere-price{font-size:20px;font-weight:700;color:var(--accent,#2f7de1)}
         .anywhere-card small{color:var(--muted);font-size:12px}
         .anywhere-card .text-link{font-size:13px;font-weight:600;margin-top:4px}
-        @media(max-width:560px){.anywhere-shell{padding:38px 0 64px}.anywhere-form{grid-template-columns:1fr 1fr}}
+        @media(max-width:560px){.anywhere-shell{padding:38px 0 64px}.anywhere-form{grid-template-columns:1fr}}
       `}</style>
     </main>
   );
