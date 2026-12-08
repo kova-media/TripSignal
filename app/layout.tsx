@@ -58,6 +58,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <link rel="alternate" type="application/rss+xml" title="TripSignal fare drops" href="/rss.xml" />
+        {/* Google Analytics 4 (Dec 7, Damian approved) — Measurement ID G-V8SS8BQLME */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-V8SS8BQLME" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-V8SS8BQLME');`,
+          }}
+        />
         <script
           {...({
             nowprocket: '',
