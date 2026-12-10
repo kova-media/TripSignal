@@ -3,6 +3,7 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import { getDb, ensureSchema } from '@/lib/db';
 import { loungeDirectoryLinks, normalizeAirportCode } from '@/lib/lounges';
+import { lookupAndStoreLiveLounges } from '@/lib/lounges-live';
 import styles from './lounges.module.css';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export const dynamic = 'force-dynamic';
 export default async function LoungesPage({ searchParams }: { searchParams: Promise<{ airport?: string }> }) {
   const params = await searchParams;
   const airport = normalizeAirportCode(params.airport);
+  let liveLookup = false;
   let lounges: Array<{ id: string; name: string; terminal: string | null; location: string | null; airside: boolean | null; access_methods: string[]; membership_required: boolean | null; day_pass_price: string | null; hourly_price: string | null; max_stay: string | null; amenities: string[]; guest_policy: string | null; hours: string | null; source_name: string | null; source_url: string | null; last_verified_at: string | null }> = [];
 
   if (airport) {
@@ -28,6 +30,15 @@ export default async function LoungesPage({ searchParams }: { searchParams: Prom
       [airport],
     );
     lounges = result.rows;
+    if (lounges.length === 0) {
+      // No stored records: check Priority Pass live, then store what it
+      // returns so the next search for this airport is instant.
+      const live = await lookupAndStoreLiveLounges(airport);
+      if (live && live.length > 0) {
+        lounges = live;
+        liveLookup = true;
+      }
+    }
   }
 
   const directories = loungeDirectoryLinks(airport);
@@ -47,7 +58,7 @@ export default async function LoungesPage({ searchParams }: { searchParams: Prom
 
         {airport ? (
           <>
-            <div className={styles.heading}><div><span>Airport</span><strong>{airport}</strong></div><small>Data is shown only when it has a current source.</small></div>
+            <div className={styles.heading}><div><span>Airport</span><strong>{airport}</strong></div><small>Data is shown only when it has a current source.</small>{liveLookup && <small>Live lookup · Priority Pass lounges — saved for next time.</small>}</div>
             {lounges.length > 0 ? lounges.map((lounge) => (
               <article className={styles.lounge} key={lounge.id}>
                 <div className={styles.loungeTop}><div><h2>{lounge.name}</h2>{lounge.terminal && <span>{lounge.terminal}</span>}</div>{lounge.airside != null && <b>{lounge.airside ? 'Airside' : 'Landside'}</b>}</div>
