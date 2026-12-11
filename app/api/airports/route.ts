@@ -76,10 +76,10 @@ function searchScore(airport: AirportRecord, query: string, tokens: string[]) {
   const searchable = `${name} ${municipality} ${iata} ${region} ${country} ${keywords}`;
 
   if (iata === query) return 5000;
-  if (municipality === query) return 4500;
-  if (name === query) return 4400;
-  if (municipality.startsWith(query)) return 4000;
-  if (name.startsWith(query)) return 3900;
+  if (municipality === query) return 4500 + airportTypeRank[airport.type] * 10;
+  if (name === query) return 4400 + airportTypeRank[airport.type] * 10;
+  if (municipality.startsWith(query)) return 4000 + airportTypeRank[airport.type] * 10;
+  if (name.startsWith(query)) return 3900 + airportTypeRank[airport.type] * 10;
 
   const allTokensMatch = tokens.length > 0 && tokens.every((token) => searchable.includes(token));
   if (!allTokensMatch) return 0;
