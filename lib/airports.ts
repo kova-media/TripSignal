@@ -58,6 +58,61 @@ export async function findAirportByCode(code: string): Promise<AirportRecord | n
   return airports.find((airport) => airport.iata_code === iata) ?? null;
 }
 
+export type AirportQueryMatch = { airport: AirportRecord; score: number };
+
+function normalizeQuery(value: string) {
+  return value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
+// Same scoring the /api/airports search uses, so the lounges page resolves
+// a city or airport name the same way the rest of the site does. Exact
+// IATA code wins, then exact city (municipality), then exact airport name,
+// then prefix matches, then all-tokens-match with a type-rank bonus.
+function queryScore(airport: AirportRecord, query: string, tokens: string[]) {
+  const iata = normalizeQuery(airport.iata_code);
+  const name = normalizeQuery(airport.name);
+  const municipality = normalizeQuery(airport.municipality);
+  const region = normalizeQuery(airport.iso_region.replace(`${airport.iso_country}-`, ''));
+  const keywords = normalizeQuery(airport.keywords);
+  const country = normalizeQuery(airport.iso_country);
+  const searchable = `${name} ${municipality} ${iata} ${region} ${country} ${keywords}`;
+
+  if (iata === query) return 5000;
+  if (municipality === query) return 4500;
+  if (name === query) return 4400;
+  if (municipality.startsWith(query)) return 4000;
+  if (name.startsWith(query)) return 3900;
+
+  const allTokensMatch = tokens.length > 0 && tokens.every((token) => searchable.includes(token));
+  if (!allTokensMatch) return 0;
+
+  let score = 1000;
+  if (municipality.includes(query)) score += 900;
+  if (name.includes(query)) score += 700;
+  if (keywords.includes(query)) score += 500;
+  if (iata.includes(query)) score += 400;
+  if (region === query || country === query) score += 300;
+  return score + airportTypeRank[airport.type] * 10;
+}
+
+export async function findAirportsByQuery(rawQuery: string, limit = 5): Promise<AirportQueryMatch[]> {
+  const query = normalizeQuery(rawQuery);
+  if (query.length < 2) return [];
+  const tokens = query.split(' ').filter(Boolean);
+  const airports = await loadAirports();
+  return airports
+    .map((airport) => ({ airport, score: queryScore(airport, query, tokens) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
+}
+
 function parseAirports(csv: string): AirportRecord[] {
   const rows = parseCsv(csv);
   if (rows.length < 2) return [];
