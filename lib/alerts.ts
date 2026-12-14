@@ -73,7 +73,16 @@ function tripDays(value: string): [number, number] { switch (value) { case '3–
 function windowDays(value: string) { switch (value) { case 'Next 3 months': return 90; case 'Next 6 months': return 180; case 'Next 9 months': case 'Next 12 months': return 270; default: return 90; } }
 function dateRangeBounds(alert: AlertCriteria): [string, string] { if (alert.dateStart && alert.dateEnd) return [alert.dateStart, alert.dateEnd]; const start = new Date(); const end = new Date(start); end.setUTCDate(end.getUTCDate() + windowDays(alert.dateRange)); return [start.toISOString().slice(0, 10), end.toISOString().slice(0, 10)]; }
 function nextDepartureDate(alert: AlertCriteria, salt = 0) { const [startValue, endValue] = dateRangeBounds(alert); const start = new Date(`${startValue}T00:00:00Z`); const end = new Date(`${endValue}T00:00:00Z`); const [, maxTripDays] = tripDays(alert.tripLength); const spanDays = Math.max(0, Math.round((end.getTime() - start.getTime()) / 86_400_000)); const latestDepartureOffset = alert.tripType === 'one-way' ? spanDays : Math.max(0, spanDays - maxTripDays); const sampleCount: number = alert.destinationMode === 'airport' ? 4 : 2; const index = salt % sampleCount; const offset = Math.round((latestDepartureOffset * index) / (sampleCount - 1)); start.setUTCDate(start.getUTCDate() + offset); return start.toISOString().slice(0, 10); }
-function buildCriteria(alert: AlertCriteria, salt = 0): FlightSearchCriteria { const [minTripDays, maxTripDays] = tripDays(alert.tripLength); const departureStart = nextDepartureDate(alert, salt); const [, windowEnd] = dateRangeBounds(alert); const allAirlines = alert.airlineMode.toLowerCase() === 'all'; return { origin: alert.origin, destination: alert.destinationMode === 'airport' ? { type: 'airport', value: alert.destination.toUpperCase() } : alert.destinationMode === 'country' ? { type: 'country', value: alert.destination.toUpperCase() } : { type: 'region', value: alert.destination }, tripType: alert.tripType === 'one-way' ? 'one-way' : 'round-trip', maxPrice: alert.maxPrice, cabin: alert.cabin, airlines: allAirlines ? [] : [alert.airlineMode.toUpperCase()], maxStops: alert.maxStops === 'any' ? null : Number(alert.maxStops), minTripDays, maxTripDays, departureStart, departureEnd: windowEnd, passengers: alert.passengers ?? 1 }; }
+function buildCriteria(alert: AlertCriteria, salt = 0): FlightSearchCriteria { const [minTripDays, maxTripDays] = tripDays(alert.tripLength); const departureStart = nextDepartureDate(alert, salt); const [, windowEnd] = dateRangeBounds(alert); const allAirlines = alert.airlineMode.toLowerCase() === 'all';
+  // Credit trim (Dec 14, 2026): check ONE trip length per day, rotating
+  // min/mid/max across days, instead of all three return dates in every
+  // check. The provider fans out one fetch per return date, so this cuts
+  // a watch check from 3 fetches per departure sample to 1. Coverage is
+  // preserved over a 3-day cycle; fares persist for days, not hours.
+  const day = Math.floor(Date.now() / 86_400_000);
+  const tripLengthChoices = [...new Set([minTripDays, Math.round((minTripDays + maxTripDays) / 2), maxTripDays])];
+  const pickedTripDays = tripLengthChoices[day % tripLengthChoices.length]!;
+  return { origin: alert.origin, destination: alert.destinationMode === 'airport' ? { type: 'airport', value: alert.destination.toUpperCase() } : alert.destinationMode === 'country' ? { type: 'country', value: alert.destination.toUpperCase() } : { type: 'region', value: alert.destination }, tripType: alert.tripType === 'one-way' ? 'one-way' : 'round-trip', maxPrice: alert.maxPrice, cabin: alert.cabin, airlines: allAirlines ? [] : [alert.airlineMode.toUpperCase()], maxStops: alert.maxStops === 'any' ? null : Number(alert.maxStops), minTripDays: pickedTripDays, maxTripDays: pickedTripDays, departureStart, departureEnd: windowEnd, passengers: alert.passengers ?? 1 }; }
 export function summarizeAlert(alert: AlertCriteria) { const destination = alert.destinationMode === 'airport' ? alert.destination.toUpperCase() : alert.destinationMode === 'country' ? alert.destination.toUpperCase() : alert.destination; const cabin = alert.cabin === 'premium_economy' ? 'Premium economy' : alert.cabin === 'business' ? 'Business' : alert.cabin === 'first' ? 'First class' : 'Economy'; const tripType = alert.tripType === 'one-way' ? 'One way' : 'Round trip'; return `${alert.origin} → ${destination} · ${tripType} · ${cabin} · under $${alert.maxPrice.toLocaleString()} · ${alert.dateRange} · ${alert.frequency}`; }
 export async function runAlertSearch(alertId: string, email: string, criteria: AlertCriteria) {
   const db = getDb();
@@ -91,11 +100,16 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     const provider = getFlightProvider();
     // Nov 14, 2026 (free mitigation for Google rate-limiting): an airport
     // alert used to sample 4 departure dates across its window (salts 0-3),
-    // 3 return dates each — 12 requests per alert. Now it samples only the
-    // earliest and latest departure dates (salts 0 and 3), 3 return dates
-    // each — 6 requests. Region/country alerts still do one search, now
-    // over 6 airports instead of 12 (see MAX_DESTINATIONS_PER_CHECK).
-    const salts = criteria.destinationMode === 'airport' ? [0, 3] : [0];
+    // 3 return dates each — 12 requests per alert. Then earliest+latest
+    // departure dates (salts 0 and 3) — 6 requests.
+    // Dec 14, 2026 (ScrapingAnt credit budget: ~6,355 credits left,
+    // renewal Jan 3, ~317/day to stay under): ONE departure sample per
+    // day, alternating earliest/latest by day, and one rotating trip
+    // length (see buildCriteria) — 1 request per airport alert per day,
+    // full coverage over a 6-day cycle. Region/country alerts still do
+    // one search over up to 6 airports, now 1 return date instead of 2.
+    const day = Math.floor(Date.now() / 86_400_000);
+    const salts = criteria.destinationMode === 'airport' ? [day % 2 === 0 ? 0 : 3] : [0];
     const results: FlightOffer[] = [];
     for (const salt of salts) results.push(...await provider.search(buildCriteria(criteria, salt)));
     const lowest = results.filter((offer) => Number.isFinite(offer.price) && offer.price > 0).sort((a, b) => a.price - b.price)[0];

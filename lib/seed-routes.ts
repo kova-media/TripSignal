@@ -6,15 +6,15 @@ import { getDb } from './db';
 // from user watches, so the page has real deals to show. Economy round
 // trips, 7 nights, one passenger.
 //
-// MCI routes run every day (home base). The other origins rotate: the
-// extra routes are split into 3 groups and one group runs per day, so
-// every extra route is checked about every third day. That keeps the
-// daily check count near 20 instead of 37 — the ScrapingAnt free tier
-// is 10,000 credits/month and one seed check costs one page fetch
-// (10 credits datacenter, 25 on the residential fallback), so checking
-// all 37 daily would eat the whole budget on seeds alone. A deal still
-// registers inside the 7-day window because each route gets 2+
-// observations a week.
+// MCI routes rotate in thirds (Dec 14, 2026 credit trim): one third runs
+// per day, so each MCI route is checked every third day. The other
+// origins rotate in sixths, each extra route about every sixth day. That
+// keeps seed checks near 8 fetches/day instead of 20 — the ScrapingAnt
+// free tier is 10,000 credits/month, one seed check costs one page fetch
+// (~11 credits with consent cookies), and Dec 14 left ~6,355 credits
+// until the Jan 3 renewal (~317/day budget across everything). A deal
+// still registers inside the 7-day window: MCI routes get 2-3
+// observations a week, extras land in the 30-day fallback.
 //
 // These checks only ever record observations into fare_observations (with
 // alert_id NULL, so they never touch any user's dashboard or alerts) and
@@ -40,9 +40,9 @@ export const SEED_ROUTES: Array<{ origin: string; destination: string }> = [
 // Extra origins (Dec 7, 2026 — Damian: the deals page was MCI-only, which
 // is irrelevant to anyone not flying out of Kansas City). Five big hubs,
 // five popular leisure destinations each. Checked on rotation, not daily
-// — one of the three index groups runs per day, so each route is checked
-// about every third day. The list is ordered origin-major, so the groups
-// spread each origin's routes across all three days.
+// — one of six index groups runs per day since the Dec 14 credit trim, so
+// each route is checked about every sixth day. The list is ordered
+// origin-major, so the groups spread each origin's routes across days.
 export const EXTRA_SEED_ROUTES: Array<{ origin: string; destination: string }> = [
   { origin: 'DEN', destination: 'LAS' },
   { origin: 'DEN', destination: 'PHX' },
@@ -99,12 +99,12 @@ export async function runSeedChecks(): Promise<SeedCheckSummary> {
   const departureEnd = addDays(today, 60);
   const summary: SeedCheckSummary = { checked: 0, recorded: 0, errors: 0, failures: [] };
 
-  // MCI every day, plus one rotating group of the extra origins — each
-  // extra route is checked about every third day (see the header note).
+  // One third of the MCI routes plus one sixth of the extra origins per
+  // day (Dec 14, 2026 credit trim — see the header note).
   const day = Math.floor(Date.now() / 86400000);
   const routes = [
-    ...SEED_ROUTES,
-    ...EXTRA_SEED_ROUTES.filter((_, i) => i % 3 === day % 3),
+    ...SEED_ROUTES.filter((_, i) => i % 3 === day % 3),
+    ...EXTRA_SEED_ROUTES.filter((_, i) => i % 6 === day % 6),
   ];
 
   for (const route of routes) {
