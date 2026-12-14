@@ -93,13 +93,16 @@ export default function GuidesPage() {
           <p style={{ marginTop: 48 }}>
             Tools: <a href="/good-price-checker">good price checker</a> (is a fare actually
             low for its route?), <a href="/baggage-fees">baggage fee comparison</a>,{' '}
-            <a href="/lounge-access">lounge access checker</a>, and the{' '}
-            <a href="/flight-time-calculator">flight time and arrival calculator</a>. Browse{' '}
+            <a href="/lounge-access">lounge access checker</a>, the{' '}
+            <a href="/flight-time-calculator">flight time and arrival calculator</a>, and the{' '}
+            <a href="/passport-checker">passport and entry checker</a>. Browse{' '}
             <a href="/airports">airport hubs</a>, <a href="/destinations">destinations</a>, and{' '}
             <a href="/routes">route price histories</a> for the fares behind the advice. Also:{' '}
             <a href="/cheapest-dates">cheapest dates</a>,{' '}
             <a href="/weekend-getaways">weekend getaways</a>,{' '}
-            <a href="/rebooking">rebooking alerts</a>, and the{' '}
+            <a href="/rebooking">rebooking alerts</a>,{' '}
+            <a href="/cheapest-month">cheapest month by route</a>,{' '}
+            <a href="/layovers">layover guides</a>, and the{' '}
             <a href="/embed">embeddable deals widget</a>.
           </p>
           <p>

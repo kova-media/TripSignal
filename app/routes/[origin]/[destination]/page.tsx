@@ -188,6 +188,7 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
               <div className="route-actions">
                 <a className="button button-primary" href={watchHref}>Watch this route</a>
                 <a className="text-link" href={`/cheapest-dates?origin=${o}&destination=${d}`}>Find the cheapest dates</a>
+                <a className="text-link" href={`/cheapest-month/${o}/${d}`}>Cheapest month to fly</a>
                 <a className="text-link" href={`/good-price-checker?origin=${o}&destination=${d}${latest ? `&price=${Math.round(latest.price)}` : ''}`}>Is this a good price?</a>
                 {isTrackedAirport(o) ? <a className="text-link" href={`/airports/${o}`}>More from {o}</a> : null}
                 {isTrackedAirport(d) ? <a className="text-link" href={`/destinations/${d}`}>Cheap flights into {d}</a> : null}

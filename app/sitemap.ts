@@ -1,6 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { TRACKED_AIRPORTS } from '@/lib/airport-hubs';
 import { getRouteList, ROUTE_INDEX_MIN_OBSERVATIONS_90D } from '@/lib/route-history';
+import {
+  getCheapestMonthRoutes,
+  CHEAPEST_MONTH_INDEX_MIN_RANKED_MONTHS,
+} from '@/lib/cheapest-month';
+import { LAYOVER_GUIDES } from '@/lib/layovers';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
@@ -34,6 +39,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }));
   } catch {
     routeEntries = [];
+  }
+
+  // Cheapest-month pages follow the same thin-data rule: only routes
+  // with at least two ranked months are listed; the rest are noindex.
+  let cheapestMonthEntries: MetadataRoute.Sitemap = [];
+  try {
+    const monthRoutes = await getCheapestMonthRoutes();
+    cheapestMonthEntries = monthRoutes
+      .filter((route) => route.rankedMonths >= CHEAPEST_MONTH_INDEX_MIN_RANKED_MONTHS)
+      .map((route) => ({
+        url: `${base}/cheapest-month/${route.origin}/${route.destination}`,
+        changeFrequency: 'weekly' as const,
+        priority: 0.6,
+      }));
+  } catch {
+    cheapestMonthEntries = [];
   }
 
   return [
@@ -239,6 +260,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/flight-time-calculator`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/cheapest-month`,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+    // Cheapest-month pages with enough ranked months to index.
+    ...cheapestMonthEntries,
+    {
+      url: `${base}/layovers`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    // One layover guide per tracked airport.
+    ...LAYOVER_GUIDES.map((guide) => ({
+      url: `${base}/layovers/${guide.code}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    {
+      url: `${base}/passport-checker`,
       changeFrequency: 'monthly',
       priority: 0.6,
     },

@@ -132,6 +132,7 @@ export default async function DestinationPage({ params }: { params: Promise<Para
               Watch fares to {code}
             </a>
             <a className="text-link" href={`/airports/${code}`}>Flying from {code} instead?</a>
+            <a className="text-link" href={`/layovers/${code}`}>Layover guide for {code}</a>
             <a className="text-link" href="/destinations">All destinations</a>
           </div>
 

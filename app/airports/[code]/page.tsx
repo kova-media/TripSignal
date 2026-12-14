@@ -119,6 +119,8 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
             ) : null}
             <a className="text-link" href={`/destinations/${code}`}>Cheap flights into {code}</a>
             <a className="text-link" href={`/lounge-access?airport=${code}`}>Lounge access at {code}</a>
+            <a className="text-link" href={`/layovers/${code}`}>Layover guide for {code}</a>
+            <a className="text-link" href="/cheapest-month">Cheapest month by route</a>
             <a className="text-link" href={`/deals?origin=${code}`}>Fare drops from {code}</a>
             <a className="text-link" href="/guides/how-fare-alerts-work">How fare alerts work</a>
             <a className="text-link" href="/airports">All airports</a>
