@@ -23,6 +23,7 @@ function markers(html: string) {
     unusualTraffic: lower.includes('unusual traffic'),
     consent: lower.includes('consent.google') || lower.includes('before you continue'),
     afInitData: html.includes('AF_initDataCallback'),
+    ds1: html.includes('class="ds:1"'),
     flightData: html.includes('ds:1') || lower.includes('flight'),
     sorry: lower.includes('/sorry/'),
   };
@@ -67,6 +68,19 @@ export async function GET() {
       report.residential = await rawScrapingAnt(apiKey, url, {
         browser: 'false',
         proxy_type: 'residential',
+      });
+      report.usDatacenter = await rawScrapingAnt(apiKey, url, {
+        browser: 'false',
+        proxy_country: 'US',
+      });
+      report.usDatacenterCookies = await rawScrapingAnt(apiKey, url, {
+        browser: 'false',
+        proxy_country: 'US',
+        cookies: 'CONSENT=YES+cb.20210720-07-p0.en+FX+410;SOCS=CAESHAgBEhIaAB',
+      });
+      report.datacenterCookies = await rawScrapingAnt(apiKey, url, {
+        browser: 'false',
+        cookies: 'CONSENT=YES+cb.20210720-07-p0.en+FX+410;SOCS=CAESHAgBEhIaAB',
       });
       try {
         const results = await getFlights(query, {
