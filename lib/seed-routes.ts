@@ -35,6 +35,8 @@ export const SEED_ROUTES: Array<{ origin: string; destination: string }> = [
   { origin: 'MCI', destination: 'DFW' },
   { origin: 'MCI', destination: 'CUN' },
   { origin: 'MCI', destination: 'MIA' },
+  { origin: 'MCI', destination: 'SFO' },
+  { origin: 'MCI', destination: 'JFK' },
 ];
 
 // Extra origins (Dec 7, 2026 — Damian: the deals page was MCI-only, which

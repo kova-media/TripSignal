@@ -355,6 +355,61 @@ export const LAYOVER_GUIDES: LayoverGuide[] = [
       { label: 'Seattle airport to the city', url: 'https://terminalfox.com/sea/to-city/' },
     ],
   },
+  {
+    code: 'SFO',
+    city: 'San Francisco',
+    airportName: 'San Francisco International Airport',
+    minLayover: '5 hours',
+    verdict: 'BART runs straight downtown in about 30 minutes — one of the easier big-city exits.',
+    gettingIn: [
+      'The BART station is inside the International Terminal, on the Departures/Ticketing Level, G Gates side. From Terminals 1, 2, and 3, ride the free AirTrain to the Garage G/BART Station stop.',
+      'BART puts downtown San Francisco at about a 30-minute ride. Powell Street serves Union Square; Montgomery Street and Embarcadero serve the Financial District and Ferry Building. No change of train needed.',
+      'AirTrain is free and runs 24 hours; the Red Line loops the terminals, garages, and BART station.',
+    ],
+    windows: [
+      { hours: '4 hours', plan: 'Stay at the airport. Thirty minutes on BART each way, plus AirTrain, walks, and re-clearing security, leaves too little usable time downtown.' },
+      { hours: '8 hours', plan: 'BART to Embarcadero for the Ferry Building and waterfront, or Powell Street for Union Square and Chinatown, with a meal before riding back.' },
+      { hours: '12 hours', plan: 'Downtown plus the northern waterfront: Ferry Building, Embarcadero, and Fisherman’s Wharf or PIER 39, still back on BART with a wide buffer.' },
+    ],
+    gettingBack:
+      'Be on a BART train back at least 2 hours before departure: about 30 minutes riding, the AirTrain to your terminal if you are not flying from the International Terminal, and security.',
+    watchOut: [
+      'BART does not run all night and starts later on Sunday mornings — check the last trains back before planning a late return.',
+      'The Golden Gate Bridge is not downtown and not a walk from a BART station; do not try to squeeze it into a short window.',
+      'International arrivals: immigration and customs come before any of this — add that time to the minimum.',
+    ],
+    sources: [
+      { label: 'SFO public transit', url: 'https://www.flysfo.com/to-from/public-transit' },
+      { label: 'BART guide to SFO', url: 'https://www.bart.gov/sites/default/files/docs/SFOguide102721.pdf' },
+    ],
+  },
+  {
+    code: 'JFK',
+    city: 'New York City',
+    airportName: 'John F. Kennedy International Airport',
+    minLayover: '6 hours',
+    verdict: 'AirTrain plus LIRR reaches Midtown in about 30 minutes — if the layover is long enough for JFK itself.',
+    gettingIn: [
+      'Every rail trip starts with AirTrain JFK, which links all terminals to Jamaica and Howard Beach stations. Riding between terminals is free; the fare is charged only at Jamaica or Howard Beach.',
+      'Fastest to Manhattan: AirTrain to Jamaica, then the Long Island Rail Road to Penn Station or Grand Central Madison. The airport puts the whole trip at about 30 minutes.',
+      'By subway: the E from Jamaica reaches the Penn Station area in about 50 minutes; the A from Howard Beach reaches Lower Manhattan in about 60 minutes.',
+    ],
+    windows: [
+      { hours: '4 hours', plan: 'Stay at the airport. Terminal walks, the AirTrain, a transfer at Jamaica or Howard Beach, and re-clearing JFK security do not fit in four hours.' },
+      { hours: '8 hours', plan: 'LIRR to Grand Central or Penn Station, then one Midtown cluster: Grand Central Terminal, Bryant Park, and Times Square, with a meal before heading back.' },
+      { hours: '12 hours', plan: 'Midtown plus the south end of Central Park, or a Lower Manhattan day via the A train — pick one end of Manhattan, not both.' },
+    ],
+    gettingBack:
+      'Leave Manhattan at least 2.5 hours before departure. The trains are the predictable part; the AirTrain transfer, terminal walk, and JFK security lines are where the buffer goes.',
+    watchOut: [
+      'Jamaica and Howard Beach are different branches — board the AirTrain for the station your Manhattan plan needs.',
+      'Returning via Howard Beach, take a Far Rockaway-bound A train; Lefferts Blvd A trains do not stop there.',
+      'Road times to JFK are traffic- and construction-exposed; the airport itself pushes mass transit. International arrivals should add immigration and customs time to the minimum.',
+    ],
+    sources: [
+      { label: 'JFK public transportation', url: 'https://www.jfkairport.com/transportation/public-transport' },
+    ],
+  },
 ];
 
 export function getLayoverGuide(code: string): LayoverGuide | null {

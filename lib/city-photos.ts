@@ -1,4 +1,4 @@
-// Verified city photography for the 13 tracked airports (batch 96, Dec 14,
+// Verified city photography for the 15 tracked airports (batch 96, Dec 14,
 // 2026). Every photo is from Pexels (free license), its source page names
 // the city in title/description/location, and the CDN URL was checked live
 // (200 image/jpeg) before being added. Do not add a city here without the
@@ -124,6 +124,23 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     photographer: 'Chait Goli',
     alt: "Seattle skyline with the Space Needle and Mount Rainier behind it",
     focal: '50% 72%',
+  },
+  SFO: {
+    city: 'San Francisco',
+    image:
+      'https://images.pexels.com/photos/30894221/pexels-photo-30894221/free-photo-of-golden-gate-bridge-with-san-francisco-skyline.jpeg',
+    source: 'https://www.pexels.com/photo/golden-gate-bridge-with-san-francisco-skyline-30894221/',
+    photographer: 'Anatolii Grytsenko',
+    alt: 'The Golden Gate Bridge with the San Francisco skyline behind it',
+    focal: '50% 65%',
+  },
+  JFK: {
+    city: 'New York City',
+    image: 'https://images.pexels.com/photos/7078467/pexels-photo-7078467.jpeg',
+    source: 'https://www.pexels.com/photo/picturesque-cityscape-of-new-york-under-sundown-sky-7078467/',
+    photographer: 'Laura Tancredi',
+    alt: 'Manhattan skyline at dusk over the Hudson River',
+    focal: '50% 55%',
   },
 };
 

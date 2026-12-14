@@ -3469,5 +3469,1170 @@ export const LOUNGE_SEED_DATA: LoungeSeedEntry[] = [
     "source_name": "Miami International Airport",
     "source_url": "https://www.miami-airport.com/clubs-and-lounges.asp",
     "terminal": "Central Terminal, Concourse E"
+  },
+  {
+    "access_methods": [
+      "Admirals Club membership",
+      "Citi / AAdvantage Executive card",
+      "First/Business class on qualifying AA/oneworld flights",
+      "One-Day Pass",
+      "oneworld Sapphire/Emerald (qualifying international)"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Complimentary food and drinks",
+      "Full-service bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": "$79",
+    "guest_policy": "Members: immediate family or up to 2 guests (each with a same-day AA/oneworld boarding pass)",
+    "hourly_price": null,
+    "hours": "Daily 4:30 AM – 11:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate B13, Level 2, after security",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "American Airlines Admirals Club",
+    "source_name": "American Airlines",
+    "source_url": "https://www.aa.com/i18n/travelInformation/airportAmenities/sfo-club.html",
+    "terminal": "Harvey Milk Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Alaska Lounge membership",
+      "Alaska/Hawaiian First Class (flights 2,000+ miles)",
+      "oneworld premium cabin/status",
+      "Priority Pass (plus $15 fee, same-day Alaska/partner boarding pass)",
+      "Single-entry pass"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Wi-Fi",
+      "Food",
+      "Bar"
+    ],
+    "day_pass_price": "$70",
+    "guest_policy": "Members: partner and children under 21, or up to 2 friends, at no charge",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 12:00 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Retail Street, Level 2, after security (across from Gate B6)",
+    "max_stay": "4 hours (Priority Pass)",
+    "membership_required": false,
+    "name": "Alaska Lounge",
+    "source_name": "Alaska Airlines",
+    "source_url": "https://www.alaskaair.com/content/airport-lounge/day-pass",
+    "terminal": "Harvey Milk Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Delta Sky Club membership",
+      "Delta One / SkyTeam premium cabin",
+      "American Express Platinum (same-day Delta flight)",
+      "Delta SkyMiles Reserve (same-day Delta flight)",
+      "SkyTeam Elite Plus"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Wi-Fi",
+      "Hot food",
+      "Bar"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Up to 2 guests or immediate family at $50 per person per visit; entry within 3 hours of departure",
+    "hourly_price": null,
+    "hours": "Daily 4:30 AM – 11:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate C3, Level 2, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Delta Sky Club",
+    "source_name": "San Francisco International Airport",
+    "source_url": "http://www.flysfo.com/passengers/shop-dine-relax/lounges",
+    "terminal": "Harvey Milk Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Priority Pass (online booking; entry 2.5 hours before departure)",
+      "LoungeKey",
+      "Paid Club Pass (open to all passengers)"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Light bites and beverages",
+      "Bar",
+      "Wi-Fi",
+      "Showers ($25 per 30 minutes)"
+    ],
+    "day_pass_price": "$80",
+    "guest_policy": "Children under 2 enter free",
+    "hourly_price": null,
+    "hours": "Daily 4:30 AM – 11:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 3, just before Gate B4, after security",
+    "max_stay": "3 hours (Club Pass); 2.5 hours (Priority Pass/LoungeKey)",
+    "membership_required": false,
+    "name": "The Club SFO",
+    "source_name": "The Club Airport Lounges",
+    "source_url": "https://theclubairportlounges.com/lounges/sfo-the-club-terminal-1",
+    "terminal": "Harvey Milk Terminal 1"
+  },
+  {
+    "access_methods": [
+      "USO eligibility (active, Reserve, and National Guard military members and dependents)"
+    ],
+    "airport": "SFO",
+    "airside": false,
+    "amenities": [
+      "Lounge with TV",
+      "Computer/internet stations",
+      "Gaming lounge",
+      "Snacks and refreshments"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Military members and their families; free",
+    "hourly_price": null,
+    "hours": "Daily 7:00 AM – 8:00 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Mezzanine Level, before security",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "USO Center",
+    "source_name": "San Francisco International Airport",
+    "source_url": "http://www.flysfo.com/uso",
+    "terminal": "Harvey Milk Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Air Canada Signature Class / Business Class",
+      "Aeroplan 50K/75K/Super Elite",
+      "Star Alliance Gold",
+      "Chase Sapphire Reserve (same-day Star Alliance flight)",
+      "Paid lounge access add-on by fare"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Wi-Fi",
+      "Hot food",
+      "Bar",
+      "Outdoor terrace"
+    ],
+    "day_pass_price": "$49–$79 (fare add-on at booking; not sold at the door)",
+    "guest_policy": "Star Alliance Gold: 1 guest on a same-day Star Alliance flight",
+    "hourly_price": null,
+    "hours": "Daily 5:30 AM – 7:15 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4, after security",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "Air Canada Maple Leaf Lounge",
+    "source_name": "San Francisco International Airport",
+    "source_url": "http://www.flysfo.com/passengers/shop-dine-relax/lounges",
+    "terminal": "Terminal 2"
+  },
+  {
+    "access_methods": [
+      "Amex Platinum",
+      "Amex Business Platinum",
+      "Amex Centurion",
+      "Delta SkyMiles Reserve (same-day Delta flight)"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Wi-Fi",
+      "Hot food",
+      "Bar",
+      "Shower suite"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Platinum: guests $50 each (ages 2–17 $30, under 2 free), or 2 free guests after $75,000 annual spend; Centurion: 2 guests free; guests must be on the same flight",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 11:00 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Concourse D, Level 2, right after security near Compass Books and Napa Farms Market (temporary location while Terminal 3 lounge is rebuilt)",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "The Centurion Lounge (Temporary Location)",
+    "source_name": "San Francisco International Airport",
+    "source_url": "http://www.flysfo.com/passengers/shop-dine-relax/lounges",
+    "terminal": "Terminal 2"
+  },
+  {
+    "access_methods": [
+      "United Club membership",
+      "United Club one-time pass",
+      "United Club Card",
+      "Star Alliance Gold (eligible international itineraries)",
+      "Eligible United premium cabin"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Free snacks",
+      "Free drinks",
+      "Free high-speed Wi-Fi",
+      "Full-service bar"
+    ],
+    "day_pass_price": "$59",
+    "guest_policy": "Individual membership: no included guests (a $59 one-time pass can be bought per guest); All Access membership: up to 2 guests, or 1 guest and dependents under 18",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 11:00 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate E4, Level 3, after security",
+    "max_stay": "3 hours (one-time pass holders; no limit on connecting itineraries)",
+    "membership_required": false,
+    "name": "United Club (Gate E4)",
+    "source_name": "United Airlines",
+    "source_url": "https://www.united.com/en/us/fly/travel/airport/united-club-and-lounge-locations.html",
+    "terminal": "Terminal 3, Concourse E"
+  },
+  {
+    "access_methods": [
+      "United Club membership",
+      "United Club one-time pass",
+      "United Club Card",
+      "Star Alliance Gold (eligible international itineraries)",
+      "Eligible United premium cabin"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Free snacks",
+      "Free drinks",
+      "Free high-speed Wi-Fi",
+      "Full-service bar"
+    ],
+    "day_pass_price": "$59",
+    "guest_policy": "Individual membership: no included guests (a $59 one-time pass can be bought per guest); All Access membership: up to 2 guests, or 1 guest and dependents under 18",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 12:00 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Rotunda of the F Gates, Level 3, after security",
+    "max_stay": "3 hours (one-time pass holders; no limit on connecting itineraries)",
+    "membership_required": false,
+    "name": "United Club (F Gates Rotunda)",
+    "source_name": "United Airlines",
+    "source_url": "https://www.united.com/en/us/fly/travel/airport/united-club-and-lounge-locations.html",
+    "terminal": "Terminal 3, Concourse F"
+  },
+  {
+    "access_methods": [
+      "United Polaris business class (Standard/Flexible fares; Base fares excluded)",
+      "Long-haul Star Alliance premium cabin"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Full buffet",
+      "Pre-flight dining",
+      "Bar",
+      "Quiet suites",
+      "Showers",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "No guests on a Polaris ticket",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 12:00 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate G1, Level 2, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "United Polaris Lounge",
+    "source_name": "San Francisco International Airport",
+    "source_url": "https://www.flysfo.com/passengers/shop-dine-relax/lounges?page=1",
+    "terminal": "Dianne Feinstein International Terminal G"
+  },
+  {
+    "access_methods": [
+      "United Club membership",
+      "United Club one-time pass",
+      "United Club Card",
+      "Star Alliance Gold (eligible international itineraries)",
+      "Eligible United premium cabin"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Free snacks",
+      "Free drinks",
+      "Free high-speed Wi-Fi",
+      "Full-service bar",
+      "Showers"
+    ],
+    "day_pass_price": "$59",
+    "guest_policy": "Individual membership: no included guests (a $59 one-time pass can be bought per guest); All Access membership: up to 2 guests, or 1 guest and dependents under 18",
+    "hourly_price": null,
+    "hours": "Daily 7:00 AM – 1:15 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Between Gates G6 and G9, Level 3, after security",
+    "max_stay": "3 hours (one-time pass holders; no limit on connecting itineraries)",
+    "membership_required": false,
+    "name": "United Club (G Gates)",
+    "source_name": "United Airlines",
+    "source_url": "https://www.united.com/en/us/fly/travel/airport/united-club-and-lounge-locations.html",
+    "terminal": "Dianne Feinstein International Terminal G"
+  },
+  {
+    "access_methods": [
+      "Air France / KLM / SkyTeam First and Business class (international)",
+      "Flying Blue Gold, Platinum and Ultimate",
+      "SkyTeam Elite Plus (same-day SkyTeam international flight)"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "SkyTeam Elite Plus and La Première: 1 guest on a same-day SkyTeam international flight",
+    "hourly_price": null,
+    "hours": "Daily 9:30 AM – 12:45 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate A1, Level 3, after Security Checkpoint A (turn left)",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Air France - KLM Lounge",
+    "source_name": "San Francisco International Airport",
+    "source_url": "http://www.flysfo.com/passengers/shop-dine-relax/lounges",
+    "terminal": "Dianne Feinstein International Terminal A"
+  },
+  {
+    "access_methods": [
+      "Eligible premium passengers on Air France, KLM, Aeromexico, Philippine Airlines, Qatar Airways and SAS",
+      "Priority Pass (7:00 AM – 8:00 PM only)",
+      "Amex Platinum"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 7:00 AM – 12:45 AM (Priority Pass entry 7:00 AM – 8:00 PM)",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4, after security",
+    "max_stay": "3 hours (Priority Pass)",
+    "membership_required": false,
+    "name": "Golden Gate Lounge",
+    "source_name": "San Francisco International Airport",
+    "source_url": "https://www.flysfo.com/passengers/shop-dine-relax/lounges?page=1",
+    "terminal": "Dianne Feinstein International Terminal A"
+  },
+  {
+    "access_methods": [
+      "Eligible Air India and LOT Polish Airlines premium passengers",
+      "Star Alliance Gold",
+      "Priority Pass",
+      "Amex Platinum"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 7:00 AM – 12:30 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate A1, Level 4, after Security Checkpoint A (turn left)",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "Air India Maharaja Lounge",
+    "source_name": "San Francisco International Airport",
+    "source_url": "http://www.flysfo.com/passengers/shop-dine-relax/lounges",
+    "terminal": "Dianne Feinstein International Terminal A"
+  },
+  {
+    "access_methods": [
+      "British Airways and eligible oneworld First/Business class",
+      "oneworld Sapphire/Emerald"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi",
+      "Showers"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 11:30 AM and 1:30 PM – 6:45 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Between Gates A5 and A9, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "British Airways Lounge",
+    "source_name": "San Francisco International Airport",
+    "source_url": "http://www.flysfo.com/passengers/shop-dine-relax/lounges",
+    "terminal": "Dianne Feinstein International Terminal A"
+  },
+  {
+    "access_methods": [
+      "Cathay Pacific First/Business class",
+      "oneworld Sapphire/Emerald on a same-day oneworld flight"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi",
+      "Showers",
+      "Luggage storage"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Cathay Diamond: 2 guests; Cathay Gold: 1 guest (same-day oneworld flight)",
+    "hourly_price": null,
+    "hours": "Daily 7:25 AM – 10:55 AM and 6:55 PM – 10:25 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate A1, Level 4, south departure hall, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Cathay Pacific Lounge",
+    "source_name": "Cathay Pacific",
+    "source_url": "https://www.cathaypacific.com/cx/en_NP/destinations/lounges/san-francisco-sfo/cathay-pacific-lounge.html",
+    "terminal": "Dianne Feinstein International Terminal A"
+  },
+  {
+    "access_methods": [
+      "Eligible China Airlines, Vietnam Airlines and China Eastern premium passengers",
+      "Priority Pass (8:30 AM – 6:00 PM)",
+      "DragonPass (8:30 AM – 6:00 PM)",
+      "LoungeKey (8:30 AM – 6:00 PM)"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 8:30 AM – 11:40 PM (Priority Pass/DragonPass/LoungeKey 8:30 AM – 6:00 PM)",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate A1, Level 4, after Security Checkpoint A (turn left)",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "China Airlines Lounge",
+    "source_name": "San Francisco International Airport",
+    "source_url": "http://www.flysfo.com/passengers/shop-dine-relax/lounges",
+    "terminal": "Dianne Feinstein International Terminal A"
+  },
+  {
+    "access_methods": [
+      "Emirates First Class and Business Class (Saver, Flex, Flex Plus)",
+      "Emirates Skywards Gold and Platinum",
+      "Paid access (Emirates passengers, subject to availability)"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Showers"
+    ],
+    "day_pass_price": "$155 ($125 for Emirates Skywards members, plus tax; up to 4 hours)",
+    "guest_policy": "Skywards Gold: 1 guest; Skywards Platinum: 1 adult and 2 children under 17 (same Emirates flight)",
+    "hourly_price": null,
+    "hours": null,
+    "last_verified_at": "2026-12-14",
+    "location": "Between Gates A2 and A6, Level 3, after security",
+    "max_stay": "4 hours (paid access)",
+    "membership_required": false,
+    "name": "Emirates Lounge",
+    "source_name": "Emirates",
+    "source_url": "https://www.emirates.com/us/english/experience/our-lounges/paid-lounge-access/",
+    "terminal": "Dianne Feinstein International Terminal A"
+  },
+  {
+    "access_methods": [
+      "Virgin Atlantic Upper Class",
+      "Flying Club Gold",
+      "Delta One / SkyTeam Elite Plus on eligible international flights",
+      "Priority Pass (9:00 AM – 1:30 PM and 6:00 PM – 10:30 PM)"
+    ],
+    "airport": "SFO",
+    "airside": true,
+    "amenities": [
+      "A la carte dining",
+      "Bar",
+      "Wi-Fi",
+      "Showers"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Upper Class: no guest; Flying Club Gold: 1 guest on the same flight; entry from 3 hours before departure",
+    "hourly_price": null,
+    "hours": "Daily 9:00 AM – 10:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Near Gate A1, Level 5, after Security Checkpoint A (turn left, lift to Level 5)",
+    "max_stay": "3 hours (Priority Pass)",
+    "membership_required": false,
+    "name": "Virgin Atlantic Clubhouse",
+    "source_name": "San Francisco International Airport",
+    "source_url": "https://www.flysfo.com/passengers/shop-dine-relax/lounges?page=1",
+    "terminal": "Dianne Feinstein International Terminal A"
+  },
+  {
+    "access_methods": [
+      "Air France / KLM / SkyTeam First and Business class",
+      "Flying Blue Gold, Platinum and Ultimate",
+      "SkyTeam Elite Plus",
+      "Priority Pass (entry may be restricted 1:00 PM – 5:00 PM)",
+      "Amex Platinum"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi",
+      "Showers"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Priority Pass cardholder must be 21+; children under 2 enter free",
+    "hourly_price": null,
+    "hours": "Mon, Wed, Fri, Sun 12:00 PM – 12:00 AM; Tue, Thu, Sat 7:00 AM – 12:00 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 3, next to Gate 1, after security",
+    "max_stay": "3 hours (Priority Pass)",
+    "membership_required": false,
+    "name": "Air France Lounge",
+    "source_name": "JFK Airport",
+    "source_url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest",
+    "terminal": "Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Lufthansa Group and Star Alliance First/Business class",
+      "Miles & More HON Circle / Senator / Frequent Traveller",
+      "Star Alliance Gold",
+      "Priority Pass (Business Lounge only, Tue and Wed 5:30 PM – 10:30 PM)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 12:00 PM – 1:00 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 3, left after security, departures level",
+    "max_stay": "3 hours (Priority Pass)",
+    "membership_required": false,
+    "name": "Lufthansa Senator Lounge and Business Lounge",
+    "source_name": "JFK Airport",
+    "source_url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest",
+    "terminal": "Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Turkish Airlines Business/First class",
+      "Star Alliance Gold",
+      "Priority Pass (international flights, from 3 hours before departure)",
+      "Amex Platinum"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi",
+      "Showers"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 9:45 AM – 11:45 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 3, between Gates 2 and 3, after security",
+    "max_stay": "3 hours (Priority Pass)",
+    "membership_required": false,
+    "name": "Turkish Airlines Lounge",
+    "source_name": "JFK Airport",
+    "source_url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest",
+    "terminal": "Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Priority Pass",
+      "Amex Platinum",
+      "Contracted airline premium passengers"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar (cocktails cost extra)",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Mon, Thu, Sun 5:30 AM – 12:00 AM; Tue, Wed, Fri, Sat 9:00 AM – 12:00 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 3, near Gate 10, after security",
+    "max_stay": "3 hours",
+    "membership_required": false,
+    "name": "Primeclass Lounge",
+    "source_name": "JFK Airport",
+    "source_url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest",
+    "terminal": "Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Priority Pass (international flights only)",
+      "Amex Platinum",
+      "Paid entry"
+    ],
+    "airport": "JFK",
+    "airside": false,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Children under 2 enter free",
+    "hourly_price": null,
+    "hours": "Daily 8:00 AM – 12:00 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Departure Level, behind check-in counters E and F next to the TSA checkpoint, before security",
+    "max_stay": "3 hours",
+    "membership_required": false,
+    "name": "VIP ONE Lounge & Checkpoint",
+    "source_name": "Priority Pass",
+    "source_url": "https://www.prioritypass.com/en-GB/lounges/united-states-of-america/john-f-kennedy-international/jfk25-vip-one-lounge?sc=diners",
+    "terminal": "Terminal 1"
+  },
+  {
+    "access_methods": [
+      "Same-day Delta One ticket",
+      "Delta 360 members on a same-day Delta First ticket",
+      "Qualifying partner First/Business class (Air France, KLM, Korean Air, LATAM, Virgin Atlantic)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Brasserie table-service dining",
+      "Chef-assisted market",
+      "Premium bar",
+      "Wellness area with relaxation pods",
+      "Shower suites",
+      "Outdoor terrace",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "No guests for Delta One customers; eligible Delta 360 members may bring immediate family or up to 2 companions at $100 per person",
+    "hourly_price": null,
+    "hours": "Daily 4:30 AM – 11:00 PM (Brasserie 11:00 AM – 9:30 PM)",
+    "last_verified_at": "2026-12-14",
+    "location": "Between Concourses A and B, adjacent to the main security checkpoint, Level 4",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Delta One Lounge",
+    "source_name": "Delta Air Lines",
+    "source_url": "https://www.delta.com/ca/en/delta-sky-club/delta-one-lounge",
+    "terminal": "Terminal 4"
+  },
+  {
+    "access_methods": [
+      "Delta Sky Club membership",
+      "Delta One / SkyTeam premium cabin",
+      "American Express Platinum (same-day Delta flight)",
+      "Delta SkyMiles Reserve (same-day Delta flight)",
+      "SkyTeam Elite Plus"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Wi-Fi",
+      "Hot food",
+      "Bar",
+      "Sky Deck (outdoor terrace)"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Up to 2 guests or immediate family at $50 per person per visit; entry within 3 hours of departure",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 10:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Concourse A, near Gate A8, Level 4, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Delta Sky Club – Concourse A",
+    "source_name": "Delta Air Lines",
+    "source_url": "https://www.delta.com/us/en/delta-sky-club/locations",
+    "terminal": "Terminal 4, Concourse A"
+  },
+  {
+    "access_methods": [
+      "Delta Sky Club membership",
+      "Delta One / SkyTeam premium cabin",
+      "American Express Platinum (same-day Delta flight)",
+      "Delta SkyMiles Reserve (same-day Delta flight)",
+      "SkyTeam Elite Plus"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Wi-Fi",
+      "Hot food",
+      "Bar",
+      "Showers",
+      "Sky Deck (outdoor terrace)"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Up to 2 guests or immediate family at $50 per person per visit; entry within 3 hours of departure",
+    "hourly_price": null,
+    "hours": "Daily 4:45 AM – 11:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Concourse B, near Gate B31, Level 4, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Delta Sky Club – Concourse B",
+    "source_name": "Delta Air Lines",
+    "source_url": "https://www.delta.com/us/en/delta-sky-club/locations",
+    "terminal": "Terminal 4, Concourse B"
+  },
+  {
+    "access_methods": [
+      "Amex Platinum",
+      "Amex Business Platinum",
+      "Amex Centurion",
+      "Delta SkyMiles Reserve (same-day Delta flight)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Wi-Fi",
+      "Hot food",
+      "Two bars including 1850 speakeasy",
+      "Espresso bar",
+      "Equinox body lab"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Platinum: guests $50 each (ages 2–17 $30, under 2 free), or 2 free guests after $75,000 annual spend; Centurion: 2 guests free; guests must be on the same flight",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 10:00 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4, just past the TSA checkpoint, left of the escalators to the gate level",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "The Centurion Lounge",
+    "source_name": "JFK Airport",
+    "source_url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest",
+    "terminal": "Terminal 4"
+  },
+  {
+    "access_methods": [
+      "Capital One Venture X / Venture X Business (primary cardholders)",
+      "Capital One Venture / Spark Miles (paid entry)",
+      "Paid day pass (open to all travelers with a same-day boarding pass)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Dining stations",
+      "Full bar",
+      "Coffee bar",
+      "Private shower suites",
+      "Relaxation rooms",
+      "Wi-Fi"
+    ],
+    "day_pass_price": "$90 ($45 with a Capital One Venture or Spark Miles card)",
+    "guest_policy": "Venture X guests $45 per adult, $25 ages 17 and under (waived after $75,000 annual spend)",
+    "hourly_price": null,
+    "hours": "Open 24 hours",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 3, Retail Hall near Concourse B, after security",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "Capital One Lounge",
+    "source_name": "JFK Airport",
+    "source_url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest",
+    "terminal": "Terminal 4"
+  },
+  {
+    "access_methods": [
+      "Chase Sapphire Reserve / Sapphire Reserve for Business",
+      "J.P. Morgan Reserve",
+      "Ritz-Carlton Credit Card",
+      "Etihad Airways First/Business class and eligible Etihad Guest elites"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "A la carte dining",
+      "Bar",
+      "Wi-Fi",
+      "Bookable showers",
+      "Reflection room"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Up to 2 guests free, then $27 per guest; entry within 3 hours of departure",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 10:00 PM (hours may vary)",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4 mezzanine, above Gate A2, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Chase Sapphire Lounge by The Club with Etihad Airways",
+    "source_name": "Chase",
+    "source_url": "https://www.chase.com/sapphire-cards/lounges",
+    "terminal": "Terminal 4"
+  },
+  {
+    "access_methods": [
+      "Virgin Atlantic Upper Class",
+      "Flying Club Gold",
+      "Delta One on eligible transatlantic flights",
+      "Priority Pass (5:00 AM – 1:30 PM only)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "A la carte dining",
+      "Bar",
+      "Wi-Fi",
+      "Showers ($15 for Priority Pass members)"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Entry from 3 hours before departure; children under 2 enter free",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 8:00 AM and 2:00 PM – 11:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4, above Gates A4 and A5, after security",
+    "max_stay": "3 hours (Priority Pass)",
+    "membership_required": false,
+    "name": "Virgin Atlantic Clubhouse",
+    "source_name": "Priority Pass",
+    "source_url": "https://www.prioritypass.com/en-GB/lounges/united-states-of-america/john-f-kennedy-international/jfk22-virgin-atlantic-clubhouse",
+    "terminal": "Terminal 4, Concourse A"
+  },
+  {
+    "access_methods": [
+      "Emirates First Class and Business Class (Saver, Flex, Flex Plus)",
+      "Emirates Skywards Gold and Platinum",
+      "Paid access (Emirates passengers, subject to availability)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Shower suites",
+      "Direct boarding from lounge"
+    ],
+    "day_pass_price": "$155 ($125 for Emirates Skywards members, plus tax; up to 4 hours)",
+    "guest_policy": "Skywards Gold: 1 guest; Skywards Platinum: 1 adult and 2 children under 17 (same Emirates flight)",
+    "hourly_price": null,
+    "hours": "Daily 7:30 AM – 11:15 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4, near Gate A5, after security",
+    "max_stay": "4 hours (paid access)",
+    "membership_required": false,
+    "name": "Emirates Lounge",
+    "source_name": "Emirates",
+    "source_url": "https://www.emirates.com/us/english/experience/our-lounges/paid-lounge-access/",
+    "terminal": "Terminal 4, Concourse A"
+  },
+  {
+    "access_methods": [
+      "Air India First/Business class",
+      "Star Alliance Gold",
+      "Priority Pass (8:00 AM – 10:30 PM)",
+      "Amex Platinum"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Indian buffet",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Children under 2 enter free",
+    "hourly_price": null,
+    "hours": "Daily 7:00 AM – 10:00 PM (Priority Pass 8:00 AM – 10:30 PM)",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4, near Gate A5, after security",
+    "max_stay": "2 hours (Priority Pass)",
+    "membership_required": false,
+    "name": "Air India Maharaja Lounge",
+    "source_name": "Priority Pass",
+    "source_url": "https://www.prioritypass.com/en-GB/lounges/united-states-of-america/john-f-kennedy-international/jfk33-air-india-lounge",
+    "terminal": "Terminal 4, Concourse A"
+  },
+  {
+    "access_methods": [
+      "Paid hourly booking (no membership required)",
+      "Priority Pass (first hour covered)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Private lockable suite with daybed",
+      "Wi-Fi",
+      "Smart TV",
+      "Workstation with charging ports",
+      "Showers (add-on)"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Up to 3 guests may share the same suite at no extra charge (Priority Pass)",
+    "hourly_price": "$65 first hour; $40 per additional hour (Priority Pass)",
+    "hours": "Open 24 hours",
+    "last_verified_at": "2026-12-14",
+    "location": "Concourse B, Level 3, near Gate B39, after security",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "Minute Suites (Terminal 4)",
+    "source_name": "Priority Pass",
+    "source_url": "https://www.prioritypass.com/en-GB/lounges/united-states-of-america/john-f-kennedy-international/jfk17-minute-suites",
+    "terminal": "Terminal 4, Concourse B"
+  },
+  {
+    "access_methods": [
+      "JetBlue Mosaic 4 members",
+      "JetBlue Premier Cardmembers",
+      "Mint / Mint Flex fare",
+      "One-time pass (Mosaic 1-3 members and JetBlue Plus/Business Cardmembers only)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Fresh food",
+      "Bar",
+      "Wi-Fi",
+      "Two levels of seating/work space"
+    ],
+    "day_pass_price": "$59 (Mosaic 3) / $79 (Mosaic 1-2, JetBlue Plus and Business Cardmembers)",
+    "guest_policy": "Mosaic 4 and Premier Cardmembers: 1 guest free, $39 per additional guest; Mint travelers: $39 per guest; entry up to 3 hours before departure; Main Base and EvenMore Base fares excluded",
+    "hourly_price": null,
+    "hours": "Daily 5:00 AM – 10:00 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 3, across from Gate 526, after security",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "JetBlue BlueHouse",
+    "source_name": "JetBlue",
+    "source_url": "https://www.jetblue.com/bluehouse",
+    "terminal": "Terminal 5"
+  },
+  {
+    "access_methods": [
+      "Aer Lingus Business Class",
+      "AerClub Silver, Platinum and Concierge members",
+      "Bank of Ireland Mastercard Gold Business cardholders",
+      "Pre-paid lounge pass holders"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Hot and cold dining",
+      "Bar",
+      "Wi-Fi",
+      "Private shower suites",
+      "Quiet, dining and lounge seating zones",
+      "Runway views"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 1:00 PM – 10:00 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4 mezzanine, near Gate 602, after security (opened December 3, 2026)",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "Aer Lingus Lounge",
+    "source_name": "Aer Lingus",
+    "source_url": "https://mediacentre.aerlingus.com/pressrelease/details/108/26676",
+    "terminal": "Terminal 6"
+  },
+  {
+    "access_methods": [
+      "Eligible premium-cabin and status passengers on participating Terminal 6 airlines (e.g. ANA First/Business/Premium Economy, ANA Diamond/Platinum/Super Flyers, Star Alliance Gold on ANA flights; Condor Business Class)",
+      "Paid entry (price not published)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Food and beverages",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 10:00 AM – 12:00 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Level 4, near the TSA checkpoint, after security (opened December 3, 2026)",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "Horizons T6 Lounge",
+    "source_name": "JFK Airport",
+    "source_url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest/detail?poiId=4006622&name=Horizons%20T6%20Lounge&structureName=Terminal%206&returnTo=/dine-shop-relax/lounge-and-rest",
+    "terminal": "Terminal 6"
+  },
+  {
+    "access_methods": [
+      "Flagship First and Flagship Business Plus on qualifying flights",
+      "ConciergeKey on qualifying flights",
+      "British Airways First class"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "A la carte dining",
+      "Circular champagne bar",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 4:15 AM – 11:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Above Gate 14, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Chelsea Lounge",
+    "source_name": "American Airlines",
+    "source_url": "https://www.aa.com/web/i18n/travel-info/clubs/joint-premium-lounges.html",
+    "terminal": "Terminal 8"
+  },
+  {
+    "access_methods": [
+      "oneworld Emerald on qualifying flights",
+      "AAdvantage Executive Platinum / Platinum Pro (qualifying international)",
+      "oneworld First class",
+      "ConciergeKey on oneworld flights"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bar",
+      "Wi-Fi",
+      "Work pods",
+      "Runway views"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 4:15 AM – 11:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Above Gate 14, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Soho Lounge",
+    "source_name": "American Airlines",
+    "source_url": "https://www.aa.com/web/i18n/travel-info/clubs/joint-premium-lounges.html",
+    "terminal": "Terminal 8"
+  },
+  {
+    "access_methods": [
+      "Flagship Business on qualifying flights",
+      "oneworld Sapphire on qualifying flights",
+      "oneworld long-haul Business class",
+      "AAdvantage Platinum (qualifying international)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Food",
+      "Bridge Bar",
+      "Tasting Room",
+      "Wi-Fi"
+    ],
+    "day_pass_price": null,
+    "guest_policy": null,
+    "hourly_price": null,
+    "hours": "Daily 4:15 AM – 1:15 AM",
+    "last_verified_at": "2026-12-14",
+    "location": "Above Gate 12, after security",
+    "max_stay": null,
+    "membership_required": true,
+    "name": "Greenwich Lounge",
+    "source_name": "American Airlines",
+    "source_url": "https://www.aa.com/web/i18n/travel-info/clubs/joint-premium-lounges.html",
+    "terminal": "Terminal 8"
+  },
+  {
+    "access_methods": [
+      "Admirals Club membership",
+      "Citi / AAdvantage Executive card",
+      "First/Business class on qualifying AA/oneworld flights",
+      "One-Day Pass",
+      "oneworld Sapphire/Emerald (qualifying international)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Wi-Fi",
+      "Food",
+      "Bar",
+      "Kids room"
+    ],
+    "day_pass_price": "$79",
+    "guest_policy": "Members: immediate family or up to 2 guests (each with a same-day AA/oneworld boarding pass)",
+    "hourly_price": null,
+    "hours": "Daily 4:15 AM – 10:30 PM",
+    "last_verified_at": "2026-12-14",
+    "location": "Concourse C, third floor, across from Gate 42, after security",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "Admirals Club",
+    "source_name": "American Airlines",
+    "source_url": "https://www.aa.com/i18n/travel-info/clubs/admirals-club-access.html",
+    "terminal": "Terminal 8, Concourse C"
+  },
+  {
+    "access_methods": [
+      "Paid hourly booking (no membership required)",
+      "Priority Pass (first hour covered)"
+    ],
+    "airport": "JFK",
+    "airside": true,
+    "amenities": [
+      "Private lockable suite with daybed",
+      "Wi-Fi",
+      "Smart TV",
+      "Workstation with charging ports"
+    ],
+    "day_pass_price": null,
+    "guest_policy": "Up to 3 guests may share the same suite at no extra charge (Priority Pass)",
+    "hourly_price": "$65 first hour; $40 per additional hour (Priority Pass)",
+    "hours": "Open 24 hours (terminal access restricted 11:30 PM – 3:00 AM during redevelopment)",
+    "last_verified_at": "2026-12-14",
+    "location": "Concourse C, near Gate C37, after security",
+    "max_stay": null,
+    "membership_required": false,
+    "name": "Minute Suites (Terminal 8)",
+    "source_name": "JFK Airport",
+    "source_url": "https://www.jfkairport.com/dine-shop-relax/lounge-and-rest",
+    "terminal": "Terminal 8, Concourse C"
   }
 ];

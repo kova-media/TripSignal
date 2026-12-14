@@ -106,17 +106,6 @@ export default async function DestinationsPage() {
                 </a>
               );
             })}
-
-            <a className="cta-card" href="/alerts">
-              <span className="cta-kicker">Any route</span>
-              <strong>Watch any route</strong>
-              <span className="cta-sub">Set a target price to any airport. We check fares daily and email you when one drops under it.</span>
-            </a>
-            <a className="cta-card" href="/deals">
-              <span className="cta-kicker">This week</span>
-              <strong>Today&rsquo;s fare drops</strong>
-              <span className="cta-sub">The biggest price drops we have actually checked in the last seven days.</span>
-            </a>
           </div>
           <p>
             Going somewhere else? Set a <a href="/alerts">fare watch</a> to any airport, browse

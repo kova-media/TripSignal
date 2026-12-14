@@ -6,7 +6,7 @@ import type { Deal } from '@/lib/deals';
 // mirror of the airport hubs (/airports/[code], "cheap flights from X").
 // They exist for exactly the tracked airport set — the lounge-seed
 // airports in lib/airport-hubs.ts. Every seed route TripSignal checks
-// lands at one of these 13 codes, so no other destination has the
+// lands at one of these 15 codes, so no other destination has the
 // observation history to support a page; anything else 404s. If the
 // tracked set grows, these pages (and the sitemap paths below) grow
 // with it automatically.

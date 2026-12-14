@@ -2,7 +2,7 @@ import { LOUNGE_SEED_DATA, type LoungeSeedEntry } from '@/lib/lounge-seed-data';
 
 // Lounge access checker (Dec 14, 2026). Zero-credit by design: this reads
 // only the stored, verified seed records in lib/lounge-seed-data.ts
-// (118 lounges across the 13 tracked airports, checked 2026-12-10). It
+// (160 lounges across the 15 tracked airports, checked 2026-12-10/14). It
 // never calls the live Priority Pass lookup in lib/lounges-live.ts and
 // never touches the database, so it cannot trigger a search or a scrape.
 //
@@ -102,7 +102,7 @@ export function loungeAccessMethod(id: LoungeAccessMethodId): LoungeAccessMethod
   return LOUNGE_ACCESS_METHODS.find((method) => method.id === id)!;
 }
 
-// The 13 tracked airports, derived from the seed data itself (MCI first,
+// The 15 tracked airports, derived from the seed data itself (MCI first,
 // then alphabetical — same order as the airport hub pages), with how many
 // lounge records we hold for each.
 export const LOUNGE_ACCESS_AIRPORTS: Array<{ code: string; loungeCount: number }> = [
