@@ -117,7 +117,7 @@ export default async function DestinationsPage() {
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Destinations', path: '/destinations' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
-        .dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:8px 0 28px}
+        .legal-body{max-width:none}.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:8px 0 28px}
         .dest-card{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
         .dest-card:hover{border-color:var(--accent)}
         .dest-code{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}

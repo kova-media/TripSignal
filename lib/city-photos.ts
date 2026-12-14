@@ -10,6 +10,8 @@ export interface CityPhoto {
   source: string;
   photographer: string;
   alt: string;
+  /** object-position focal point so panoramic crops keep the city in frame. */
+  focal: string;
 }
 
 export const CITY_PHOTOS: Record<string, CityPhoto> = {
@@ -19,6 +21,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/city-skyline-under-blue-sky-5660080/',
     photographer: 'Giancarlo Rojas',
     alt: 'Kansas City skyline seen from Kaw Point Park under a clear blue sky',
+    focal: '50% 72%',
   },
   ATL: {
     city: 'Atlanta',
@@ -27,6 +30,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/atlanta-skyline-from-jackson-street-bridge-35420341/',
     photographer: 'Connor Scott McManus',
     alt: 'Atlanta skyline from the Jackson Street Bridge',
+    focal: '50% 50%',
   },
   BNA: {
     city: 'Nashville',
@@ -35,6 +39,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/nashville-skyline-with-pedestrian-bridge-at-sunrise-28981891/',
     photographer: 'Colon Freld',
     alt: 'Nashville skyline and pedestrian bridge over the Cumberland River at sunrise',
+    focal: '50% 45%',
   },
   CUN: {
     city: 'Cancun',
@@ -42,6 +47,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/an-aerial-shot-of-a-beautiful-beach-4306947/',
     photographer: 'Zachary DeBottis',
     alt: "Aerial view of Cancun's beachfront hotels and turquoise water",
+    focal: '50% 62%',
   },
   DEN: {
     city: 'Denver',
@@ -50,6 +56,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/denver-downtown-at-sunset-16108565/',
     photographer: 'Noel Aph',
     alt: 'Downtown Denver skyscrapers under a colorful sunset sky',
+    focal: '50% 68%',
   },
   DFW: {
     city: 'Dallas/Fort Worth',
@@ -57,6 +64,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/the-bank-of-america-plaza-at-dallas-texas-4658019/',
     photographer: 'Nate Hovee',
     alt: 'Dallas skyline at night with the illuminated Bank of America Plaza',
+    focal: '50% 45%',
   },
   LAS: {
     city: 'Las Vegas',
@@ -64,6 +72,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/high-angle-view-of-city-scape-833916/',
     photographer: 'Quintin Gellar',
     alt: 'Las Vegas skyline lit up at night',
+    focal: '50% 92%',
   },
   LAX: {
     city: 'Los Angeles',
@@ -72,6 +81,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/stunning-los-angeles-skyline-at-sunset-28738232/',
     photographer: 'Simon Steiner',
     alt: 'Downtown Los Angeles skyline at sunset',
+    focal: '50% 68%',
   },
   MCO: {
     city: 'Orlando',
@@ -80,6 +90,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/orlando-cityscape-at-twilight-with-lake-eola-31361485/',
     photographer: 'Dominik Gryzbon',
     alt: 'Orlando skyline reflected in Lake Eola at twilight',
+    focal: '50% 50%',
   },
   MIA: {
     city: 'Miami',
@@ -87,6 +98,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/aerial-view-of-a-city-during-sunset-8574509/',
     photographer: 'Brendon Spring',
     alt: "Aerial view of Miami's skyline at sunset",
+    focal: '50% 82%',
   },
   ORD: {
     city: 'Chicago',
@@ -94,6 +106,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/scenic-view-of-city-under-cloudy-sky-2627063/',
     photographer: 'Ricky Esquivel',
     alt: 'Downtown Chicago skyline at twilight along the waterfront',
+    focal: '50% 48%',
   },
   PHX: {
     city: 'Phoenix',
@@ -102,6 +115,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/sunset-over-phoenix-arizona-desert-landscape-32371655/',
     photographer: 'Nicole Seidl',
     alt: 'Phoenix cityscape and desert mountains with silhouetted cacti at sunset',
+    focal: '50% 78%',
   },
   SEA: {
     city: 'Seattle',
@@ -109,6 +123,7 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     source: 'https://www.pexels.com/photo/photo-of-seattle-skyline-1796730/',
     photographer: 'Chait Goli',
     alt: "Seattle skyline with the Space Needle and Mount Rainier behind it",
+    focal: '50% 72%',
   },
 };
 

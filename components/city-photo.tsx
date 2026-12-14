@@ -14,6 +14,7 @@ export function CityHero({ code, label }: { code: string; label?: string }) {
         height={900}
         sizes="(max-width: 900px) 100vw, 1200px"
         priority={false}
+        style={{ objectPosition: photo.focal }}
       />
       <figcaption>
         <strong>{label ?? photo.city}</strong>
@@ -42,6 +43,7 @@ export function CardPhoto({ code }: { code: string }) {
         height={360}
         sizes="(max-width: 640px) 100vw, 320px"
         loading="lazy"
+        style={{ objectPosition: photo.focal }}
       />
     </span>
   );
@@ -60,6 +62,7 @@ export function LayoverThumb({ code }: { code: string }) {
         height={180}
         sizes="104px"
         loading="lazy"
+        style={{ objectPosition: photo.focal }}
       />
     </span>
   );

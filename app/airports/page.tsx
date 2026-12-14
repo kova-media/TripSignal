@@ -64,7 +64,7 @@ export default async function AirportsPage() {
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Airports', path: '/airports' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
-        .airport-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:8px 0 28px}
+        .legal-body{max-width:none}.airport-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:8px 0 28px}
         .airport-card{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
         .airport-card:hover{border-color:var(--accent)}
         .airport-code{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}

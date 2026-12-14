@@ -32,6 +32,7 @@ export default function HomeDestinations() {
                 height={405}
                 sizes="(max-width: 640px) 100vw, 300px"
                 loading="lazy"
+                style={{ objectPosition: photo.focal }}
               />
               <span>
                 <strong>{photo.city}</strong>
@@ -41,22 +42,6 @@ export default function HomeDestinations() {
           );
         })}
       </div>
-      <p className="photo-credits">
-        City photos via Pexels:{' '}
-        {FEATURED.map((code, index) => {
-          const photo = CITY_PHOTOS[code];
-          return (
-            <span key={code}>
-              {index > 0 ? ' · ' : ''}
-              {photo.city} by{' '}
-              <a href={photo.source} target="_blank" rel="noopener noreferrer">
-                {photo.photographer}
-              </a>
-            </span>
-          );
-        })}
-        . Full credits on each destination page.
-      </p>
     </section>
   );
 }
