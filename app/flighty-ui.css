@@ -3,7 +3,7 @@
 .home-page .shell { width: min(1320px, calc(100% - 64px)); margin-inline: auto; }
 .home-page .home-hero { display: block !important; min-height: 0 !important; padding: 104px 0 92px !important; }
 .home-page .home-hero-copy { max-width: 880px !important; }
-.home-page .home-hero h1 { max-width: 900px !important; font-size: clamp(64px, 8vw, 112px) !important; line-height: .91 !important; letter-spacing: -.075em !important; }
+.home-page .home-hero h1 { max-width: 900px !important; font-size: clamp(64px, 8vw, 112px) !important; line-height: .91 !important; letter-spacing: -.02em !important; }
 .home-page .home-hero h1 em { color: var(--muted); }
 .home-page .lede { max-width: 650px !important; margin-top: 30px !important; font-size: 20px !important; line-height: 1.55 !important; }
 .home-page .hero-actions { margin-top: 34px !important; }
