@@ -116,18 +116,56 @@ const ektaCountryPages: Record<string, { region: 'europe' | 'asia'; slug: string
   PL: { region: 'europe', slug: 'poland' },
 };
 
-// European destinations for the trains/buses tile (Omio train pages).
-// US city -> state code, for FlixBus city pages
-// (flixbus.com/bus/<city>-<state>, verified Dec 14, 2026 for
-// las-vegas-nv, denver-co, chicago-il).
-const usCityStates: Record<string, string> = {
-  atlanta: 'ga', baltimore: 'md', boston: 'ma', charlotte: 'nc', chicago: 'il',
-  dallas: 'tx', denver: 'co', detroit: 'mi', 'fort lauderdale': 'fl',
-  houston: 'tx', 'las vegas': 'nv', 'los angeles': 'ca', miami: 'fl',
-  minneapolis: 'mn', newark: 'nj', 'new york': 'ny', orlando: 'fl',
-  philadelphia: 'pa', phoenix: 'az', 'salt lake city': 'ut',
-  'san diego': 'ca', 'san francisco': 'ca', seattle: 'wa',
-  'st. louis': 'mo', tampa: 'fl', washington: 'dc',
+// Trains/buses tile direction (Damian, Dec 14, 2026): the traveler just
+// landed in the flight destination, so that city must be the ORIGIN of
+// the train/bus search, with the onward destination left open. The first
+// version linked to "trains/buses TO <city>" pages, which is backwards.
+//
+// Europe: Omio search form with departure pre-filled via its documented
+// deep-link parameter (omio.com/?departure_fk=<city id>, per the
+// Travelpayouts Omio links guide; city IDs from Omio's Deeplink Creator
+// sheet, read Dec 14, 2026). Omio has no trains-from-<city> landing page
+// (that pattern 410s) and its city pages are trains-TO pages.
+// US: FlixBus search with departureCity=<city uuid>. The UUIDs were read
+// Dec 14, 2026 from each city's own flixbus.com/bus/<city>-<state> page,
+// which uses the same parameter for its "See map" departure link.
+// (Phoenix's city slug is phoenix-tempe-az; phoenix-az is generic.)
+const omioCityIds: Record<string, number> = {
+  amsterdam: 393153, athens: 381320, barcelona: 378468, berlin: 376217,
+  brussels: 369233, budapest: 383168, copenhagen: 377541, dublin: 384349,
+  frankfurt: 376460, geneva: 373096, lisbon: 398773, london: 380553,
+  madrid: 378655, milan: 388252, munich: 376946, nice: 379691,
+  paris: 379727, prague: 375859, rome: 388498, venice: 388743,
+  vienna: 368571, warsaw: 398532, zagreb: 383026, zurich: 373297,
+};
+
+const flixbusCityIds: Record<string, string> = {
+  atlanta: '2ff0f50f-381d-4b87-b2c9-9b8fa7795f1c',
+  baltimore: 'ff6921c7-4746-4553-8ef8-3bb7f19fc2bd',
+  boston: 'eeff627f-2fda-4e75-8468-783d47955b3a',
+  charlotte: 'bc2809c3-0b63-47af-aab0-3cc2efd3b0d8',
+  chicago: '97a51149-150b-4ecf-a1fa-aadaeb61bf02',
+  dallas: '54f13a66-59ee-41d4-b017-e4240add0403',
+  denver: 'e39e6d48-a9da-49fb-8a87-f1fe4b05a12f',
+  detroit: '1179ba8c-fdf3-467a-ae63-56d63f0658b5',
+  'fort lauderdale': '22928a23-60f2-458f-ba0c-f71bb398346b',
+  houston: '364040d5-ebfc-4628-b7b0-13e2377203c6',
+  'las vegas': '30e3dcd2-f9a7-4900-8f39-7a77c261904e',
+  'los angeles': '490d29d8-7151-4e05-86df-68fba4f000be',
+  miami: '7e3222bd-1bd2-4bd1-b22d-886c709fe095',
+  minneapolis: '6d6d6408-e004-422f-b794-b6301f80a596',
+  newark: 'f5987d0c-232d-4d9b-8112-4a834d0c7ebd',
+  'new york': 'c0a47c54-53ea-46dc-984b-b764fc0b2fa9',
+  orlando: '54712d5f-3a01-4a41-8468-bece9ec172d5',
+  philadelphia: 'fd509c08-0a3e-4a44-b933-79f4a9db13da',
+  phoenix: '1225fb13-2255-4263-a50f-08d088678438',
+  'salt lake city': '275b7a89-f864-4ec7-b2cd-0588b0704df5',
+  'san diego': '11347692-6eb9-4d05-b2b3-234d5b3a5e0e',
+  'san francisco': '65e6af81-18ec-4b36-9e19-d0b9e732eee6',
+  seattle: 'e449edce-f86a-4ddd-8d24-fc2af4ef5f6e',
+  'st. louis': '8e173706-dbc4-4622-91b8-dd37a7df6de5',
+  tampa: '77808b28-5212-45d0-8f45-cf6fb3b25f34',
+  washington: 'adcc1f7d-3bfe-471d-9946-28253814a09b',
 };
 
 const europeanCountryCodes = new Set([
@@ -267,31 +305,27 @@ function buildDestinationDeepLink(vertical: AffiliateVertical, context: Affiliat
   }
 
   if (vertical === 'trains_buses') {
-    // Damian, Dec 14, 2026: the old link never loaded the destination.
-    // It pointed at Klook's Europe rail search, which defaults to a
-    // London-Paris route and accepts no destination at all (only date
-    // and passengers), and non-European destinations fell back to a
-    // generic Klook transport page. Now the card lands on a page for
-    // the destination itself:
-    // - Europe: Omio's "Trains to <city>" page (omio.com/trains/<city>,
-    //   verified Dec 14, 2026 for budapest, paris, vienna, london —
-    //   real bookable trains into the city, departure selectable).
-    // - US: FlixBus's city page (flixbus.com/bus/<city>-<state>,
-    //   verified Dec 14, 2026 for las-vegas-nv, denver-co, chicago-il).
-    //   Omio's US pages need an opaque hash slug, so plain slugs 410.
+    // Origin = flight destination (Damian, Dec 14, 2026): the traveler
+    // just landed there and takes a train/bus FROM it, so the search
+    // opens with that city as departure and the onward destination
+    // open. Earlier versions linked trains/buses TO the city (backwards)
+    // and before that a Klook search that ignored the destination.
+    // - Europe: Omio search form, departure_fk pre-fill (documented
+    //   deep-link parameter; IDs in omioCityIds above).
+    // - US: FlixBus search, departureCity pre-fill (UUIDs above).
     // Neither is wrapped in Travelpayouts tracking: TripSignal has no
     // Omio/FlixBus program link configured, and destination correctness
     // beats tracking (Damian, Nov 24: "They all need to work"). Joining
     // the Omio Travelpayouts program would let these be wrapped later.
-    // Everywhere else the generic Klook transport link stands.
-    const citySlug = slugify(city);
-    if (!citySlug) return null;
+    // Unmapped cities keep the generic Klook transport link.
     if (europeanCountryCodes.has(countryCode)) {
-      return `https://www.omio.com/trains/${citySlug}`;
+      const omioId = omioCityIds[city.toLowerCase()];
+      if (omioId) return `https://www.omio.com/?departure_fk=${omioId}`;
+      return null;
     }
     if (countryCode === 'US') {
-      const state = usCityStates[city.toLowerCase()];
-      if (state) return `https://www.flixbus.com/bus/${citySlug}-${state}`;
+      const flixbusId = flixbusCityIds[city.toLowerCase()];
+      if (flixbusId) return `https://shop.flixbus.com/search?departureCity=${flixbusId}`;
     }
     return null;
   }
