@@ -16,9 +16,11 @@ import { Integration, type IntegrationOptions, type Query } from 'fast-flights-t
 // That is why every daily check failed Dec 12-14 while credits still
 // burned: consent pages parse to zero fares. Sending Google's consent
 // cookies with the fetch returned the full flight page (ds:1 data) on
-// every variant tested. Residential is not on the free plan (404 /
-// verification page), so there is no residential attempt anymore; the
-// retry is a second datacenter draw. A page without flight data is
+// every variant tested. Plain datacenter plus cookies was the most
+// reliable (2/2 full pages); the US-exit pool drew verification pages
+// half the time, so it is the retry, not the first attempt. Residential
+// is not on the free plan (404 / verification page), so there is no
+// residential attempt anymore. A page without flight data is
 // treated as blocked so the caller can fall back to a direct fetch
 // instead of parsing a wall.
 //
@@ -51,8 +53,8 @@ export class ScrapingAntIntegration extends Integration {
   async fetchHtml(q: Query | string, opts: IntegrationOptions = {}): Promise<string> {
     const url = typeof q === 'string' ? q : q.url();
     const attempts: Array<Record<string, string>> = [
-      { browser: 'false', proxy_country: 'US', cookies: CONSENT_COOKIES },
       { browser: 'false', cookies: CONSENT_COOKIES },
+      { browser: 'false', proxy_country: 'US', cookies: CONSENT_COOKIES },
     ];
     let lastError: Error | null = null;
     for (const params of attempts) {
