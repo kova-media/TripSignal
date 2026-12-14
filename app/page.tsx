@@ -17,6 +17,7 @@ import ProUpgrade from '@/components/pro-upgrade';
 import SampleAlert from '@/components/sample-alert';
 import Testimonials from '@/components/testimonials';
 import DealOfTheDay from '@/components/deal-of-the-day';
+import HomeDestinations from '@/components/home-destinations';
 
 import type { Metadata } from 'next';
 
@@ -39,6 +40,7 @@ export default function Home() {
       </section>
       <DiscoveryWithEmail />
       <section className="home-difference shell" id="how-it-works"><div className="home-difference-copy"><p className="section-kicker">How it works</p><h2>Set it once. We do the checking.</h2><p><a href="/guides/how-fare-alerts-work">How fare alerts work</a> · <a href="/airports">Start from your airport</a> · <a href="/destinations">Cheap flights to popular destinations</a></p></div><div className="home-steps"><article><span>1</span><h3>Set your watch</h3><p>Choose your route, travel window, cabin and target price.</p></article><article><span>2</span><h3>We keep watching</h3><p>TripSignal checks your watch on the schedule you choose.</p></article><article><span>3</span><h3>Get alerted</h3><p>When a fare matches your criteria, we’ll tell you.</p></article></div></section>
+      <HomeDestinations />
       <section className="product-preview shell"><HomeDashboard /></section>
       <section className="pricing-preview shell" aria-label="TripSignal pricing"><div className="pricing-preview-card"><div className="pricing-tier"><span>Free</span><strong>$0</strong><small>1 new watch each month</small><a className="button button-light" href="#explore">Start watching</a></div><div className="pricing-tier pricing-tier-pro"><span>TripSignal Pro</span><strong>$19.99</strong><small>per year · unlimited watches</small><ProUpgrade /></div></div><p style={{ textAlign: 'center', marginTop: 16 }}><a href="/pricing">See full pricing</a></p></section>
       <section className="sample-section shell" aria-label="Sample alert"><div className="sample-head"><h2>This is the whole email.</h2><p>One email, the moment a fare drops under your target. No noise, no spam.</p></div><SampleAlert /></section>

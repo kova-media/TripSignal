@@ -6,6 +6,7 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import { getLayoverGuide, LAYOVER_GUIDES, LAYOVER_GUIDES_CHECKED } from '@/lib/layovers';
 import { seedLoungeCount } from '@/lib/airport-hubs';
+import { CityHero } from '@/components/city-photo';
 import '../../legal.css';
 
 type Params = { code: string };
@@ -54,6 +55,7 @@ export default async function LayoverGuidePage({ params }: { params: Promise<Par
             times are typical scheduled times, not door-to-door.
           </p>
         </header>
+        <CityHero code={guide.code} label={`${guide.city} (${guide.code})`} />
         <div className="legal-body">
           <h2>Getting into {guide.city}</h2>
           {guide.gettingIn.map((paragraph) => (

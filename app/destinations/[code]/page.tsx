@@ -16,6 +16,7 @@ import type { Deal } from '@/lib/deals';
 import { getFareTrends, type FareTrend } from '@/lib/fare-trends';
 import TrendBadge from '@/components/trend-badge';
 import { SEED_ROUTES, EXTRA_SEED_ROUTES } from '@/lib/seed-routes';
+import { CityHero } from '@/components/city-photo';
 import '../../legal.css';
 
 type Params = { code: string };
@@ -126,6 +127,7 @@ export default async function DestinationPage({ params }: { params: Promise<Para
             don&rsquo;t sell tickets; set a watch and we&rsquo;ll email you when the fare drops.
           </p>
         </header>
+        <CityHero code={code} label={`${city} (${code})`} />
         <div className="legal-body">
           <div className="dest-actions">
             <a className="button button-primary" href={`/alerts?destination=${code}&trip=round-trip&cabin=economy`}>

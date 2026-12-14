@@ -6,6 +6,7 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { getLoungeCount } from '@/lib/airport-hubs';
 import { getDestinationSummaries } from '@/lib/destinations';
 import { findAirportByCode } from '@/lib/airports';
+import { CardPhoto } from '@/components/city-photo';
 import '../legal.css';
 
 export const metadata: Metadata = {
@@ -79,6 +80,7 @@ export default async function DestinationsPage() {
               const ret = cheapest ? shortDate(cheapest.returnDate) : null;
               return (
                 <a className="dest-card" href={`/destinations/${destination.code}`} key={destination.code}>
+                  <CardPhoto code={destination.code} />
                   <span className="dest-code">{destination.code}</span>
                   <strong>{destination.city}</strong>
                   {destination.name ? <span className="dest-name">{destination.name}</span> : null}

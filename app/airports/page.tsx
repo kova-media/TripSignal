@@ -5,6 +5,7 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import { TRACKED_AIRPORTS, getLoungeCount } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
+import { CardPhoto } from '@/components/city-photo';
 import '../legal.css';
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default async function AirportsPage() {
           <div className="airport-grid">
             {airports.map((airport) => (
               <a className="airport-card" href={`/airports/${airport.code}`} key={airport.code}>
+                <CardPhoto code={airport.code} />
                 <span className="airport-code">{airport.code}</span>
                 <strong>{airport.city}</strong>
                 {airport.name ? <span className="airport-name">{airport.name}</span> : null}

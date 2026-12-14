@@ -1,0 +1,123 @@
+// Verified city photography for the 13 tracked airports (batch 96, Dec 14,
+// 2026). Every photo is from Pexels (free license), its source page names
+// the city in title/description/location, and the CDN URL was checked live
+// (200 image/jpeg) before being added. Do not add a city here without the
+// same verification — a wrong-city photo is worse than none.
+export interface CityPhoto {
+  city: string;
+  /** Pexels CDN URL without sizing params; append via cityPhotoUrl(). */
+  image: string;
+  source: string;
+  photographer: string;
+  alt: string;
+}
+
+export const CITY_PHOTOS: Record<string, CityPhoto> = {
+  MCI: {
+    city: 'Kansas City',
+    image: 'https://images.pexels.com/photos/5660080/pexels-photo-5660080.jpeg',
+    source: 'https://www.pexels.com/photo/city-skyline-under-blue-sky-5660080/',
+    photographer: 'Giancarlo Rojas',
+    alt: 'Kansas City skyline seen from Kaw Point Park under a clear blue sky',
+  },
+  ATL: {
+    city: 'Atlanta',
+    image:
+      'https://images.pexels.com/photos/35420341/pexels-photo-35420341/free-photo-of-atlanta-skyline-from-jackson-street-bridge.jpeg',
+    source: 'https://www.pexels.com/photo/atlanta-skyline-from-jackson-street-bridge-35420341/',
+    photographer: 'Connor Scott McManus',
+    alt: 'Atlanta skyline from the Jackson Street Bridge',
+  },
+  BNA: {
+    city: 'Nashville',
+    image:
+      'https://images.pexels.com/photos/28981891/pexels-photo-28981891/free-photo-of-nashville-skyline-with-pedestrian-bridge-at-sunrise.jpeg',
+    source: 'https://www.pexels.com/photo/nashville-skyline-with-pedestrian-bridge-at-sunrise-28981891/',
+    photographer: 'Colon Freld',
+    alt: 'Nashville skyline and pedestrian bridge over the Cumberland River at sunrise',
+  },
+  CUN: {
+    city: 'Cancun',
+    image: 'https://images.pexels.com/photos/4306947/pexels-photo-4306947.jpeg',
+    source: 'https://www.pexels.com/photo/an-aerial-shot-of-a-beautiful-beach-4306947/',
+    photographer: 'Zachary DeBottis',
+    alt: "Aerial view of Cancun's beachfront hotels and turquoise water",
+  },
+  DEN: {
+    city: 'Denver',
+    image:
+      'https://images.pexels.com/photos/16108565/pexels-photo-16108565/free-photo-of-denver-downtown-at-sunset.jpeg',
+    source: 'https://www.pexels.com/photo/denver-downtown-at-sunset-16108565/',
+    photographer: 'Noel Aph',
+    alt: 'Downtown Denver skyscrapers under a colorful sunset sky',
+  },
+  DFW: {
+    city: 'Dallas/Fort Worth',
+    image: 'https://images.pexels.com/photos/4658019/pexels-photo-4658019.jpeg',
+    source: 'https://www.pexels.com/photo/the-bank-of-america-plaza-at-dallas-texas-4658019/',
+    photographer: 'Nate Hovee',
+    alt: 'Dallas skyline at night with the illuminated Bank of America Plaza',
+  },
+  LAS: {
+    city: 'Las Vegas',
+    image: 'https://images.pexels.com/photos/833916/pexels-photo-833916.jpeg',
+    source: 'https://www.pexels.com/photo/high-angle-view-of-city-scape-833916/',
+    photographer: 'Quintin Gellar',
+    alt: 'Las Vegas skyline lit up at night',
+  },
+  LAX: {
+    city: 'Los Angeles',
+    image:
+      'https://images.pexels.com/photos/28738232/pexels-photo-28738232/free-photo-of-stunning-los-angeles-skyline-at-sunset.jpeg',
+    source: 'https://www.pexels.com/photo/stunning-los-angeles-skyline-at-sunset-28738232/',
+    photographer: 'Simon Steiner',
+    alt: 'Downtown Los Angeles skyline at sunset',
+  },
+  MCO: {
+    city: 'Orlando',
+    image:
+      'https://images.pexels.com/photos/31361485/pexels-photo-31361485/free-photo-of-orlando-cityscape-at-twilight-with-lake-eola.jpeg',
+    source: 'https://www.pexels.com/photo/orlando-cityscape-at-twilight-with-lake-eola-31361485/',
+    photographer: 'Dominik Gryzbon',
+    alt: 'Orlando skyline reflected in Lake Eola at twilight',
+  },
+  MIA: {
+    city: 'Miami',
+    image: 'https://images.pexels.com/photos/8574509/pexels-photo-8574509.jpeg',
+    source: 'https://www.pexels.com/photo/aerial-view-of-a-city-during-sunset-8574509/',
+    photographer: 'Brendon Spring',
+    alt: "Aerial view of Miami's skyline at sunset",
+  },
+  ORD: {
+    city: 'Chicago',
+    image: 'https://images.pexels.com/photos/2627063/pexels-photo-2627063.jpeg',
+    source: 'https://www.pexels.com/photo/scenic-view-of-city-under-cloudy-sky-2627063/',
+    photographer: 'Ricky Esquivel',
+    alt: 'Downtown Chicago skyline at twilight along the waterfront',
+  },
+  PHX: {
+    city: 'Phoenix',
+    image:
+      'https://images.pexels.com/photos/32371655/pexels-photo-32371655/free-photo-of-sunset-over-phoenix-arizona-desert-landscape.jpeg',
+    source: 'https://www.pexels.com/photo/sunset-over-phoenix-arizona-desert-landscape-32371655/',
+    photographer: 'Nicole Seidl',
+    alt: 'Phoenix cityscape and desert mountains with silhouetted cacti at sunset',
+  },
+  SEA: {
+    city: 'Seattle',
+    image: 'https://images.pexels.com/photos/1796730/pexels-photo-1796730.jpeg',
+    source: 'https://www.pexels.com/photo/photo-of-seattle-skyline-1796730/',
+    photographer: 'Chait Goli',
+    alt: "Seattle skyline with the Space Needle and Mount Rainier behind it",
+  },
+};
+
+export function getCityPhoto(code: string): CityPhoto | null {
+  return CITY_PHOTOS[code.trim().toUpperCase()] ?? null;
+}
+
+/** Pexels CDN sizing: keep page weight sane, never ship originals. */
+export function cityPhotoUrl(photo: CityPhoto, width: number): string {
+  const height = Math.round((width * 9) / 16);
+  return `${photo.image}?auto=compress&cs=tinysrgb&w=${width}&h=${height}&fit=crop`;
+}

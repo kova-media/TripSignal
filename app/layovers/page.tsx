@@ -5,6 +5,7 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import { LAYOVER_GUIDES, LAYOVER_GUIDES_CHECKED } from '@/lib/layovers';
 import { seedLoungeCount } from '@/lib/airport-hubs';
+import { LayoverThumb } from '@/components/city-photo';
 import '../legal.css';
 
 export const metadata: Metadata = {
@@ -36,7 +37,8 @@ export default function LayoversIndexPage() {
           <div className="route-list">
             {LAYOVER_GUIDES.map((guide) => (
               <a className="route-row-card" key={guide.code} href={`/layovers/${guide.code}`}>
-                <span>
+                <LayoverThumb code={guide.code} />
+                <span style={{ flex: 1 }}>
                   <strong>
                     {guide.city} ({guide.code})
                   </strong>
