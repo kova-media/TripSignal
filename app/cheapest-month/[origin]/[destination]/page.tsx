@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: cityTitle.length <= 47 ? cityTitle : `Cheapest month to fly ${o} → ${d}`,
     path: `/cheapest-month/${o}/${d}`,
     description: cheapest
-      ? `${cheapest.label} is the cheapest month we've seen for ${fromName} to ${toName}, averaging ${priceLabel(cheapest.avg)} economy round trip across ${cheapest.count} checks. See every month's average and low.`
+      ? `${cheapest.label} is the cheapest month we've seen for ${fromName} to ${toName}, averaging ${priceLabel(cheapest.avg)} economy round trip across ${cheapest.count} checks.`
       : `Monthly average fares for ${fromName} to ${toName}, economy round trip, from fares TripSignal checked. See which month is cheapest.`,
   });
 }
