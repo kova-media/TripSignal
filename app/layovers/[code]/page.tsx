@@ -8,6 +8,7 @@ import { getLayoverGuide, LAYOVER_GUIDES, LAYOVER_GUIDES_CHECKED } from '@/lib/l
 import { seedLoungeCount } from '@/lib/airport-hubs';
 import { CityHero } from '@/components/city-photo';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
 type Params = { code: string };
 
@@ -27,11 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title: 'Layover guide not found',
     };
   }
-  return {
-    alternates: { canonical: `https://tripsignal.travel/layovers/${guide.code}` },
-    title: `${guide.city} (${guide.code}) layover guide: leaving the airport`,
-    description: `Can you leave ${guide.airportName} on a layover? Minimum ${guide.minLayover}, how to get into ${guide.city}, what fits in 4, 8, or 12 hours, and when to head back.`,
-  };
+  return pageMetadata({
+    title: `${guide.city} (${guide.code}) layover guide`,
+    description: `Can you leave ${guide.airportName} on a layover? Minimum ${guide.minLayover}, getting into ${guide.city}, 4, 8 or 12-hour plans, and when to head back.`,
+    path: `/layovers/${guide.code}`,
+  });
 }
 
 export default async function LayoverGuidePage({ params }: { params: Promise<Params> }) {

@@ -5,13 +5,13 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import RebookingForm from './form';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/rebooking' },
-  title: 'Rebooking alerts — get emailed if your booked flight gets cheaper',
-  description:
-    'Already booked a flight? TripSignal checks the same route, dates and cabin once a day and emails you if the fare drops at least $25 below what you paid, so you can rebook for credit.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Rebooking alerts for booked flights",
+  description: "Already booked? TripSignal checks your route, dates and cabin daily and emails you if the fare drops at least $25 below what you paid.",
+  path: "/rebooking",
+});
 
 export default function RebookingPage() {
   return (

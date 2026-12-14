@@ -11,6 +11,7 @@ import { getRouteTrend } from '@/lib/fare-trends';
 import TrendBadge from '@/components/trend-badge';
 import { findAirportByCode } from '@/lib/airports';
 import '../../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
 type Params = { origin: string; destination: string };
 
@@ -53,18 +54,23 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     latest = null;
     observations90d = 0;
   }
-  return {
-    alternates: { canonical: `https://tripsignal.travel/routes/${o}/${d}` },
+  // Latest fare is already loaded above, so the title can carry it at
+  // no extra database cost; long city names fall back to airport codes
+  // so the title stays within search-result length.
+  const fareTitle = latest ? `Cheap flights ${o} → ${d} from ${priceLabel(latest)}` : null;
+  const cityTitle = `${fromName} to ${toName} flights (${o}→${d})`;
+  return pageMetadata({
     // Thin history stays out of the index until the route has real data
     // behind it; the page itself keeps working for people either way.
     robots: observations90d >= ROUTE_INDEX_MIN_OBSERVATIONS_90D
       ? undefined
       : { index: false, follow: true },
-    title: `Cheap flights from ${fromName} to ${toName} (${o} → ${d})`,
+    title: fareTitle ?? (cityTitle.length <= 47 ? cityTitle : `Cheap flights ${o} → ${d}`),
+    path: `/routes/${o}/${d}`,
     description: latest
       ? `Latest fare ${fromName} to ${toName} is ${priceLabel(latest)} — see the 30-day low, average and full price history, all from fares TripSignal actually checked.`
-      : `Flight price history for ${fromName} to ${toName} — the latest fare, 30-day low and average, all from fares TripSignal actually checked.`,
-  };
+      : `Flight price history for ${fromName} to ${toName}: latest fare, 30-day low and average, from fares TripSignal actually checked.`,
+  });
 }
 
 // Price history as a plain SVG line chart — no chart library, no client

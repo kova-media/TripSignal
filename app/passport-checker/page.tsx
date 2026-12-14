@@ -6,13 +6,13 @@ import JsonLd from '@/components/json-ld';
 import PassportCheckerForm from './form';
 import { PASSPORT_COUNTRIES } from '@/lib/passport-rules';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/passport-checker' },
-  title: 'Passport validity and entry checker for US travelers',
-  description:
-    'Will your passport get you in? Check expiry rules (including the 6-month rule), blank-page requirements, and visa basics for US passport holders before you book.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Passport validity checker for US travelers",
+  description: "Will your passport get you in? Check expiry rules including the 6-month rule, blank-page requirements, and visa basics before you book.",
+  path: "/passport-checker",
+});
 
 export const revalidate = 86400;
 

@@ -5,12 +5,13 @@ import WeekendForm from './form';
 import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/weekend-getaways' },
-  title: 'Cheap weekend getaways',
-  description: 'The cheapest Friday-to-Sunday round trips from your airport — real fares from live checks, ranked cheapest first.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Cheap weekend getaways",
+  description: "The cheapest Friday-to-Sunday round trips from your airport — real fares from live checks, ranked cheapest first.",
+  path: "/weekend-getaways",
+});
 
 function addDays(iso: string, days: number) {
   const d = new Date(`${iso}T00:00:00Z`);

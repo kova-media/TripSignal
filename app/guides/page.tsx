@@ -5,12 +5,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/guides' },
-  title: 'Flight Deal Guides',
-  description: 'Practical guides from TripSignal on finding cheap flights and booking at the right time.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Flight Deal Guides",
+  description: "Practical guides from TripSignal on finding cheap flights and booking at the right time.",
+  path: "/guides",
+  type: 'article',
+});
 
 const guides = [
   {

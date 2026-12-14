@@ -14,13 +14,13 @@ import {
   type LoungeAccessResult,
 } from '@/lib/lounge-access';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/lounge-access' },
-  title: 'Lounge access checker',
-  description:
-    'Pick an airport and how you get into lounges — Priority Pass, a club membership, a premium-cabin ticket, a day pass, or a card — and see which lounges in our verified records list that access.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Lounge access checker",
+  description: "Pick an airport and how you get into lounges (Priority Pass, club membership, premium cabin, day pass or card) and see which lounges list that access.",
+  path: "/lounge-access",
+});
 
 function dateLabel(iso: string): string {
   const d = new Date(`${iso}T12:00:00Z`);

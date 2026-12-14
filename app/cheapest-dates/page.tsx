@@ -3,12 +3,13 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import CheapestDatesForm from './form';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/cheapest-dates' },
-  title: 'Cheapest dates to fly',
-  description: 'Pick a route and a month, and see which departure dates are cheapest — real fares from live checks, sampled across the month.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Cheapest dates to fly",
+  description: "Pick a route and a month, and see which departure dates are cheapest — real fares from live checks, sampled across the month.",
+  path: "/cheapest-dates",
+});
 
 export default async function CheapestDatesPage({ searchParams }: { searchParams?: Promise<{ origin?: string; destination?: string; month?: string }> }) {
   const params = (await searchParams) ?? {};

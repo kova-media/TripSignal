@@ -7,13 +7,13 @@ import FlightTimeForm, { type CalculatorAirport } from './form';
 import { FLIGHT_TIME_AIRPORTS } from '@/lib/flight-time-airports';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/flight-time-calculator' },
-  title: 'Flight time and arrival calculator',
-  description:
-    'Work out how long a flight takes and what time you land in local time — departure time, time zones, and daylight saving handled for you.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Flight time and arrival calculator",
+  description: "Work out how long a flight takes and what time you land in local time — departure time, time zones, and daylight saving handled for you.",
+  path: "/flight-time-calculator",
+});
 
 // Airport names and coordinates come from the site's airport database;
 // time zones are attached in lib/flight-time-airports.ts. The calculation

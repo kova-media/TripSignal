@@ -13,12 +13,13 @@ function displayAirport(record: { municipality: string; name: string }) {
   return record.municipality || record.name;
 }
 import styles from './lounges.module.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/lounges' },
-  title: 'Airport lounge guide',
-  description: 'See which airport lounges can work for a departure or layover, how to get in, what they cost and what is included.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Airport lounge guide",
+  description: "See which airport lounges can work for a departure or layover, how to get in, what they cost and what is included.",
+  path: "/lounges",
+});
 
 export const dynamic = 'force-dynamic';
 

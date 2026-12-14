@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/blog/why-flight-prices-change' },
-  title: 'Why flight prices change every day | TripSignal Blog',
-  description: 'The same seat can cost three different prices in a week. Here\u2019s what moves a fare \u2014 and what you can actually do about it.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Why flight prices change every day",
+  description: "The same seat can cost three different prices in a week. Here\\u2019s what moves a fare \\u2014 and what you can actually do about it.",
+  path: "/blog/why-flight-prices-change",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

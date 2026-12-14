@@ -5,12 +5,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/guides/cheap-flights' },
-  title: 'How to Find Cheap Flights',
-  description: 'Practical advice on finding cheap flights: flexible dates, fare alerts, alternate airports, and booking directly with airlines.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "How to Find Cheap Flights",
+  description: "Practical advice on finding cheap flights: flexible dates, fare alerts, alternate airports, and booking directly with airlines.",
+  path: "/guides/cheap-flights",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

@@ -3,12 +3,13 @@ import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/about' },
-  title: 'About TripSignal',
-  description: 'TripSignal monitors flight fares around the clock and emails you when a fare matches your criteria.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About",
+  description: "TripSignal monitors flight fares around the clock and emails you when a fare matches your criteria.",
+  path: "/about",
+});
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',

@@ -17,6 +17,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 // so refresh hourly instead of freezing the list at deploy time.
 export const revalidate = 3600;
 
+// lastmod for static/content pages: the date this content last shipped
+// (SEO audit fix). Bump when page content materially changes; dynamic
+// fare pages use their latest observation date instead.
+const CONTENT_LASTMOD = '2026-12-14';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!siteUrl) return [];
 
@@ -34,6 +39,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((route) => route.count90d >= ROUTE_INDEX_MIN_OBSERVATIONS_90D)
       .map((route) => ({
         url: `${base}/routes/${route.origin}/${route.destination}`,
+        lastModified: route.latestObservedAt
+          ? new Date(route.latestObservedAt)
+          : CONTENT_LASTMOD,
         changeFrequency: 'weekly' as const,
         priority: 0.6,
       }));
@@ -50,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((route) => route.rankedMonths >= CHEAPEST_MONTH_INDEX_MIN_RANKED_MONTHS)
       .map((route) => ({
         url: `${base}/cheapest-month/${route.origin}/${route.destination}`,
+        lastModified: CONTENT_LASTMOD,
         changeFrequency: 'weekly' as const,
         priority: 0.6,
       }));
@@ -60,131 +69,157 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: base,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
       url: `${base}/alerts`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${base}/terms`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${base}/privacy`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${base}/refunds`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${base}/contact`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${base}/faq`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/about`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${base}/kansas`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${base}/guides`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/guides/cheap-flights`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/when-to-book`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/mistake-fares`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/how-fare-alerts-work`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/cheap-southwest-flights`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/last-minute-flights`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/cheap-flights-to-europe`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/points-vs-cash`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/flying-with-kids`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/blog`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.6,
     },
     {
       url: `${base}/blog/why-flight-prices-change`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/blog/when-your-fare-alert-fires`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/blog/before-you-book-that-cheap-fare`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/blog/cheapest-flight-different-airport`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/deals`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'daily',
       priority: 0.7,
     },
     {
       url: `${base}/routes`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
@@ -192,36 +227,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...routeEntries,
     {
       url: `${base}/cheapest-dates`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/weekend-getaways`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.6,
     },
     {
       url: `${base}/pricing`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/anywhere`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/lounges`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/rebooking`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
       url: `${base}/airports`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
@@ -229,42 +271,50 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // destinations and lounges.
     ...TRACKED_AIRPORTS.map((code) => ({
       url: `${base}/airports/${code}`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
     {
       url: `${base}/destinations`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     // Mirror pages: cheap flights into each tracked airport.
     ...TRACKED_AIRPORTS.map((code) => ({
       url: `${base}/destinations/${code}`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
     {
       url: `${base}/good-price-checker`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/baggage-fees`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/lounge-access`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/flight-time-calculator`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/cheapest-month`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
@@ -272,27 +322,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cheapestMonthEntries,
     {
       url: `${base}/layovers`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     // One layover guide per tracked airport.
     ...LAYOVER_GUIDES.map((guide) => ({
       url: `${base}/layovers/${guide.code}`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
     {
       url: `${base}/passport-checker`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/credits`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.3,
     },
     {
       url: `${base}/embed`,
+      lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',
       priority: 0.5,
     },

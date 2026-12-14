@@ -7,13 +7,13 @@ import { LAYOVER_GUIDES, LAYOVER_GUIDES_CHECKED } from '@/lib/layovers';
 import { seedLoungeCount } from '@/lib/airport-hubs';
 import { LayoverThumb } from '@/components/city-photo';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/layovers' },
-  title: 'Airport layover guides: can you leave and see the city?',
-  description:
-    'How much layover you need to leave the airport and see the city at the airports TripSignal tracks — trains, ride times, what fits in 4, 8, or 12 hours, and when to stay put.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Airport layover guides",
+  description: "How much layover you need to leave the airport and see the city at the airports TripSignal tracks: trains, ride times, and 4, 8 or 12-hour plans.",
+  path: "/layovers",
+});
 
 export const revalidate = 86400;
 

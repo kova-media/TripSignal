@@ -4,13 +4,13 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/embed' },
-  title: 'Embed live fare drops on your site',
-  description:
-    'Add a free TripSignal widget showing current flight fare drops to your blog or website. One iframe snippet, updates automatically.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Embed live fare drops on your site",
+  description: "Add a free TripSignal widget showing current flight fare drops to your blog or website. One iframe snippet, updates automatically.",
+  path: "/embed",
+});
 
 const SNIPPET = `<iframe src="https://tripsignal.travel/embed/deals" width="360" height="430" style="border:0;border-radius:16px;max-width:100%" title="Flight fare drops by TripSignal" loading="lazy"></iframe>`;
 

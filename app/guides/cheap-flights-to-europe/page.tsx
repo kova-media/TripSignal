@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/guides/cheap-flights-to-europe' },
-  title: 'How to Find Cheap Flights to Europe',
-  description: 'Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that actually cut the price.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "How to Find Cheap Flights to Europe",
+  description: "Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that actually cut the price.",
+  path: "/guides/cheap-flights-to-europe",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

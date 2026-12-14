@@ -3,12 +3,13 @@ import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/terms' },
-  title: 'Terms of Service',
-  description: 'Terms governing use of TripSignal, including flight fare monitoring, accounts, subscriptions and alerts.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service",
+  description: "Terms governing use of TripSignal, including flight fare monitoring, accounts, subscriptions and alerts.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

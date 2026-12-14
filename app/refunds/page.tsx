@@ -3,12 +3,13 @@ import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/refunds' },
-  title: 'Refund Policy',
-  description: 'TripSignal refund policy for paid flight fare monitoring and Pro subscriptions.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Refund Policy",
+  description: "TripSignal refund policy for paid flight fare monitoring and Pro subscriptions.",
+  path: "/refunds",
+});
 
 export default function RefundsPage() {
   return (

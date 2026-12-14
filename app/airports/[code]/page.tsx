@@ -12,6 +12,7 @@ import TrendBadge from '@/components/trend-badge';
 import { SEED_ROUTES, EXTRA_SEED_ROUTES, SEED_ORIGINS } from '@/lib/seed-routes';
 import { CityHero } from '@/components/city-photo';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
 type Params = { code: string };
 
@@ -53,16 +54,16 @@ function fareDates(fare: HubFare) {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { code: rawCode } = await params;
   if (!/^[A-Za-z]{3}$/.test(rawCode) || !isTrackedAirport(rawCode)) {
-    return { title: 'Airport not found — TripSignal', robots: { index: false } };
+    return { title: 'Airport not found', robots: { index: false } };
   }
   const code = rawCode.toUpperCase();
   const record = await findAirportByCode(code).catch(() => null);
   const city = record?.municipality ?? code;
-  return {
-    alternates: { canonical: `https://tripsignal.travel/airports/${code}` },
-    title: `Cheap flights from ${city} (${code}) — fare drops, cheapest destinations, lounges`,
-    description: `Current fare drops departing ${city} (${code}), the cheapest destinations TripSignal has actually checked, cheap flights into ${code}, and its airport lounges.`,
-  };
+  return pageMetadata({
+    title: `Cheap flights from ${city} (${code})`,
+    description: `Fare drops departing ${city} (${code}), the cheapest destinations checked, cheap flights into ${code}, and its airport lounges.`,
+    path: `/airports/${code}`,
+  });
 }
 
 export default async function AirportHubPage({ params }: { params: Promise<Params> }) {

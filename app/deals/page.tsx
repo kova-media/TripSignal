@@ -14,12 +14,13 @@ import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { findAirportByCode } from '@/lib/airports';
 import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/deals' },
-  title: 'Flight fare drops this week',
-  description: 'The biggest flight fare drops TripSignal spotted in the last 7 days — real fares from live checks, updated daily. Set a watch and get alerted when your route drops.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Flight fare drops this week",
+  description: "The biggest flight fare drops TripSignal spotted in the last 7 days, from real live fare checks updated daily. Watch your route for alerts.",
+  path: "/deals",
+});
 
 function countryName(code: unknown) {
   const value = String(code ?? '').trim().toUpperCase();

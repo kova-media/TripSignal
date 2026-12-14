@@ -5,12 +5,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/guides/how-fare-alerts-work' },
-  title: 'How Fare Alerts Work',
-  description: 'How a fare alert watches a route for you, what makes it fire, and how to set one up so you only hear about it when the price is right.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "How Fare Alerts Work",
+  description: "How a fare alert watches a route for you, what makes it fire, and how to set one up so you only hear about it when the price is right.",
+  path: "/guides/how-fare-alerts-work",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

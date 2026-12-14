@@ -28,7 +28,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: 'TripSignal | Flight Price Alerts & Fare Monitoring', template: '%s | TripSignal' },
-  description: 'TripSignal monitors flight fares for the trips you care about and alerts you when prices match your target. Set your route, dates, cabin and price once, then let TripSignal keep checking.',
+  description: 'TripSignal monitors flight fares and alerts you when prices match your target. Set route, dates, cabin and price once; we keep checking.',
   keywords: ['flight price alerts','flight fare alerts','flight price tracker','airfare price tracker','cheap flight alerts','flight fare monitoring','airfare alerts','track flight prices','flight deal alerts'],
   applicationName: 'TripSignal', category: 'travel', creator: 'TripSignal', publisher: 'TripSignal',
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },

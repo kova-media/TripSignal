@@ -7,13 +7,13 @@ import JsonLd from '@/components/json-ld';
 import { getCheapestMonthRoutes, type CheapestMonthSummary } from '@/lib/cheapest-month';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/cheapest-month' },
-  title: 'Cheapest month to fly, by route',
-  description:
-    'Which month is cheapest to fly each route TripSignal watches — monthly average fares from real checks, economy round trip, so you can pick your travel month before you pick your dates.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Cheapest month to fly, by route",
+  description: "Which month is cheapest to fly each route TripSignal watches? Monthly average economy round-trip fares from real checks, by route.",
+  path: "/cheapest-month",
+});
 
 // Monthly averages move as checks accumulate; refresh hourly.
 export const revalidate = 3600;

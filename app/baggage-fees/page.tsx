@@ -6,13 +6,13 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { BAGGAGE_FEES, BAGGAGE_FEES_CHECKED } from '@/lib/baggage-fees';
 import '../legal.css';
 import styles from './page.module.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/baggage-fees' },
-  title: 'Airline baggage fees compared',
-  description:
-    'Carry-on and checked bag fees for major U.S. airlines compared: American, Delta, United, Southwest, Alaska, Hawaiian, JetBlue, Frontier, Allegiant and Sun Country, with the conditions that change the price.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Airline baggage fees compared",
+  description: "Carry-on and checked bag fees for 10 major U.S. airlines compared, with the fare, route and timing conditions that change the price.",
+  path: "/baggage-fees",
+});
 
 export const revalidate = 86400;
 

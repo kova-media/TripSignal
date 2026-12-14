@@ -13,6 +13,7 @@ import {
 } from '@/lib/cheapest-month';
 import { findAirportByCode } from '@/lib/airports';
 import '../../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
 type Params = { origin: string; destination: string };
 
@@ -45,17 +46,18 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const toName = to?.municipality ?? d;
   const cheapest = route?.cheapest ?? null;
   const indexable = (route?.rankedMonths ?? 0) >= CHEAPEST_MONTH_INDEX_MIN_RANKED_MONTHS;
-  return {
-    alternates: { canonical: `https://tripsignal.travel/cheapest-month/${o}/${d}` },
+  const cityTitle = `${fromName} to ${toName}: cheapest month`;
+  return pageMetadata({
     // A cheapest-month verdict needs at least two ranked months behind
     // it. Below that the page still works for people, but it is noindex
     // — same thin-data rule as the route price-history pages.
     robots: indexable ? undefined : { index: false, follow: true },
-    title: `Cheapest month to fly from ${fromName} to ${toName} (${o} → ${d})`,
+    title: cityTitle.length <= 47 ? cityTitle : `Cheapest month to fly ${o} → ${d}`,
+    path: `/cheapest-month/${o}/${d}`,
     description: cheapest
       ? `${cheapest.label} is the cheapest month we've seen for ${fromName} to ${toName}, averaging ${priceLabel(cheapest.avg)} economy round trip across ${cheapest.count} checks. See every month's average and low.`
-      : `Monthly average fares for ${fromName} to ${toName}, economy round trip, from fares TripSignal actually checked — see which month is cheapest to fly.`,
-  };
+      : `Monthly average fares for ${fromName} to ${toName}, economy round trip, from fares TripSignal checked. See which month is cheapest.`,
+  });
 }
 
 export default async function CheapestMonthRoutePage({ params }: { params: Promise<Params> }) {

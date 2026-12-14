@@ -7,12 +7,13 @@ import JsonLd from '@/components/json-ld';
 import { getRouteList, ROUTE_INDEX_MIN_OBSERVATIONS_90D, type RouteSummary } from '@/lib/route-history';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/routes' },
-  title: 'Flight price history by route',
-  description: 'Every route TripSignal watches, with the latest fare we saw and the lowest fare in the last 30 days — real fares from live checks, so you can tell whether a price is actually good.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Flight price history by route",
+  description: "Every route TripSignal watches, with the latest fare we saw and the 30-day low: real fares from live checks, so you can tell if a price is good.",
+  path: "/routes",
+});
 
 function priceLabel(value: number | null) {
   if (value === null) return '—';

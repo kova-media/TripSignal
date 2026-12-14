@@ -18,6 +18,7 @@ import TrendBadge from '@/components/trend-badge';
 import { SEED_ROUTES, EXTRA_SEED_ROUTES } from '@/lib/seed-routes';
 import { CityHero } from '@/components/city-photo';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
 type Params = { code: string };
 
@@ -48,16 +49,16 @@ function fareDates(fare: HubFare) {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { code: rawCode } = await params;
   if (!/^[A-Za-z]{3}$/.test(rawCode) || !isDestinationCode(rawCode)) {
-    return { title: 'Destination not found — TripSignal', robots: { index: false } };
+    return { title: 'Destination not found', robots: { index: false } };
   }
   const code = rawCode.toUpperCase();
   const record = await findAirportByCode(code).catch(() => null);
   const city = record?.municipality ?? code;
-  return {
-    alternates: { canonical: `https://tripsignal.travel/destinations/${code}` },
-    title: `Cheap flights to ${city} (${code}) — fare drops, cheapest origins, lounges`,
-    description: `Cheap flights to ${city} (${code}): current fare drops into ${code}, the cheapest origins to fly in from based on economy round-trip fares TripSignal has actually checked, and its airport lounges.`,
-  };
+  return pageMetadata({
+    title: `Cheap flights to ${city} (${code})`,
+    description: `Fare drops into ${city} (${code}), the cheapest origins to fly in from on economy round-trip fares we have checked, and its airport lounges.`,
+    path: `/destinations/${code}`,
+  });
 }
 
 export default async function DestinationPage({ params }: { params: Promise<Params> }) {

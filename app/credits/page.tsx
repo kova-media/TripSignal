@@ -6,13 +6,13 @@ import JsonLd from '@/components/json-ld';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { CITY_PHOTOS, cityPhotoUrl } from '@/lib/city-photos';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/credits' },
-  title: 'Photo credits — TripSignal',
-  description:
-    'Credits for the city photography used across TripSignal destination, airport, and layover pages, with photographer names and source links.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Photo credits",
+  description: "Credits for the city photography used across TripSignal destination, airport, and layover pages, with photographer names and source links.",
+  path: "/credits",
+});
 
 export default function CreditsPage() {
   const photos = Object.entries(CITY_PHOTOS).sort((a, b) =>

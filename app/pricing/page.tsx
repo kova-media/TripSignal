@@ -6,12 +6,13 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import ProUpgrade from '@/components/pro-upgrade';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/pricing' },
-  title: 'Pricing — Free and Pro | TripSignal',
-  description: 'TripSignal is free to start: one new fare watch a month. TripSignal Pro is $19.99 a year for unlimited watches.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Pricing: Free and Pro",
+  description: "TripSignal is free to start: one new fare watch a month. TripSignal Pro is $19.99 a year for unlimited watches.",
+  path: "/pricing",
+});
 
 
 export default function PricingPage() {

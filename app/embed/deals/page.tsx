@@ -1,16 +1,19 @@
 import type { Metadata } from 'next';
 import { unstable_cache } from 'next/cache';
 import { getDeals, getRecentDeals, type Deal } from '@/lib/deals';
+import { pageMetadata } from '@/lib/seo';
 
 // Embeddable deals widget (Dec 14, 2026): a compact, frameable list of
 // current fare drops for other sites to iframe. The "Powered by
 // TripSignal" link is the point — every embed is a backlink. Data comes
 // from fare_observations only, cached an hour so embeds never hammer the
 // database, and no flight search ever runs for this page.
-export const metadata: Metadata = {
-  title: 'TripSignal fare drops',
+export const metadata: Metadata = pageMetadata({
+  title: "Fare drops",
+  description: "Current flight fare drops spotted by TripSignal.",
+  path: "/embed/deals",
   robots: { index: false, follow: false },
-};
+});
 
 const getEmbedDeals = unstable_cache(
   async (): Promise<{ deals: Deal[]; recent: boolean }> => {

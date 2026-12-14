@@ -8,13 +8,13 @@ import { getDestinationSummaries } from '@/lib/destinations';
 import { findAirportByCode } from '@/lib/airports';
 import { CardPhoto } from '@/components/city-photo';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/destinations' },
-  title: 'Cheap flights to popular destinations — fare drops and cheapest origins',
-  description:
-    'Cheap flights to every destination TripSignal tracks, with the cheapest economy round-trip fares we have actually checked, fare drops, and lounge counts. Pick where you want to go.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Cheap flights to popular destinations",
+  description: "Cheap flights to every destination TripSignal tracks: cheapest economy round-trip fares we have actually checked, fare drops, and lounge counts.",
+  path: "/destinations",
+});
 
 function priceLabel(value: number) {
   return `$${Math.round(value).toLocaleString()}`;

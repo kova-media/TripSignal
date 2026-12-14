@@ -1,13 +1,15 @@
+import type { Metadata } from 'next';
 import { getCurrentUser } from '@/lib/auth';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import TripDiscoveryDirect from '@/components/trip-discovery-direct';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/alerts' },
-  title: 'Create a Flight Price Alert',
-  description: 'Create a TripSignal flight price watch by choosing your route, travel window, cabin, stops and target fare.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Create a Flight Price Alert",
+  description: "Create a TripSignal flight price watch by choosing your route, travel window, cabin, stops and target fare.",
+  path: "/alerts",
+});
 
 export default async function AlertsPage() {
   const currentUser = await getCurrentUser();

@@ -35,10 +35,10 @@ export function CardPhoto({ code }: { code: string }) {
   const photo = getCityPhoto(code);
   if (!photo) return null;
   return (
-    <span className="card-photo" aria-hidden="true">
+    <span className="card-photo">
       <Image
         src={cityPhotoUrl(photo, 640)}
-        alt=""
+        alt={photo.alt}
         width={640}
         height={360}
         sizes="(max-width: 640px) 100vw, 320px"
@@ -54,10 +54,10 @@ export function LayoverThumb({ code }: { code: string }) {
   const photo = getCityPhoto(code);
   if (!photo) return null;
   return (
-    <span className="layover-thumb" aria-hidden="true">
+    <span className="layover-thumb">
       <Image
         src={cityPhotoUrl(photo, 320)}
-        alt=""
+        alt={photo.alt}
         width={320}
         height={180}
         sizes="104px"

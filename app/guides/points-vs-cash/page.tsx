@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/guides/points-vs-cash' },
-  title: 'Points vs. Cash: How to Decide',
-  description: 'Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Points vs. Cash: How to Decide",
+  description: "Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.",
+  path: "/guides/points-vs-cash",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

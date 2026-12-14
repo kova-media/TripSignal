@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/blog' },
-  title: 'TripSignal Blog',
-  description: 'Notes from TripSignal on flight prices, fare alerts, and booking smarter.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  description: "Notes from TripSignal on flight prices, fare alerts, and booking smarter.",
+  path: "/blog",
+  type: 'article',
+});
 
 const posts = [
   {

@@ -5,12 +5,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/guides/mistake-fares' },
-  title: 'Mistake Fares: How They Happen and How to Catch One',
-  description: 'What a mistake fare is, why it disappears fast, and how to catch one before the airline fixes the price.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Mistake fares: how to catch one",
+  description: "What a mistake fare is, why it disappears fast, and how to catch one before the airline fixes the price.",
+  path: "/guides/mistake-fares",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

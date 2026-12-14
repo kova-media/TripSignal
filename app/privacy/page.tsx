@@ -3,12 +3,13 @@ import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/privacy' },
-  title: 'Privacy Policy',
-  description: 'TripSignal privacy policy covering account information, flight watch criteria, alerts, billing and service data.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
+  description: "TripSignal privacy policy covering account information, flight watch criteria, alerts, billing and service data.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

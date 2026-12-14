@@ -13,13 +13,13 @@ import {
   type GoodPriceVerdict,
 } from '@/lib/good-price';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/good-price-checker' },
-  title: 'Is this a good price? Flight price checker',
-  description:
-    'Enter a route and the fare you found, and see how it compares with the economy round-trip fares TripSignal has actually observed on that route.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Is this a good price? Flight price checker",
+  description: "Enter a route and the fare you found, and see how it compares with the economy round-trip fares TripSignal has actually observed on that route.",
+  path: "/good-price-checker",
+});
 
 // Reads stored fare observations per request; runs no flight search.
 export const dynamic = 'force-dynamic';

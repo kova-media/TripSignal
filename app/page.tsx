@@ -20,10 +20,14 @@ import DealOfTheDay from '@/components/deal-of-the-day';
 import HomeDestinations from '@/components/home-destinations';
 
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "TripSignal | Flight Price Alerts & Fare Monitoring",
+  description: "TripSignal monitors flight fares and alerts you when prices match your target. Set route, dates, cabin and price once; we keep checking.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (

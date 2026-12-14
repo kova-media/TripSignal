@@ -5,12 +5,13 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/faq' },
-  title: 'Flight price alert FAQ',
-  description: 'Frequently asked questions about TripSignal flight price alerts: how fare monitoring works, pricing, and how to get the most out of your watches.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Flight price alert FAQ",
+  description: "Frequently asked questions about TripSignal flight price alerts: how fare monitoring works, pricing, and how to get the most out of your watches.",
+  path: "/faq",
+});
 
 const faqs: Array<{ q: string; a: string }> = [
   {

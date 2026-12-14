@@ -7,13 +7,13 @@ import { TRACKED_AIRPORTS, getLoungeCount } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
 import { CardPhoto } from '@/components/city-photo';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/airports' },
-  title: 'Airports TripSignal tracks — fare drops, cheapest fares and lounges',
-  description:
-    'Every airport TripSignal tracks, with current fare drops, the cheapest destinations we have actually checked, and lounge counts. Pick your airport.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Airports we track: fares and lounges",
+  description: "Every airport TripSignal tracks, with current fare drops, the cheapest destinations we have actually checked, and lounge counts. Pick your airport.",
+  path: "/airports",
+});
 
 export default async function AirportsPage() {
   const airports = await Promise.all(

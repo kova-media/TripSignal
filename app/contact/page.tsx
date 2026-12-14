@@ -4,12 +4,13 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import ContactForm from './contact-form';
 import '../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/contact' },
-  title: 'Contact',
-  description: 'Contact TripSignal about your account, flight watches, billing, refunds, privacy or service questions.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
+  description: "Contact TripSignal about your account, flight watches, billing, refunds, privacy or service questions.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

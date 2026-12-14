@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/guides/last-minute-flights' },
-  title: 'How to Find Last-Minute Flights',
-  description: 'Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "How to Find Last-Minute Flights",
+  description: "Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.",
+  path: "/guides/last-minute-flights",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

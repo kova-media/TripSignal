@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/guides/flying-with-kids' },
-  title: 'Flying With Kids Without Overpaying',
-  description: 'Family flights cost more than the fare: seats together, bags, and school-break prices. How to keep a family trip affordable.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Flying With Kids Without Overpaying",
+  description: "Family flights cost more than the fare: seats together, bags, and school-break prices. How to keep a family trip affordable.",
+  path: "/guides/flying-with-kids",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

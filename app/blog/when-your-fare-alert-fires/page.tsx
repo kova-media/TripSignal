@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/blog/when-your-fare-alert-fires' },
-  title: 'What to do when your fare alert fires | TripSignal Blog',
-  description: 'Your alert just fired and the fare is under your target. Here\u2019s how to turn that email into a booked ticket \u2014 fast.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "What to do when your fare alert fires",
+  description: "Your alert just fired and the fare is under your target. Here\\u2019s how to turn that email into a booked ticket \\u2014 fast.",
+  path: "/blog/when-your-fare-alert-fires",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

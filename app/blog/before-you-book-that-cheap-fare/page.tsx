@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/blog/before-you-book-that-cheap-fare' },
-  title: 'Before you book that cheap fare, check these five things | TripSignal Blog',
-  description: 'A low fare is only a good deal if the ticket actually works for your trip. Five things worth checking before you pay.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Before you book that cheap fare: 5 checks",
+  description: "A low fare is only a good deal if the ticket actually works for your trip. Five things worth checking before you pay.",
+  path: "/blog/before-you-book-that-cheap-fare",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',

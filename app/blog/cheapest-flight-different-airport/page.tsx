@@ -4,12 +4,14 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://tripsignal.travel/blog/cheapest-flight-different-airport' },
-  title: 'The cheapest flight might leave from a different airport | TripSignal Blog',
-  description: 'If you only ever check your closest airport, you may be paying more than you need to. Here is how to check nearby airports without fooling yourself.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Cheapest flight? Try a different airport",
+  description: "If you only ever check your closest airport, you may be paying more than you need to. Here is how to check nearby airports without fooling yourself.",
+  path: "/blog/cheapest-flight-different-airport",
+  type: 'article',
+});
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
