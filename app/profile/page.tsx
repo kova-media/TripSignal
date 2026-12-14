@@ -57,7 +57,7 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
   const watchIds = watches.map((row) => row.id);
   const lowestResult = watchIds.length ? await db.query<{ alert_id: string; lowest_price: string }>('select alert_id, min(price) as lowest_price from fare_observations where alert_id = any($1::uuid[]) group by alert_id', [watchIds]) : { rows: [] as { alert_id: string; lowest_price: string }[] };
   const lowestByAlert = new Map(lowestResult.rows.map((row) => [row.alert_id, Number(row.lowest_price)]));
-  const billingResult = await db.query<{ subscription_status: string; subscription_current_period_end: string | null; plan: string; bonus_watches: number }>('select subscription_status, subscription_current_period_end, plan, coalesce(bonus_watches, 0) as bonus_watches from users where id = $1 limit 1', [user.id]);
+  const billingResult = await db.query<{ subscription_status: string; subscription_current_period_end: string | null; plan: string; bonus_watches: number; search_credits: number }>('select subscription_status, subscription_current_period_end, plan, coalesce(bonus_watches, 0) as bonus_watches, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1', [user.id]);
   const billing = billingResult.rows[0];
   // ONE Pro definition, used for the heading, the upgrade button, and the
   // watches-left cap alike: plan='pro' or any live/lifetime status.
@@ -65,7 +65,8 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
   // Monthly usage counts ALL alerts created this month, including
   // soft-deleted ones, so delete-and-recreate cannot reset the free cap.
   const createdThisMonthResult = await db.query<{ count: string }>(`select count(*)::text as count from alerts where user_id = $1 and created_at >= date_trunc('month', now())`, [user.id]);
-  const watchesLeft = isPro ? null : Math.max(0, 1 + Number(billing?.bonus_watches ?? 0) - Number(createdThisMonthResult.rows[0]?.count ?? 0));
+  const searchCredits = Number(billing?.search_credits ?? 0);
+  const watchesLeft = isPro ? null : Math.max(0, 1 + Number(billing?.bonus_watches ?? 0) - Number(createdThisMonthResult.rows[0]?.count ?? 0)) + searchCredits;
   const signalsResult = await db.query<{ sent_at: string; offer: Record<string, unknown> }>('select s.sent_at, s.offer from signals s join alerts a on a.id = s.alert_id where a.user_id = $1 order by s.sent_at desc limit 3', [user.id]);
   const phoneResult = await db.query<{ phone: string | null; sms_opt_in: boolean }>('select phone, coalesce(sms_opt_in, false) as sms_opt_in from users where id = $1 limit 1', [user.id]).catch(() => ({ rows: [] as { phone: string | null; sms_opt_in: boolean }[] }));
   const phone = phoneResult.rows[0] ?? null;
@@ -91,7 +92,7 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
         </div>
       </section>
 
-      <div className={styles.stats}><div><span>Active watches</span><strong>{activeCount}</strong></div><div><span>Total alerts</span><strong>{watches.length}</strong></div><div><span>Watches left</span><strong>{watchesLeft === null ? '∞' : watchesLeft}</strong></div></div>
+      <div className={styles.stats}><div><span>Active watches</span><strong>{activeCount}</strong></div><div><span>Total alerts</span><strong>{watches.length}</strong></div><div><span>Watches left</span><strong>{watchesLeft === null ? '∞' : watchesLeft}</strong>{!isPro && searchCredits > 0 ? <small style={{ display: 'block', color: 'var(--muted)' }}>Includes {searchCredits} granted search{searchCredits === 1 ? '' : 'es'}</small> : null}</div></div>
 
       <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Your searches</p><h2 className={styles.sectionTitle}>{watches.length ? 'Fare watches' : 'Start your first fare watch'}</h2></div></div>{watches.length === 0 ? <div className={styles.empty}><h3 className={styles.emptyTitle}>Nothing is being watched yet.</h3><p className={styles.emptyText}>Tell TripSignal what a great fare looks like, then let us do the searching.</p><a className="button button-primary" href="/alerts">Create your first alert</a></div> : <div className={styles.alerts}>{watches.map((alert) => <article className={styles.alert} key={alert.id}><div className={styles.alertMain}><p className={styles.route}>{summarizeCriteria(alert.criteria)}</p><div className={styles.meta}><span>{alert.frequency}</span><span>{alert.last_checked_at ? `Last checked ${new Date(alert.last_checked_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : 'Not checked yet'}</span>{lowestByAlert.has(alert.id) ? <span>Lowest seen ${lowestByAlert.get(alert.id)?.toLocaleString()}</span> : null}</div></div><div className={styles.alertRight}><span className={`${styles.status} ${!alert.active ? styles.paused : ''}`}><i className={styles.dot} />{alert.active ? 'Watching' : 'Paused'}</span><AlertActions id={alert.id} active={alert.active} /></div></article>)}</div>}</section>
 

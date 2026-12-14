@@ -5,7 +5,7 @@ import { requireAdmin, isAdminError } from '@/lib/admin';
 import type { PoolClient } from 'pg';
 
 type RouteContext = { params: Promise<{ id: string }> };
-type AdminAction = 'demote_to_free' | 'grant_pro';
+type AdminAction = 'demote_to_free' | 'grant_pro' | 'grant_search_credits';
 
 const ALERT_FROM_EMAIL = 'TripSignal Alerts <alerts@tripsignal.travel>';
 
@@ -42,14 +42,28 @@ async function sendLifetimeProEmail(email: string) {
   if (error) throw new Error(error.message);
 }
 
+async function sendSearchCreditsEmail(email: string, amount: number, balance: number) {
+  if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured.');
+  const searches = amount === 1 ? '1 free TripSignal search' : `${amount} free TripSignal searches`;
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const { error } = await resend.emails.send({
+    from: ALERT_FROM_EMAIL,
+    to: [email],
+    subject: `You\u2019ve been given ${searches}`,
+    text: `You\u2019ve been given ${searches}.\n\nEach granted search lets you create one extra fare watch beyond the free monthly one. They do not expire, and your monthly free watch is always used first. Your balance is now ${balance} granted search${balance === 1 ? '' : 'es'}.\n\nCreate a watch at https://tripsignal.travel/alerts.\n\nTripSignal`,
+    html: `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free TripSignal searches</title></head><body style="margin:0;background:#f6f5f1;color:#151817;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f6f5f1"><tr><td align="center" style="padding:40px 18px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#fffefa;border:1px solid #dedfda"><tr><td style="height:5px;background:#5b8def;font-size:0;line-height:0">&nbsp;</td></tr><tr><td style="padding:34px 36px 12px"><div style="font-size:19px;line-height:24px;font-weight:800;letter-spacing:-.04em;color:#151817">TripSignal</div><div style="margin-top:9px;color:#5b8def;font-size:10px;line-height:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Granted searches</div></td></tr><tr><td style="padding:16px 36px 36px"><h1 style="margin:0;color:#151817;font-size:38px;line-height:40px;letter-spacing:-.055em">You have ${amount} extra search${amount === 1 ? '' : 'es'}.</h1><p style="margin:18px 0 0;color:#6f7471;font-size:16px;line-height:26px">Each granted search lets you create one extra fare watch beyond the free monthly one. They do not expire, and your monthly free watch is always used first.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;border:1px solid #dedfda;background:#f9f9f5"><tr><td style="padding:20px 22px"><div style="color:#151817;font-size:17px;line-height:26px;font-weight:700">Balance: ${balance} granted search${balance === 1 ? '' : 'es'}</div><div style="margin-top:7px;color:#6f7471;font-size:14px;line-height:23px">No payment required. No expiration.</div></td></tr></table><p style="margin:26px 0 0"><a href="https://tripsignal.travel/alerts" style="display:inline-block;background:#5b8def;color:#fff;text-decoration:none;padding:13px 20px;border-radius:7px;font-size:14px;line-height:18px;font-weight:700">Create a fare watch</a></p></td></tr><tr><td style="padding:20px 36px;border-top:1px solid #dedfda;color:#969b98;font-size:11px;line-height:17px">TripSignal \u00b7 automated fare monitoring<br>tripsignal.travel</td></tr></table></td></tr></table></body></html>`,
+  });
+  if (error) throw new Error(error.message);
+}
+
 export async function POST(request: Request, context: RouteContext) {
   try {
     const admin = await requireAdmin();
     await ensureSchema();
     const { id } = await context.params;
-    const body = (await request.json().catch(() => ({}))) as { action?: AdminAction };
+    const body = (await request.json().catch(() => ({}))) as { action?: AdminAction; amount?: unknown };
 
-    if (!['demote_to_free', 'grant_pro'].includes(body.action ?? '')) {
+    if (!['demote_to_free', 'grant_pro', 'grant_search_credits'].includes(body.action ?? '')) {
       return NextResponse.json({ error: 'Invalid admin action.' }, { status: 400 });
     }
 
@@ -60,14 +74,33 @@ export async function POST(request: Request, context: RouteContext) {
       await client.query('BEGIN');
       await client.query('select pg_advisory_xact_lock(hashtextextended($1, 0))', [id]);
 
-      const userResult = await client.query<{ id: string; email: string; plan: string; subscription_status: string }>(
-        'select id, email, plan, subscription_status from users where id = $1 limit 1',
+      const userResult = await client.query<{ id: string; email: string; plan: string; subscription_status: string; search_credits: number }>(
+        'select id, email, plan, subscription_status, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1',
         [id],
       );
       const user = userResult.rows[0];
       if (!user) {
         await client.query('ROLLBACK');
         return NextResponse.json({ error: 'User not found.' }, { status: 404 });
+      }
+
+      if (body.action === 'grant_search_credits') {
+        const amount = Number(body.amount);
+        if (!Number.isInteger(amount) || amount < 1 || amount > 1000) {
+          await client.query('ROLLBACK');
+          return NextResponse.json({ error: 'Grant between 1 and 1000 searches.' }, { status: 400 });
+        }
+        const updated = await client.query<{ search_credits: number }>(
+          'update users set search_credits = coalesce(search_credits, 0) + $2 where id = $1 returning search_credits',
+          [id, amount],
+        );
+        const balance = Number(updated.rows[0]?.search_credits ?? 0);
+        await insertAdminAudit(client, admin.email, 'grant_search_credits', id, { amount, balance });
+        await client.query('COMMIT');
+        let emailSent = true;
+        try { await sendSearchCreditsEmail(user.email, amount, balance); }
+        catch (emailError) { emailSent = false; console.error('TripSignal search credits email failed:', emailError); }
+        return NextResponse.json({ ok: true, amount, searchCredits: balance, emailSent });
       }
 
       if (body.action === 'grant_pro') {

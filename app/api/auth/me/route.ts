@@ -8,8 +8,8 @@ export async function GET() {
   try {
     await ensureSchema();
     const sql = getDb();
-    const result = await sql.query<{ subscription_status: string | null }>(
-      'select subscription_status from users where id = $1 limit 1',
+    const result = await sql.query<{ subscription_status: string | null; search_credits: number }>(
+      'select subscription_status, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1',
       [user.id],
     );
     const status = result.rows[0]?.subscription_status;
@@ -17,6 +17,7 @@ export async function GET() {
       authenticated: true,
       email: user.email,
       subscriptionActive: status === 'active' || status === 'trialing' || status === 'lifetime',
+      searchCredits: Number(result.rows[0]?.search_credits ?? 0),
     });
   } catch (error) {
     console.error('TripSignal auth/me lookup failed:', error);

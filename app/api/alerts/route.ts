@@ -114,7 +114,7 @@ export async function POST(request: Request) {
     try {
       await client.query('BEGIN');
       await client.query('select pg_advisory_xact_lock(hashtextextended($1, 0))', [userId]);
-      const accountResult = await client.query<{ plan: string; bonus_watches: number }>('select plan, coalesce(bonus_watches, 0) as bonus_watches from users where id = $1 limit 1', [userId]);
+      const accountResult = await client.query<{ plan: string; bonus_watches: number; search_credits: number }>('select plan, coalesce(bonus_watches, 0) as bonus_watches, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1', [userId]);
       const plan = accountResult.rows[0]?.plan ?? 'free';
       const monthlyLimit = 1 + Number(accountResult.rows[0]?.bonus_watches ?? 0);
       if (plan !== 'pro') {
@@ -122,8 +122,17 @@ export async function POST(request: Request) {
         // deleting must not reset the free cap.
         const alertCountResult = await client.query<{ count: string }>(`select count(*)::text as count from alerts where user_id = $1 and created_at >= date_trunc('month', now())`, [userId]);
         if (Number(alertCountResult.rows[0]?.count ?? 0) >= monthlyLimit) {
-          await client.query('ROLLBACK');
-          return NextResponse.json({ error: `Free accounts can create ${monthlyLimit} new watch${monthlyLimit === 1 ? '' : 'es'} each month. Upgrade to TripSignal Pro to create unlimited watches.`, code: 'FREE_ALERT_LIMIT', limit: monthlyLimit, period: 'month' }, { status: 403 });
+          // Monthly allowance is spent first; only then draw on granted
+          // search credits (admin grants, no expiry). Decrement happens in
+          // this same locked transaction, so a failed insert rolls it back
+          // and concurrent creations cannot double-spend a credit.
+          const credits = Number(accountResult.rows[0]?.search_credits ?? 0);
+          if (credits > 0) {
+            await client.query('update users set search_credits = search_credits - 1 where id = $1 and search_credits > 0', [userId]);
+          } else {
+            await client.query('ROLLBACK');
+            return NextResponse.json({ error: `Free accounts can create ${monthlyLimit} new watch${monthlyLimit === 1 ? '' : 'es'} each month. Upgrade to TripSignal Pro to create unlimited watches.`, code: 'FREE_ALERT_LIMIT', limit: monthlyLimit, period: 'month' }, { status: 403 });
+          }
         }
       }
       const inserted = await client.query<{ id: string }>(

@@ -50,6 +50,7 @@ export async function ensureSchema() {
       alter table users add column if not exists subscription_current_period_end timestamptz;
       alter table users add column if not exists referral_code text;
       alter table users add column if not exists bonus_watches integer not null default 0;
+      alter table users add column if not exists search_credits integer not null default 0;
       alter table users add column if not exists referred_by uuid;
       alter table users add column if not exists phone text;
       alter table users add column if not exists sms_opt_in boolean not null default false;
