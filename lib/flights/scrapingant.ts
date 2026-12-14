@@ -7,16 +7,38 @@ import { Integration, type IntegrationOptions, type Query } from 'fast-flights-t
 //
 // Credit cost (ScrapingAnt docs, Oct 2026): plain HTML datacenter 1;
 // Google domains cost 10 on datacenter; residential browser=false 25;
-// residential + JS 125. Start cheap (browser=false, datacenter) and step
-// up to residential only when the cheap fetch is blocked or empty.
-// Failed requests cost 0, so a blocked fetch that we retry on residential
-// only pays for the one that returns a page.
+// residential + JS 125. Failed requests cost 0.
+//
+// Dec 14, 2026 diagnosis (admin search-test): without consent cookies the
+// datacenter fetch is IP roulette — Google serves its consent wall
+// ("Before you continue", consent.google.com) to European exit IPs and a
+// "Verifying..." page to others, and only sometimes the real flight page.
+// That is why every daily check failed Dec 12-14 while credits still
+// burned: consent pages parse to zero fares. Sending Google's consent
+// cookies with the fetch returned the full flight page (ds:1 data) on
+// every variant tested. Residential is not on the free plan (404 /
+// verification page), so there is no residential attempt anymore; the
+// retry is a second datacenter draw. A page without flight data is
+// treated as blocked so the caller can fall back to a direct fetch
+// instead of parsing a wall.
 //
 // Mirrors the library's built-in BrightData integration: fetchHtml returns
 // the Google Flights search page HTML and fast-flights-ts parses the fares
 // out of it with parse().
 
 const SCRAPINGANT_BASE = 'https://api.scrapingant.com/v2/general';
+const CONSENT_COOKIES = 'CONSENT=YES+cb.20210720-07-p0.en+FX+410;SOCS=CAESHAgBEhIaAB';
+
+function isBlockedPage(html: string): boolean {
+  if (html.length < 1000) return true;
+  if (html.includes('g-recaptcha') || html.includes('id="captcha"')) return true;
+  if (html.includes('consent.google.com')) return true;
+  if (html.includes('sgsync-verification')) return true;
+  // A real Google Flights results page carries the ds:1 data script.
+  // Anything else (consent wall, verification, sorry page) has no fares.
+  if (!html.includes('class="ds:1"')) return true;
+  return false;
+}
 
 export class ScrapingAntIntegration extends Integration {
   private apiKey: string;
@@ -29,8 +51,8 @@ export class ScrapingAntIntegration extends Integration {
   async fetchHtml(q: Query | string, opts: IntegrationOptions = {}): Promise<string> {
     const url = typeof q === 'string' ? q : q.url();
     const attempts: Array<Record<string, string>> = [
-      { browser: 'false' },
-      { browser: 'false', proxy_type: 'residential' },
+      { browser: 'false', proxy_country: 'US', cookies: CONSENT_COOKIES },
+      { browser: 'false', cookies: CONSENT_COOKIES },
     ];
     let lastError: Error | null = null;
     for (const params of attempts) {
@@ -41,8 +63,8 @@ export class ScrapingAntIntegration extends Integration {
         const res = await fetch(`${SCRAPINGANT_BASE}?${qs}`, { signal: controller.signal });
         const html = await res.text();
         if (!res.ok) throw new Error(`ScrapingAnt error: HTTP ${res.status}`);
-        if (html.includes('g-recaptcha') || html.includes('id="captcha"') || html.length < 1000) {
-          lastError = new Error('ScrapingAnt returned a captcha or empty page');
+        if (isBlockedPage(html)) {
+          lastError = new Error('ScrapingAnt returned a consent, verification, or empty page');
           continue;
         }
         return html;
