@@ -53,6 +53,17 @@ export default async function AirportsPage() {
                 ) : null}
               </a>
             ))}
+
+            <a className="cta-card" href="/alerts">
+              <span className="cta-kicker">Any route</span>
+              <strong>Watch any route</strong>
+              <span className="cta-sub">Set a target price to any airport. We check fares daily and email you when one drops under it.</span>
+            </a>
+            <a className="cta-card" href="/deals">
+              <span className="cta-kicker">This week</span>
+              <strong>Today&rsquo;s fare drops</strong>
+              <span className="cta-sub">The biggest price drops we have actually checked in the last seven days.</span>
+            </a>
           </div>
           <p>
             Flying from somewhere else? Set a <a href="/alerts">fare watch</a> from any airport,
@@ -64,7 +75,7 @@ export default async function AirportsPage() {
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Airports', path: '/airports' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
-        .legal-body{max-width:none}.airport-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:8px 0 28px}
+        .legal-body{max-width:none}.airport-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:8px 0 28px}@media(max-width:1150px){.airport-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.airport-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .airport-card{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
         .airport-card:hover{border-color:var(--accent)}
         .airport-code{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}

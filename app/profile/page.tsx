@@ -79,7 +79,7 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
   const activeCount = activeWatches.length;
 
   return <main className={styles.page}>
-    <SiteHeader authenticated primaryHref="/alerts" primaryLabel="Create alert" />
+    <SiteHeader authenticated hideProfile primaryHref="/alerts" primaryLabel="Create alert" />
     <section className="shell"><div className={styles.main}>
       <div className={styles.masthead}><div><p className={styles.eyebrow}>TripSignal profile</p><h1 className={styles.title}>Welcome back, {firstName(user.name, user.email)}.</h1><p className={styles.email}>{user.email}</p></div><div className={styles.mastheadAction}><a className="button button-primary" href="/alerts">Create alert</a></div></div>
 

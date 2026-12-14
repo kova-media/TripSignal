@@ -17,11 +17,11 @@ export interface CityPhoto {
 export const CITY_PHOTOS: Record<string, CityPhoto> = {
   MCI: {
     city: 'Kansas City',
-    image: 'https://images.pexels.com/photos/5660080/pexels-photo-5660080.jpeg',
-    source: 'https://www.pexels.com/photo/city-skyline-under-blue-sky-5660080/',
-    photographer: 'Giancarlo Rojas',
-    alt: 'Kansas City skyline seen from Kaw Point Park under a clear blue sky',
-    focal: '50% 72%',
+    image: 'https://images.pexels.com/photos/349506/pexels-photo-349506.jpeg',
+    source: 'https://www.pexels.com/photo/grass-field-beside-building-structures-349506/',
+    photographer: 'Andrew Peterson',
+    alt: 'Union Station and the downtown Kansas City skyline seen from the Liberty Memorial lawn',
+    focal: '50% 75%',
   },
   ATL: {
     city: 'Atlanta',

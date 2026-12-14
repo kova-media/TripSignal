@@ -30,7 +30,7 @@ export default function HomeDestinations() {
                 alt={photo.alt}
                 width={720}
                 height={405}
-                sizes="(max-width: 640px) 100vw, 300px"
+                sizes="(max-width: 900px) 50vw, 400px"
                 loading="lazy"
                 style={{ objectPosition: photo.focal }}
               />
