@@ -116,8 +116,20 @@ const ektaCountryPages: Record<string, { region: 'europe' | 'asia'; slug: string
   PL: { region: 'europe', slug: 'poland' },
 };
 
-// Klook's Europe rail product only covers European destinations; other
-// destinations fall back to the generic Klook transport link.
+// European destinations for the trains/buses tile (Omio train pages).
+// US city -> state code, for FlixBus city pages
+// (flixbus.com/bus/<city>-<state>, verified Dec 14, 2026 for
+// las-vegas-nv, denver-co, chicago-il).
+const usCityStates: Record<string, string> = {
+  atlanta: 'ga', baltimore: 'md', boston: 'ma', charlotte: 'nc', chicago: 'il',
+  dallas: 'tx', denver: 'co', detroit: 'mi', 'fort lauderdale': 'fl',
+  houston: 'tx', 'las vegas': 'nv', 'los angeles': 'ca', miami: 'fl',
+  minneapolis: 'mn', newark: 'nj', 'new york': 'ny', orlando: 'fl',
+  philadelphia: 'pa', phoenix: 'az', 'salt lake city': 'ut',
+  'san diego': 'ca', 'san francisco': 'ca', seattle: 'wa',
+  'st. louis': 'mo', tampa: 'fl', washington: 'dc',
+};
+
 const europeanCountryCodes = new Set([
   'AT', 'BE', 'CH', 'CZ', 'DE', 'DK', 'ES', 'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IT', 'NL', 'PL', 'PT',
 ]);
@@ -255,26 +267,33 @@ function buildDestinationDeepLink(vertical: AffiliateVertical, context: Affiliat
   }
 
   if (vertical === 'trains_buses') {
-    // Klook sells specific train routes, so a train search needs a
-    // second city the traveler hasn't entered — an origin-only search
-    // is not possible (verified Nov 24: it auto-fills Paris and the
-    // search errors). The best destination-aware link is Klook's Europe
-    // rail search page for European destinations, with the trip's
-    // departure date and passenger count prefilled (verified Nov 24:
-    // the date is accepted; the route still defaults to London-Paris
-    // and the traveler picks their real route). Elsewhere the generic
-    // Klook transport link stands.
-    if (!europeanCountryCodes.has(countryCode)) return null;
-    const search = new URL('https://www.klook.com/en-US/rails-4/364891-europe/search/');
-    if (context.departureDate) search.searchParams.set('departure_date', context.departureDate);
-    search.searchParams.set('departure_time', '08:00');
-    search.searchParams.set('passengers', JSON.stringify([{
-      count: Number(context.passengers) || 1,
-      passenger_type: 'adult',
-      name: 'Adult',
-      ages: [],
-    }]));
-    return wrapKlookDeepLink(search.toString());
+    // Damian, Dec 14, 2026: the old link never loaded the destination.
+    // It pointed at Klook's Europe rail search, which defaults to a
+    // London-Paris route and accepts no destination at all (only date
+    // and passengers), and non-European destinations fell back to a
+    // generic Klook transport page. Now the card lands on a page for
+    // the destination itself:
+    // - Europe: Omio's "Trains to <city>" page (omio.com/trains/<city>,
+    //   verified Dec 14, 2026 for budapest, paris, vienna, london —
+    //   real bookable trains into the city, departure selectable).
+    // - US: FlixBus's city page (flixbus.com/bus/<city>-<state>,
+    //   verified Dec 14, 2026 for las-vegas-nv, denver-co, chicago-il).
+    //   Omio's US pages need an opaque hash slug, so plain slugs 410.
+    // Neither is wrapped in Travelpayouts tracking: TripSignal has no
+    // Omio/FlixBus program link configured, and destination correctness
+    // beats tracking (Damian, Nov 24: "They all need to work"). Joining
+    // the Omio Travelpayouts program would let these be wrapped later.
+    // Everywhere else the generic Klook transport link stands.
+    const citySlug = slugify(city);
+    if (!citySlug) return null;
+    if (europeanCountryCodes.has(countryCode)) {
+      return `https://www.omio.com/trains/${citySlug}`;
+    }
+    if (countryCode === 'US') {
+      const state = usCityStates[city.toLowerCase()];
+      if (state) return `https://www.flixbus.com/bus/${citySlug}-${state}`;
+    }
+    return null;
   }
 
   if (vertical === 'sim') {
