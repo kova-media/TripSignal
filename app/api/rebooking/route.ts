@@ -1,0 +1,121 @@
+import { NextResponse, after } from 'next/server';
+import { getDb, ensureSchema } from '@/lib/db';
+import { createMagicLink, getCurrentUser } from '@/lib/auth';
+import { sendMagicLinkEmail, sendRebookingWatchCreatedEmail } from '@/lib/email';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+
+type RebookingInput = {
+  origin?: string;
+  destination?: string;
+  departureDate?: string;
+  returnDate?: string;
+  cabin?: string;
+  pricePaid?: number;
+  email?: string;
+};
+
+function validEmail(email: string) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+function validDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json()) as RebookingInput;
+    const origin = String(body.origin ?? '').trim().toUpperCase();
+    const destination = String(body.destination ?? '').trim().toUpperCase();
+    const departureDate = String(body.departureDate ?? '').trim();
+    const returnDateRaw = String(body.returnDate ?? '').trim();
+    const returnDate = returnDateRaw ? returnDateRaw : null;
+    const cabin = String(body.cabin ?? 'economy').trim();
+    const pricePaid = Number(body.pricePaid);
+
+    if (!/^[A-Z]{3}$/.test(origin)) return NextResponse.json({ error: 'Origin must be a three-letter airport code.' }, { status: 400 });
+    if (!/^[A-Z]{3}$/.test(destination)) return NextResponse.json({ error: 'Destination must be a three-letter airport code.' }, { status: 400 });
+    if (origin === destination) return NextResponse.json({ error: 'Origin and destination cannot be the same airport.' }, { status: 400 });
+    if (!validDate(departureDate)) return NextResponse.json({ error: 'Enter a valid departure date.' }, { status: 400 });
+    const today = new Date().toISOString().slice(0, 10);
+    if (departureDate < today) return NextResponse.json({ error: 'The departure date cannot be in the past.' }, { status: 400 });
+    const maxDeparture = new Date();
+    maxDeparture.setUTCFullYear(maxDeparture.getUTCFullYear() + 1);
+    if (departureDate > maxDeparture.toISOString().slice(0, 10)) {
+      return NextResponse.json({ error: 'The departure date is too far out — airlines only sell about a year ahead.' }, { status: 400 });
+    }
+    if (returnDate !== null) {
+      if (!validDate(returnDate)) return NextResponse.json({ error: 'Enter a valid return date, or leave it blank for a one-way flight.' }, { status: 400 });
+      if (returnDate <= departureDate) return NextResponse.json({ error: 'The return date must be after the departure date.' }, { status: 400 });
+    }
+    if (!['economy', 'premium_economy', 'business', 'first'].includes(cabin)) return NextResponse.json({ error: 'Choose a valid cabin.' }, { status: 400 });
+    if (!Number.isFinite(pricePaid) || pricePaid <= 0 || pricePaid > 100000) return NextResponse.json({ error: 'Enter the price you paid.' }, { status: 400 });
+
+    await ensureSchema();
+    const currentUser = await getCurrentUser();
+    let userId = currentUser?.id;
+    let signInEmailSent = false;
+    const email = currentUser?.email ?? String(body.email ?? '').trim().toLowerCase();
+    if (!validEmail(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
+
+    // Same anonymous throttle as alert creation: a signed-out caller must
+    // not mint accounts and watches for any email address at will.
+    if (!userId) {
+      const ip = getClientIp(request);
+      if (!checkRateLimit(`rebooking-anon-email:${email}`, 5, 60 * 60 * 1000) || !checkRateLimit(`rebooking-anon-ip:${ip}`, 10, 60 * 60 * 1000)) {
+        return NextResponse.json({ error: 'Too many rebooking watch requests. Try again later.' }, { status: 429 });
+      }
+    }
+
+    // Signed-out creation follows the alerts flow: the watch is created
+    // inactive and pending verification, and only becomes active when the
+    // owner clicks the magic link. No confirmation email and no fare check
+    // until then, so nothing is sent to an unverified address.
+    const isAnonymous = !userId;
+    if (isAnonymous) {
+      const account = await createMagicLink(email);
+      await sendMagicLinkEmail(email, account.url);
+      userId = account.userId;
+      signInEmailSent = true;
+    }
+
+    const db = getDb();
+    const inserted = await db.query<{ id: string }>(
+      isAnonymous
+        ? `insert into rebooking_watches (email, user_id, origin, destination, departure_date, return_date, cabin, price_paid, active, pending_verification)
+           values ($1, $2, $3, $4, $5, $6, $7, $8, false, true) returning id`
+        : `insert into rebooking_watches (email, user_id, origin, destination, departure_date, return_date, cabin, price_paid)
+           values ($1, $2, $3, $4, $5, $6, $7, $8) returning id`,
+      [email, userId, origin, destination, departureDate, returnDate, cabin, pricePaid],
+    );
+    const watchId = inserted.rows[0]?.id ?? '';
+    if (!watchId) throw new Error('Could not create rebooking watch.');
+
+    if (isAnonymous) {
+      return NextResponse.json({ watchId, active: false, pendingVerification: true, accountCreated: true, signInEmailSent, confirmationSent: false });
+    }
+
+    // Confirmation email after the response, same as alert creation. No
+    // immediate fare check — the daily worker picks the watch up, which
+    // keeps provider searches to one per watch per day.
+    after(async () => {
+      try {
+        await sendRebookingWatchCreatedEmail(email, {
+          origin,
+          destination,
+          departureDate,
+          returnDate,
+          cabin: cabin as 'economy' | 'premium_economy' | 'business' | 'first',
+          pricePaid,
+        });
+      } catch (error) {
+        console.error('TripSignal rebooking confirmation email error:', error);
+      }
+    });
+
+    return NextResponse.json({ watchId, active: true, accountCreated: !currentUser, signInEmailSent });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Could not create rebooking watch.';
+    console.error('TripSignal rebooking watch creation error:', error);
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}

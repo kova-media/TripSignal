@@ -240,6 +240,28 @@ export async function ensureSchema() {
       create index if not exists affiliate_clicks_vertical_idx on affiliate_clicks (vertical, clicked_at desc);
       create index if not exists affiliate_clicks_provider_idx on affiliate_clicks (provider, clicked_at desc);
       create index if not exists affiliate_clicks_user_idx on affiliate_clicks (user_id, clicked_at desc);
+
+      create table if not exists rebooking_watches (
+        id uuid primary key default gen_random_uuid(),
+        email text not null,
+        user_id uuid references users(id) on delete set null,
+        origin text not null,
+        destination text not null,
+        departure_date date not null,
+        return_date date,
+        cabin text not null default 'economy',
+        price_paid numeric(10,2) not null,
+        lowest_seen numeric(10,2),
+        last_alerted_price numeric(10,2),
+        last_checked_at timestamptz,
+        active boolean not null default true,
+        pending_verification boolean not null default false,
+        created_at timestamptz not null default now(),
+        deleted_at timestamptz
+      );
+
+      create index if not exists rebooking_watches_due_idx on rebooking_watches (active, departure_date);
+      create index if not exists rebooking_watches_user_idx on rebooking_watches (user_id, created_at desc);
     `).then(() => undefined);
     globalForDb.tripsignalSchemaReady = schemaPromise;
     schemaPromise.catch(() => {

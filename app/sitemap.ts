@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SEED_ROUTES, EXTRA_SEED_ROUTES } from '@/lib/seed-routes';
+import { TRACKED_AIRPORTS } from '@/lib/airport-hubs';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
@@ -174,5 +175,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    {
+      url: `${base}/rebooking`,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+    {
+      url: `${base}/airports`,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+    // One hub page per tracked airport — fare drops, cheapest
+    // destinations and lounges.
+    ...TRACKED_AIRPORTS.map((code) => ({
+      url: `${base}/airports/${code}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    })),
   ];
 }

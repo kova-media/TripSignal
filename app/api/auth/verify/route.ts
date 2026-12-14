@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { consumeMagicLink } from '@/lib/auth';
 import { grantPendingReferral } from '@/lib/referrals';
 import { activatePendingAlerts } from '@/lib/alerts';
+import { activatePendingRebookingWatches } from '@/lib/rebooking';
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -25,6 +26,11 @@ export async function GET(request: Request) {
       await activatePendingAlerts(user.id);
     } catch (error) {
       console.error('TripSignal pending-alert activation error:', error);
+    }
+    try {
+      await activatePendingRebookingWatches(user.id);
+    } catch (error) {
+      console.error('TripSignal pending-rebooking activation error:', error);
     }
 
     const next = params.get('next');

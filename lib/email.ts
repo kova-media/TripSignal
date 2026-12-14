@@ -195,3 +195,55 @@ export async function sendFareSignalEmail(email: string, offers: FlightOffer[], 
   });
   if (error) throw new Error(error.message);
 }
+
+export type RebookingEmailDetails = {
+  origin: string;
+  destination: string;
+  departureDate: string;
+  returnDate: string | null;
+  cabin: AlertEmailCriteria['cabin'];
+  pricePaid: number;
+};
+
+function rebookingSummary(details: RebookingEmailDetails) {
+  const dates = details.returnDate
+    ? formatDateRange(details.departureDate, details.returnDate)
+    : formatDateRange(details.departureDate, details.departureDate, true);
+  return `${details.origin} → ${details.destination} · ${dates}${details.returnDate ? '' : ' · One way'} · ${cabinLabel(details.cabin)} · paid $${Math.round(details.pricePaid).toLocaleString()}`;
+}
+
+export async function sendRebookingWatchCreatedEmail(email: string, details: RebookingEmailDetails) {
+  const resend = getResend();
+  const summary = rebookingSummary(details);
+  const safeSummary = escapeHtml(summary);
+  const { error } = await resend.emails.send({
+    from: getFrom(),
+    to: [email],
+    subject: 'Your TripSignal rebooking watch is active',
+    text: `Your TripSignal rebooking watch is active.\n\n${summary}\n\nTripSignal will check this exact route, dates and cabin once a day. If the fare drops at least $25 below what you paid, we will email you so you can look at rebooking for credit. Whether you get credit or a refund depends on your airline's policy.`,
+    html: `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your TripSignal rebooking watch is active</title></head><body style="margin:0;background:${LIGHT_BG};color:${INK};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${LIGHT_BG}"><tr><td align="center" style="padding:40px 18px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${CARD};border:1px solid ${LINE}"><tr><td style="height:5px;background:${BLUE};font-size:0;line-height:0">&nbsp;</td></tr><tr><td style="padding:34px 36px 12px"><div style="font-size:19px;font-weight:800;letter-spacing:-.04em">TripSignal</div><div style="margin-top:9px;color:${BLUE};font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Rebooking watch active</div></td></tr><tr><td style="padding:16px 36px 36px"><h1 style="margin:0;color:${INK};font-size:38px;line-height:1.05;letter-spacing:-.055em">We&rsquo;re watching your booked flight.</h1><p style="margin:18px 0 0;color:${MUTED};font-size:16px;line-height:1.65">TripSignal will check this exact route, dates and cabin once a day.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;border:1px solid ${LINE};background:#f9f9f5"><tr><td style="padding:20px 22px;color:${INK};font-size:17px;line-height:1.55;font-weight:700">${safeSummary}</td></tr></table><p style="margin:24px 0 0;color:${MUTED};font-size:14px;line-height:1.65">If the fare drops at least $25 below what you paid, we&rsquo;ll email you so you can look at rebooking for credit. Whether you get credit or a refund depends on your airline&rsquo;s policy.</p><p style="margin:26px 0 0"><a href="https://tripsignal.travel/profile" style="display:inline-block;background:${BLUE};color:#fff;text-decoration:none;padding:13px 20px;border-radius:7px;font-size:14px;font-weight:700">Manage your watches</a></p></td></tr><tr><td style="padding:20px 36px;border-top:1px solid ${LINE};color:#969b98;font-size:11px;line-height:1.5">TripSignal · automated fare monitoring<br>tripsignal.travel</td></tr></table></td></tr></table></body></html>`,
+  });
+  if (error) throw new Error(error.message);
+}
+
+export async function sendRebookingDropEmail(email: string, details: RebookingEmailDetails, currentPrice: number) {
+  const resend = getResend();
+  const summary = rebookingSummary(details);
+  const safeSummary = escapeHtml(summary);
+  const paid = Math.round(details.pricePaid);
+  const now = Math.round(currentPrice);
+  const difference = paid - now;
+  const cabinQuery = details.cabin === 'business' ? ' business class' : details.cabin === 'first' ? ' first class' : '';
+  const query = details.returnDate
+    ? `Flights from ${details.origin} to ${details.destination} on ${details.departureDate} returning ${details.returnDate}${cabinQuery}`
+    : `Flights from ${details.origin} to ${details.destination} on ${details.departureDate}${cabinQuery}`;
+  const flightsUrl = `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}&hl=en&curr=USD&gl=us`;
+  const { error } = await resend.emails.send({
+    from: getFrom(),
+    to: [email],
+    subject: `Your booked flight dropped to $${now.toLocaleString()} · ${details.origin} → ${details.destination}`,
+    text: `The fare for your booked flight dropped.\n\n${summary}\n\nYou paid $${paid.toLocaleString()}. The same route, dates and cabin are now $${now.toLocaleString()} — $${difference.toLocaleString()} less.\n\nDepending on your airline's policy, rebooking the same flight may get you the difference back as credit or a refund. Check your airline's change policy before you cancel or rebook, and never cancel a ticket you still need until the new booking is confirmed.\n\nSee the current fare: ${flightsUrl}\nManage your watches: https://tripsignal.travel/profile\n\nPrices and availability can change. TripSignal does not sell tickets or guarantee fare availability.`,
+    html: `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your booked flight dropped in price</title></head><body style="margin:0;background:${LIGHT_BG};color:${INK};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${LIGHT_BG}"><tr><td align="center" style="padding:40px 18px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${CARD};border:1px solid ${LINE}"><tr><td style="height:5px;background:${BLUE};font-size:0;line-height:0">&nbsp;</td></tr><tr><td style="padding:34px 36px 12px"><div style="font-size:19px;font-weight:800;letter-spacing:-.04em">TripSignal</div><div style="margin-top:9px;color:${BLUE};font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Rebooking alert</div></td></tr><tr><td style="padding:16px 36px 36px"><h1 style="margin:0;color:${INK};font-size:38px;line-height:1.05;letter-spacing:-.055em">Your booked flight is $${difference.toLocaleString()} cheaper now.</h1><p style="margin:18px 0 0;color:${MUTED};font-size:16px;line-height:1.65">You paid $${paid.toLocaleString()}. The same route, dates and cabin are now $${now.toLocaleString()}.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;border:1px solid ${LINE};background:#f9f9f5"><tr><td style="padding:20px 22px;color:${INK};font-size:17px;line-height:1.55;font-weight:700">${safeSummary}</td></tr></table><p style="margin:24px 0 0;color:${MUTED};font-size:14px;line-height:1.65">Depending on your airline&rsquo;s policy, rebooking the same flight may get you the difference back as credit or a refund. Check your airline&rsquo;s change policy before you cancel or rebook, and never cancel a ticket you still need until the new booking is confirmed.</p><p style="margin:26px 0 0"><a href="${escapeHtml(flightsUrl)}" style="display:inline-block;background:${BLUE};color:#fff;text-decoration:none;padding:13px 20px;border-radius:7px;font-size:14px;font-weight:700">See the current fare</a></p><p style="margin:18px 0 0;color:${MUTED};font-size:13px;line-height:1.6"><a href="https://tripsignal.travel/profile" style="color:${BLUE};text-decoration:none">Manage your watches</a> · Prices and availability can change. TripSignal does not sell tickets or guarantee fare availability.</p></td></tr><tr><td style="padding:20px 36px;border-top:1px solid ${LINE};color:#969b98;font-size:11px;line-height:1.5">TripSignal · automated fare monitoring<br>tripsignal.travel</td></tr></table></td></tr></table></body></html>`,
+  });
+  if (error) throw new Error(error.message);
+}

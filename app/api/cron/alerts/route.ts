@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { runDueAlerts } from '@/lib/alerts';
+import { runRebookingChecks } from '@/lib/rebooking';
 import { ensureSchema } from '@/lib/db';
 import { sendCronFailureEmail } from '@/lib/email';
 
@@ -29,7 +30,17 @@ export async function GET(request: Request) {
         `Alert worker completed with ${summary.errors} failed alert${summary.errors === 1 ? '' : 's'} out of ${summary.checked} checked (${summary.signals} signals, ${summary.emails} emails, ${summary.digests} digests).`,
       );
     }
-    return NextResponse.json({ ok: true, ...summary });
+    // Rebooking watches ride along after the alert run, in their own
+    // try/catch: a rebooking failure must never break the alert run or
+    // trigger the cron failure email. One provider search per watch.
+    let rebooking: Awaited<ReturnType<typeof runRebookingChecks>> | { error: string };
+    try {
+      rebooking = await runRebookingChecks();
+    } catch (error) {
+      console.error('TripSignal rebooking worker error:', error);
+      rebooking = { error: error instanceof Error ? error.message : 'Rebooking check failed.' };
+    }
+    return NextResponse.json({ ok: true, ...summary, rebooking });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Alert worker failed.';
     console.error('TripSignal alert worker error:', error);

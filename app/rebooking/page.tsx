@@ -1,0 +1,71 @@
+import type { Metadata } from 'next';
+import SiteHeader from '@/components/site-header';
+import SiteFooter from '@/components/site-footer';
+import RebookingForm from './form';
+import '../legal.css';
+
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/rebooking' },
+  title: 'Rebooking alerts — get emailed if your booked flight gets cheaper',
+  description:
+    'Already booked a flight? TripSignal checks the same route, dates and cabin once a day and emails you if the fare drops at least $25 below what you paid, so you can rebook for credit.',
+};
+
+export default function RebookingPage() {
+  return (
+    <main className="legal-page">
+      <SiteHeader />
+      <article className="legal-content shell">
+        <header className="legal-heading">
+          <p className="section-kicker">TripSignal</p>
+          <h1>Rebooking alerts</h1>
+          <p>
+            Already booked? Enter your flight below and TripSignal checks the same route, dates and
+            cabin once a day. If the fare drops at least $25 below what you paid, you get an email —
+            so you can rebook the same flight and pocket the difference as credit.
+          </p>
+        </header>
+        <div className="legal-body">
+          <h2>Watch your booked flight</h2>
+          <p>
+            Use the airport codes, dates and cabin from your booking confirmation, and the total
+            price you paid for the ticket.
+          </p>
+          <RebookingForm />
+
+          <h2>How it works</h2>
+          <ul>
+            <li>We check your exact route, dates and cabin once a day until you fly.</li>
+            <li>
+              If the fare falls at least $25 below what you paid, we email you the new price and
+              the difference.
+            </li>
+            <li>
+              If it drops another $25 after that, we email you again. Otherwise we stay quiet.
+            </li>
+            <li>The watch stops on its own once your departure date passes.</li>
+          </ul>
+
+          <h2>Before you rebook</h2>
+          <p>
+            Whether you get the difference back as credit or a refund depends on your
+            airline&rsquo;s change policy — some airlines credit the difference when you rebook the
+            same flight at a lower fare, others charge a change fee or don&rsquo;t allow it on the
+            cheapest tickets. Check your airline&rsquo;s policy first, and never cancel a ticket
+            you still need until the new booking is confirmed.
+          </p>
+          <p>
+            Looking for a flight you haven&rsquo;t booked yet? Set a{' '}
+            <a href="/alerts">fare watch</a> instead, or browse this week&rsquo;s{' '}
+            <a href="/deals">fare drops</a>.
+          </p>
+        </div>
+      </article>
+      <SiteFooter />
+      <style dangerouslySetInnerHTML={{ __html: `
+        .contact-form select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:12px 13px;outline:none}
+        .contact-form select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,141,239,.12)}
+      ` }} />
+    </main>
+  );
+}
