@@ -109,7 +109,7 @@ function AirportSearch({ label, value, code, onSelect, placeholder }: { label: s
       } finally {
         if (!controller.signal.aborted && requestId.current === currentRequestId) setLoading(false);
       }
-    }, 160);
+    }, 100);
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [query, value]);
 
@@ -121,7 +121,7 @@ function AirportSearch({ label, value, code, onSelect, placeholder }: { label: s
       {open && (loading || results.length > 0) && (
         <div className="discovery-airport-results" role="listbox">
           {loading && <div className="discovery-airport-result">Searching airports…</div>}
-          {!loading && results.map((airport) => (
+          {!loading && results.slice(0, 12).map((airport) => (
             <button type="button" className="discovery-airport-result" key={`${airport.iata_code}-${airport.name}`} onMouseDown={(event) => event.preventDefault()} onClick={() => { onSelect(airport); setQuery(`${airport.municipality || airport.name} (${airport.iata_code})`); setOpen(false); }}>
               <strong>{airport.municipality || airport.name}</strong><span>{airport.iata_code} · {airport.name}</span>
             </button>

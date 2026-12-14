@@ -42,7 +42,7 @@ export default function DestinationChooser() {
       } catch {
         if (!controller.signal.aborted && airportRequestId.current === id) setAirportResults([]);
       }
-    }, 140);
+    }, 100);
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [airportQuery, airport]);
 
@@ -54,7 +54,7 @@ export default function DestinationChooser() {
         <label htmlFor="airport-destination">Destination</label>
         <input id="airport-destination" value={airportQuery} onChange={(event) => { setAirportQuery(event.target.value); setAirport(null); setOpen(true); }} onFocus={() => { if (airportQuery.trim().length >= 2) setOpen(true); }} onBlur={() => { window.setTimeout(() => setOpen(false), 150); }} placeholder="Search city or airport" autoComplete="off" aria-autocomplete="list" aria-expanded={open} />
         <small>{airport ? `${airport.iata_code} selected` : 'Search by city or airport name'}</small>
-        {open && airportResults.length > 0 && <div className="discovery-airport-results" role="listbox">{airportResults.map((result) => <button type="button" className="discovery-airport-result" key={`${result.iata_code}-${result.name}`} onMouseDown={(event) => event.preventDefault()} onClick={() => { setAirport(result); setAirportQuery(`${result.municipality || result.name} (${result.iata_code})`); setOpen(false); window.dispatchEvent(new CustomEvent<DestinationSelection>('tripsignal:destination-change', { detail: { mode: 'airport', airport: result } })); }}><strong>{result.municipality || result.name}</strong><span>{result.iata_code} · {result.name}</span></button>)}</div>}
+        {open && airportResults.length > 0 && <div className="discovery-airport-results" role="listbox">{airportResults.slice(0, 12).map((result) => <button type="button" className="discovery-airport-result" key={`${result.iata_code}-${result.name}`} onMouseDown={(event) => event.preventDefault()} onClick={() => { setAirport(result); setAirportQuery(`${result.municipality || result.name} (${result.iata_code})`); setOpen(false); window.dispatchEvent(new CustomEvent<DestinationSelection>('tripsignal:destination-change', { detail: { mode: 'airport', airport: result } })); }}><strong>{result.municipality || result.name}</strong><span>{result.iata_code} · {result.name}</span></button>)}</div>}
       </div>
     </div>
   );

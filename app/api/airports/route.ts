@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { loadAirports, type AirportRecord } from '@/lib/airports';
+import { airportSearchScore, loadAirports, normalizeAirportQuery, type AirportRecord } from '@/lib/airports';
 
 type AirportResult = {
   iata_code: string;
@@ -14,6 +14,11 @@ type AirportResult = {
 };
 
 const NEARBY_RADIUS_KM = 150;
+
+// Airport data is a bundled snapshot, so a given query's answer is stable:
+// let the CDN cache it for a day instead of re-running the search for every
+// visitor typing the same city.
+const CACHE_HEADERS = { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' };
 
 const usStates: Record<string, string> = {
   AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
@@ -36,16 +41,16 @@ export async function GET(request: NextRequest) {
 
   try {
     const airports = await loadAirports();
-    const normalizedQuery = normalize(query);
+    const normalizedQuery = normalizeAirportQuery(query);
     const queryTokens = normalizedQuery.split(' ').filter(Boolean);
 
     const matches = airports
-      .map((airport) => ({ airport, score: searchScore(airport, normalizedQuery, queryTokens) }))
+      .map((airport) => ({ airport, score: airportSearchScore(airport, normalizedQuery, queryTokens) }))
       .filter(({ score }) => score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 20);
 
-    if (matches.length === 0) return NextResponse.json({ airports: [] });
+    if (matches.length === 0) return NextResponse.json({ airports: [] }, { headers: CACHE_HEADERS });
 
     const directResults = matches.map(({ airport, score }) => toAirportResult(airport, score));
     const centers = matches
@@ -59,38 +64,11 @@ export async function GET(request: NextRequest) {
       .filter((airport, index, list) => list.findIndex((item) => item.iata_code === airport.iata_code) === index)
       .sort((a, b) => b.weight - a.weight);
 
-    return NextResponse.json({ airports: merged });
+    return NextResponse.json({ airports: merged }, { headers: CACHE_HEADERS });
   } catch (error) {
     console.error('TripSignal airport lookup error:', error);
     return NextResponse.json({ error: 'Airport lookup is temporarily unavailable.' }, { status: 502 });
   }
-}
-
-function searchScore(airport: AirportRecord, query: string, tokens: string[]) {
-  const iata = normalize(airport.iata_code);
-  const name = normalize(airport.name);
-  const municipality = normalize(airport.municipality);
-  const region = normalize(airport.iso_region.replace(`${airport.iso_country}-`, ''));
-  const keywords = normalize(airport.keywords);
-  const country = normalize(airport.iso_country);
-  const searchable = `${name} ${municipality} ${iata} ${region} ${country} ${keywords}`;
-
-  if (iata === query) return 5000;
-  if (municipality === query) return 4500 + airportTypeRank[airport.type] * 10;
-  if (name === query) return 4400 + airportTypeRank[airport.type] * 10;
-  if (municipality.startsWith(query)) return 4000 + airportTypeRank[airport.type] * 10;
-  if (name.startsWith(query)) return 3900 + airportTypeRank[airport.type] * 10;
-
-  const allTokensMatch = tokens.length > 0 && tokens.every((token) => searchable.includes(token));
-  if (!allTokensMatch) return 0;
-
-  let score = 1000;
-  if (municipality.includes(query)) score += 900;
-  if (name.includes(query)) score += 700;
-  if (keywords.includes(query)) score += 500;
-  if (iata.includes(query)) score += 400;
-  if (region === query || country === query) score += 300;
-  return score + airportTypeRank[airport.type] * 10;
 }
 
 function findNearbyAirports(airports: AirportRecord[], centers: Array<{ lat: number; lon: number }>, directCodes: Set<string>) {
@@ -146,16 +124,6 @@ function toAirportResult(airport: AirportRecord, searchScoreValue: number): Airp
     longitude: airport.longitude,
     weight: searchScoreValue + airportTypeRank[airport.type] * 10,
   };
-}
-
-function normalize(value: string) {
-  return value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-    .replace(/\s+/g, ' ');
 }
 
 function countryNameFromCode(code: string) {
