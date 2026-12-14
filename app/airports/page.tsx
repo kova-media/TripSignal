@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import { TRACKED_AIRPORTS, getLoungeCount } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
@@ -51,12 +53,14 @@ export default async function AirportsPage() {
             ))}
           </div>
           <p>
-            Flying from somewhere else? Set a <a href="/alerts">fare watch</a> from any airport, or
-            browse this week&rsquo;s <a href="/deals">fare drops</a>.
+            Flying from somewhere else? Set a <a href="/alerts">fare watch</a> from any airport,
+            browse this week&rsquo;s <a href="/deals">fare drops</a>, or flip it around and see
+            the cheapest ways into a place on the <a href="/destinations">destination pages</a>.
           </p>
         </div>
       </article>
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Airports', path: '/airports' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
         .airport-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:8px 0 28px}
         .airport-card{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}

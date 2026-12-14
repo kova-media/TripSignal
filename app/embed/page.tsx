@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../legal.css';
 
 export const metadata: Metadata = {
@@ -53,11 +55,14 @@ export default function EmbedPage() {
           </p>
           <p style={{ marginTop: 40 }}>
             Want alerts for your own routes instead? <a href="/alerts">Create a fare watch</a> and
-            we&rsquo;ll email you when a price drops.
+            we&rsquo;ll email you when a price drops. The full list lives on the{' '}
+            <a href="/deals">fare drops page</a>, with <a href="/routes">price history</a> behind
+            every route.
           </p>
         </div>
       </article>
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Embed deals', path: '/embed' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
         .legal-body h2{font-size:22px;margin:28px 0 8px}
         .embed-snippet{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;word-break:break-all}

@@ -8,6 +8,8 @@ import './flighty-ui.css';
 import './home-wide.css';
 import Brand from '@/components/brand';
 import SiteFooter from '@/components/site-footer';
+import { tripSignalWebApplicationJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import SiteHeaderAuth from '@/components/site-header-auth';
 import DiscoveryWithEmail from '@/components/discovery-with-email';
 import HomeDashboard from '@/components/home-dashboard';
@@ -43,6 +45,7 @@ export default function Home() {
       <Testimonials />
       <section className="home-cta shell"><div><h2>Set a watch and get on with your life.</h2></div><a className="button button-primary" href="#explore">Start watching</a></section>
             <SiteFooter />
+      <JsonLd data={tripSignalWebApplicationJsonLd()} />
     </main>
   );
 }

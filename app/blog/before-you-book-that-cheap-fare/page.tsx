@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../../legal.css';
 
 export const metadata: Metadata = {
@@ -24,6 +26,11 @@ const articleJsonLd = {
     name: 'TripSignal',
   },
 };
+const breadcrumbJsonLdData = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog' },
+  { name: 'Before you book that cheap fare, check these five things', path: '/blog/before-you-book-that-cheap-fare' },
+]);
 
 export default function BeforeYouBookThatCheapFarePage() {
   return (
@@ -106,13 +113,17 @@ export default function BeforeYouBookThatCheapFarePage() {
               <a href="/guides/cheap-flights">finding cheap flights</a> covers how to keep
               looking, and you can{' '}
               <a href="/alerts">set a fare alert</a> so the next good fare on the route
-              comes to you.
+              comes to you. Two tools help with the checks above: the{' '}
+              <a href="/baggage-fees">baggage fee comparison</a> for the true total, and the{' '}
+              <a href="/good-price-checker">good price checker</a> to see whether the fare is
+              actually low for that route.
             </p>
           </section>
         </div>
       </article>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLdData} />
     </main>
   );
 }

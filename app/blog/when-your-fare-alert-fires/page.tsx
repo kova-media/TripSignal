@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../../legal.css';
 
 export const metadata: Metadata = {
@@ -24,6 +26,11 @@ const articleJsonLd = {
     name: 'TripSignal',
   },
 };
+const breadcrumbJsonLdData = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog' },
+  { name: 'What to do when your fare alert fires', path: '/blog/when-your-fare-alert-fires' },
+]);
 
 export default function WhenYourFareAlertFiresPage() {
   return (
@@ -75,13 +82,16 @@ export default function WhenYourFareAlertFiresPage() {
               price drops under your target, and the next drop may be lower than the one you
               missed. Read our guide on{' '}
               <a href="/guides/how-fare-alerts-work">how fare alerts work</a> for more on
-              setting targets that actually catch the dips.
+              setting targets that actually catch the dips. Before you pay, run the fare
+              through the <a href="/good-price-checker">good price checker</a> and add the{' '}
+              <a href="/baggage-fees">baggage fees</a> so the total is the real total.
             </p>
           </section>
         </div>
       </article>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLdData} />
     </main>
   );
 }

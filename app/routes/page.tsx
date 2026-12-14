@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
-import { getRouteList, type RouteSummary } from '@/lib/route-history';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
+import { getRouteList, ROUTE_INDEX_MIN_OBSERVATIONS_90D, type RouteSummary } from '@/lib/route-history';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
 
@@ -23,7 +25,11 @@ function cityLabel(code: string, names: Map<string, string>) {
 export default async function RoutesPage() {
   let routes: RouteSummary[] = [];
   try {
-    routes = await getRouteList();
+    // Only routes with enough history to index are listed; thin route
+    // pages are noindex until their observation count builds up.
+    routes = (await getRouteList()).filter(
+      (route) => route.count90d >= ROUTE_INDEX_MIN_OBSERVATIONS_90D,
+    );
   } catch {
     routes = [];
   }
@@ -77,11 +83,12 @@ export default async function RoutesPage() {
             ))
           )}
           <p style={{ marginTop: 40 }}>
-            Looking for a route that isn&rsquo;t here? <a href="/alerts">Create a watch</a> for it and we&rsquo;ll start tracking it. Or see <a href="/deals">this week&rsquo;s fare drops</a>.
+            Looking for a route that isn&rsquo;t here? <a href="/alerts">Create a watch</a> for it and we&rsquo;ll start tracking it. Or see <a href="/deals">this week&rsquo;s fare drops</a>, browse <a href="/airports">airport hubs</a> and <a href="/destinations">destinations</a>, or check a fare you found with the <a href="/good-price-checker">good price checker</a>.
           </p>
         </div>
       </article>
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Routes', path: '/routes' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
         .route-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
         .route-row-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}

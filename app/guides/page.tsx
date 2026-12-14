@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../legal.css';
 
 export const metadata: Metadata = {
@@ -83,8 +85,12 @@ export default function GuidesPage() {
             </section>
           ))}
           <p style={{ marginTop: 48 }}>
-            Tools: <a href="/flight-time-calculator">flight time and arrival calculator</a> — how
-            long a flight takes and what time you land in local time.
+            Tools: <a href="/good-price-checker">good price checker</a> (is a fare actually
+            low for its route?), <a href="/baggage-fees">baggage fee comparison</a>,{' '}
+            <a href="/lounge-access">lounge access checker</a>, and the{' '}
+            <a href="/flight-time-calculator">flight time and arrival calculator</a>. Browse{' '}
+            <a href="/airports">airport hubs</a>, <a href="/destinations">destinations</a>, and{' '}
+            <a href="/routes">route price histories</a> for the fares behind the advice.
           </p>
           <p>
             Questions? <a href="/faq">Read the FAQ</a> or <a href="/contact">contact us</a>.
@@ -93,6 +99,7 @@ export default function GuidesPage() {
       </article>
             <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(guidesJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }])} />
     </main>
   );
 }

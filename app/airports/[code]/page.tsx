@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import { isTrackedAirport, getCheapestDestinations, getCheapestInto, getLoungeCount, type HubFare } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
 import { getDeals, getRecentDeals, type Deal } from '@/lib/deals';
@@ -112,6 +114,8 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
             {SEED_ORIGINS.includes(code) ? (
               <a className="text-link" href={`/weekend-getaways?origin=${code}`}>Weekend getaways</a>
             ) : null}
+            <a className="text-link" href={`/destinations/${code}`}>Cheap flights into {code}</a>
+            <a className="text-link" href={`/lounge-access?airport=${code}`}>Lounge access at {code}</a>
             <a className="text-link" href="/airports">All airports</a>
           </div>
 
@@ -223,7 +227,8 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
               <p>
                 {loungeCount} lounge{loungeCount === 1 ? '' : 's'} on record at {city} ({code}) —
                 locations, hours and how to get in.{' '}
-                <a href={`/lounges?airport=${code}`}>See {code} lounges</a>
+                <a href={`/lounges?airport=${code}`}>See {code} lounges</a>, or check{' '}
+                <a href={`/lounge-access?airport=${code}`}>which ones you can get into</a>.
               </p>
             </>
           ) : null}
@@ -243,6 +248,7 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
         </div>
       </article>
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Airports', path: '/airports' }, { name: `${city} (${code})`, path: `/airports/${code}` }])} />
       <style dangerouslySetInnerHTML={{ __html: `
         .hub-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
         .hub-list{display:flex;flex-direction:column;border-top:1px solid var(--line);margin:8px 0 12px}

@@ -31,7 +31,15 @@ export type RouteSummary = {
   latestObservedAt: string | null;
   low30d: number | null;
   count30d: number;
+  count90d: number;
 };
+
+// Indexing bar for route pages (Dec 14, 2026 SEO hygiene): a route page
+// needs at least this many economy round-trip observations in 90 days to
+// be indexable and sitemap-listed. Below it the page still works for
+// people, but it is noindex — a page built on one or two checks is thin
+// content and drags down the routes with real history.
+export const ROUTE_INDEX_MIN_OBSERVATIONS_90D = 3;
 
 // Route pages cover economy round trips only: that is what the seed
 // checks record, and mixing cabins would corrupt "is this a good price".
@@ -87,10 +95,13 @@ export async function getRouteList(): Promise<RouteSummary[]> {
        where ${ROUTE_WHERE} and observed_at > now() - interval '90 days'
        order by origin, destination, observed_at desc`,
     ),
-    getDb().query<{ origin: string; destination: string; low: number; count: number }>(
-      `select origin, destination, min(price)::float as low, count(*)::int as count
+    getDb().query<{ origin: string; destination: string; low: number | null; count: number; count90: number }>(
+      `select origin, destination,
+              min(price) filter (where observed_at > now() - interval '30 days')::float as low,
+              count(*) filter (where observed_at > now() - interval '30 days')::int as count,
+              count(*)::int as count90
        from fare_observations
-       where ${ROUTE_WHERE} and observed_at > now() - interval '30 days'
+       where ${ROUTE_WHERE} and observed_at > now() - interval '90 days'
        group by origin, destination`,
     ),
   ]);
@@ -105,6 +116,7 @@ export async function getRouteList(): Promise<RouteSummary[]> {
         latestObservedAt: row.observedAt,
         low30d: s?.low ?? null,
         count30d: s?.count ?? 0,
+        count90d: s?.count90 ?? 0,
       };
     })
     .sort((a, b) => (a.origin === b.origin ? a.destination.localeCompare(b.destination) : a.origin.localeCompare(b.origin)));

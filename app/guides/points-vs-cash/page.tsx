@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../../legal.css';
 
 export const metadata: Metadata = {
@@ -23,6 +25,11 @@ const articleJsonLd = {
     name: 'TripSignal',
   },
 };
+const breadcrumbJsonLdData = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Guides', path: '/guides' },
+  { name: 'Points vs. cash: how to decide', path: '/guides/points-vs-cash' },
+]);
 
 export default function PointsVsCashGuidePage() {
   return (
@@ -79,12 +86,13 @@ export default function PointsVsCashGuidePage() {
             </p>
           </section>
           <p style={{ marginTop: 48 }}>
-            <a href="/alerts">Set up a fare watch</a> or <a href="/guides/when-to-book">learn when to book for the lowest fare</a>.
+            <a href="/alerts">Set up a fare watch</a> on the cash price, and check whether that cash fare is actually good with the <a href="/good-price-checker">good price checker</a>.
           </p>
         </div>
       </article>
             <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLdData} />
     </main>
   );
 }

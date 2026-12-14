@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../../legal.css';
 
 export const metadata: Metadata = {
@@ -24,6 +26,11 @@ const articleJsonLd = {
     name: 'TripSignal',
   },
 };
+const breadcrumbJsonLdData = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog' },
+  { name: 'The cheapest flight might leave from a different airport', path: '/blog/cheapest-flight-different-airport' },
+]);
 
 export default function CheapestFlightDifferentAirportPage() {
   return (
@@ -98,13 +105,17 @@ export default function CheapestFlightDifferentAirportPage() {
               That is fine. Checking nearby airports is not about always driving
               farther &mdash; it is about knowing what the options cost before you pay.
               Two extra searches, or a couple of extra alerts, and you will know
-              whether your home airport is actually the cheapest way out of town.
+              whether your home airport is actually the cheapest way out of town. Start with
+              the <a href="/airports">airport hubs</a> for fares out of each airport, and the{' '}
+              <a href="/destinations">destination pages</a> for the cheapest ways into the
+              place you are headed.
             </p>
           </section>
         </div>
       </article>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLdData} />
     </main>
   );
 }

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../legal.css';
 
 export const metadata: Metadata = {
@@ -73,12 +75,13 @@ export default function FaqPage() {
             </section>
           ))}
           <p style={{ marginTop: 48 }}>
-            Still stuck? <a href="/contact">Contact us</a> and we&rsquo;ll help.
+            Still stuck? <a href="/contact">Contact us</a> and we&rsquo;ll help. New here? Start with <a href="/guides/how-fare-alerts-work">how fare alerts work</a> or <a href="/pricing">pricing</a>.
           </p>
         </div>
       </article>
             <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }])} />
     </main>
   );
 }

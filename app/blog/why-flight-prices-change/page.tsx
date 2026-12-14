@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../../legal.css';
 
 export const metadata: Metadata = {
@@ -24,6 +26,11 @@ const articleJsonLd = {
     name: 'TripSignal',
   },
 };
+const breadcrumbJsonLdData = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog' },
+  { name: 'Why flight prices change every day', path: '/blog/why-flight-prices-change' },
+]);
 
 export default function WhyFlightPricesChangePage() {
   return (
@@ -80,7 +87,8 @@ export default function WhyFlightPricesChangePage() {
               Flexibility helps too: shifting your trip by a day or two can matter more than
               anything else you do. Read our guide on{' '}
               <a href="/guides/when-to-book">when to book flights for the lowest fare</a>{' '}
-              for more on timing, and{' '}
+              for more on timing, look at your route&rsquo;s{' '}
+              <a href="/routes">price history</a> to see how much it actually moves, and{' '}
               <a href="/alerts">set an alert</a> on the route you care about.
             </p>
           </section>
@@ -88,6 +96,7 @@ export default function WhyFlightPricesChangePage() {
       </article>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLdData} />
     </main>
   );
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { tripSignalWebApplicationJsonLd } from '@/lib/structured-data';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import ProUpgrade from '@/components/pro-upgrade';
 import '../legal.css';
 
@@ -10,28 +13,6 @@ export const metadata: Metadata = {
   description: 'TripSignal is free to start: one new fare watch a month. TripSignal Pro is $19.99 a year for unlimited watches.',
 };
 
-const pricingJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'TripSignal',
-  description: 'Flight fare monitoring that alerts travelers when fares match their route, dates and target price.',
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'Free',
-      price: '0',
-      priceCurrency: 'USD',
-      description: 'One new watch each month.',
-    },
-    {
-      '@type': 'Offer',
-      name: 'TripSignal Pro',
-      price: '19.99',
-      priceCurrency: 'USD',
-      description: 'Unlimited watches, checked daily or weekly.',
-    },
-  ],
-};
 
 export default function PricingPage() {
   return (
@@ -78,13 +59,14 @@ export default function PricingPage() {
             <p>
               Pro is billed yearly. Cancel from your account and it runs to the end of
               the year you paid for. Refunds work the way the <a href="/refunds">refunds page</a> says.
-              Questions? <a href="/contact">Contact us</a>.
+              Questions? <a href="/contact">Contact us</a> or read the <a href="/faq">FAQ</a>.
             </p>
           </section>
         </div>
       </article>
             <SiteFooter />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd) }} />
+      <JsonLd data={tripSignalWebApplicationJsonLd()} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }])} />
     </main>
   );
 }

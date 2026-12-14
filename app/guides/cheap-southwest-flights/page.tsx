@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../../legal.css';
 
 export const metadata: Metadata = {
@@ -24,6 +26,11 @@ const articleJsonLd = {
     name: 'TripSignal',
   },
 };
+const breadcrumbJsonLdData = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Guides', path: '/guides' },
+  { name: 'How to find cheap Southwest flights', path: '/guides/cheap-southwest-flights' },
+]);
 
 export default function CheapSouthwestFlightsGuidePage() {
   return (
@@ -87,12 +94,13 @@ export default function CheapSouthwestFlightsGuidePage() {
             </p>
           </section>
           <p style={{ marginTop: 48 }}>
-            <a href="/alerts">Set up a fare watch</a> or <a href="/guides/cheap-flights">learn how to find cheap flights</a>.
+            <a href="/alerts">Set up a fare watch</a> and count the bags with our <a href="/baggage-fees">baggage fee comparison</a> before comparing Southwest against anyone else.
           </p>
         </div>
       </article>
             <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLdData} />
     </main>
   );
 }

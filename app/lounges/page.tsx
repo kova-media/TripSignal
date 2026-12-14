@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import { getDb, ensureSchema } from '@/lib/db';
 import { loungeDirectoryLinks, normalizeAirportCode } from '@/lib/lounges';
 import { lookupAndStoreLiveLounges } from '@/lib/lounges-live';
@@ -89,7 +91,7 @@ export default async function LoungesPage({ searchParams }: { searchParams: Prom
       <section className={styles.page}>
         <p className="eyebrow">TripSignal</p>
         <h1>Airport lounge guide.</h1>
-        <p className={styles.intro}>See which lounges can work for a departure or layover, how you can get in, what they cost and what is included.</p>
+        <p className={styles.intro}>See which lounges can work for a departure or layover, how you can get in, what they cost and what is included. Know your access method already? Use the <a href="/lounge-access">lounge access checker</a>. Planning around a hub? See the <a href="/airports">airport pages</a> and <a href="/destinations">destination pages</a>.</p>
 
         <form className={styles.search} action="/lounges">
           <label htmlFor="airport">Airport</label>
@@ -130,6 +132,7 @@ export default async function LoungesPage({ searchParams }: { searchParams: Prom
         )}
       </section>
         <SiteFooter />
+        <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Lounges', path: '/lounges' }])} />
 </main>
   );
 }

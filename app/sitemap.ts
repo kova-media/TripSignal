@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { SEED_ROUTES, EXTRA_SEED_ROUTES } from '@/lib/seed-routes';
 import { TRACKED_AIRPORTS } from '@/lib/airport-hubs';
+import { getRouteList, ROUTE_INDEX_MIN_OBSERVATIONS_90D } from '@/lib/route-history';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
@@ -8,10 +8,33 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : null;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Route entries depend on live observation counts (thin routes stay out),
+// so refresh hourly instead of freezing the list at deploy time.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!siteUrl) return [];
 
   const base = siteUrl.replace(/\/$/, '');
+
+  // Only routes with real history are sitemap-listed: at least
+  // ROUTE_INDEX_MIN_OBSERVATIONS_90D economy round-trip observations in
+  // 90 days. Thin route pages are noindex (see the route page metadata)
+  // and stay out until their history builds up. If the database is
+  // unreachable, omit route pages rather than listing thin ones blind.
+  let routeEntries: MetadataRoute.Sitemap = [];
+  try {
+    const routes = await getRouteList();
+    routeEntries = routes
+      .filter((route) => route.count90d >= ROUTE_INDEX_MIN_OBSERVATIONS_90D)
+      .map((route) => ({
+        url: `${base}/routes/${route.origin}/${route.destination}`,
+        changeFrequency: 'weekly' as const,
+        priority: 0.6,
+      }));
+  } catch {
+    routeEntries = [];
+  }
 
   return [
     {
@@ -144,12 +167,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
-    // One page per route TripSignal tracks — the price-history pages.
-    ...[...SEED_ROUTES, ...EXTRA_SEED_ROUTES].map((route) => ({
-      url: `${base}/routes/${route.origin}/${route.destination}`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    })),
+    // Route price-history pages with enough observed history to index.
+    ...routeEntries,
     {
       url: `${base}/cheapest-dates`,
       changeFrequency: 'monthly',
@@ -192,6 +211,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
+    {
+      url: `${base}/destinations`,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+    // Mirror pages: cheap flights into each tracked airport.
+    ...TRACKED_AIRPORTS.map((code) => ({
+      url: `${base}/destinations/${code}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    })),
+    {
+      url: `${base}/good-price-checker`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/baggage-fees`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/lounge-access`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
     {
       url: `${base}/flight-time-calculator`,
       changeFrequency: 'monthly',

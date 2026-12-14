@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../../legal.css';
 
 export const metadata: Metadata = {
@@ -24,6 +26,11 @@ const articleJsonLd = {
     name: 'TripSignal',
   },
 };
+const breadcrumbJsonLdData = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Guides', path: '/guides' },
+  { name: 'Mistake fares: how they happen and how to catch one', path: '/guides/mistake-fares' },
+]);
 
 export default function MistakeFaresGuidePage() {
   return (
@@ -85,12 +92,13 @@ export default function MistakeFaresGuidePage() {
             </p>
           </section>
           <p style={{ marginTop: 48 }}>
-            <a href="/alerts">Set up a fare watch</a> or <a href="/guides/how-fare-alerts-work">learn how fare alerts work</a>.
+            <a href="/alerts">Set up a fare watch</a>, watch <a href="/deals">this week&rsquo;s fare drops</a> for sudden collapses, and sanity-check a suspicious fare with the <a href="/good-price-checker">good price checker</a>.
           </p>
         </div>
       </article>
             <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLdData} />
     </main>
   );
 }

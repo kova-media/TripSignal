@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../../legal.css';
 
 export const metadata: Metadata = {
@@ -23,6 +25,11 @@ const articleJsonLd = {
     name: 'TripSignal',
   },
 };
+const breadcrumbJsonLdData = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Guides', path: '/guides' },
+  { name: 'How to find last-minute flights', path: '/guides/last-minute-flights' },
+]);
 
 export default function LastMinuteFlightsGuidePage() {
   return (
@@ -78,12 +85,13 @@ export default function LastMinuteFlightsGuidePage() {
             </p>
           </section>
           <p style={{ marginTop: 48 }}>
-            <a href="/alerts">Set up a fare watch</a> or <a href="/guides/when-to-book">learn when to book for the lowest fare</a>.
+            <a href="/alerts">Set up a fare watch</a>, scan <a href="/weekend-getaways">weekend getaways</a> and <a href="/deals">fare drops</a>, and compare the true total with <a href="/baggage-fees">baggage fees</a> included.
           </p>
         </div>
       </article>
             <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLdData} />
     </main>
   );
 }

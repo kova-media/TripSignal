@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import '../legal.css';
 
 export const metadata: Metadata = {
@@ -62,12 +64,16 @@ export default function BlogPage() {
             </section>
           ))}
           <p style={{ marginTop: 48 }}>
-            Questions? <a href="/faq">Read the FAQ</a> or <a href="/contact">contact us</a>.
+            More depth in the <a href="/guides">guides</a>; tools include the{' '}
+            <a href="/good-price-checker">good price checker</a> and{' '}
+            <a href="/baggage-fees">baggage fee comparison</a>. Questions?{' '}
+            <a href="/faq">Read the FAQ</a> or <a href="/contact">contact us</a>.
           </p>
         </div>
       </article>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])} />
     </main>
   );
 }

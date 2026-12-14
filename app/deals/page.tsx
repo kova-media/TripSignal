@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { isTrackedAirport } from '@/lib/airport-hubs';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import ShareDeal from '@/components/share-deal';
 import DealsSignup from '@/components/deals-signup';
 import { getDeals, getRecentDeals, getDealOrigins, type Deal } from '@/lib/deals';
@@ -189,6 +192,8 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                       <div className="deal-actions">
                         {watch ? <a className="text-link" href={watch}>Watch this fare</a> : null}
                         {deal.destinationMode === 'airport' && /^[A-Za-z]{3}$/.test(deal.destination) ? <a className="text-link" href={`/routes/${deal.origin}/${deal.destination.toUpperCase()}`}>Price history</a> : null}
+                        {isTrackedAirport(deal.origin) ? <a className="text-link" href={`/airports/${deal.origin}`}>More from {deal.origin}</a> : null}
+                        {deal.destinationMode === 'airport' && isTrackedAirport(deal.destination) ? <a className="text-link" href={`/destinations/${deal.destination.toUpperCase()}`}>Flights into {deal.destination.toUpperCase()}</a> : null}
                         <ShareDeal text={shareText(deal)} />
                       </div>
                     </div>
@@ -205,7 +210,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
           )}
           <DealsSignup />
           <p style={{ marginTop: 48 }}>
-            Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops. Prefer a feed? <a href="/rss.xml">Subscribe to the RSS feed of fare drops</a>.
+            Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops. Browse by <a href="/airports">departure airport</a> or <a href="/destinations">destination</a>, check a fare you found with the <a href="/good-price-checker">good price checker</a>, or subscribe to the <a href="/rss.xml">RSS feed of fare drops</a>.
           </p>
         </div>
       </article>
@@ -239,6 +244,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
         @media(max-width:560px){.deal-card{flex-direction:column;align-items:flex-start}.deal-drop{text-align:left}.deals-signup-row{flex-direction:column}}
       ` }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dealsJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Fare drops', path: '/deals' }])} />
     </main>
   );
 }

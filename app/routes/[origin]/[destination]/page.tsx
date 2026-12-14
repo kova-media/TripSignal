@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
-import { getRouteStats, type RouteObservation } from '@/lib/route-history';
+import { isTrackedAirport } from '@/lib/airport-hubs';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
+import { getRouteStats, ROUTE_INDEX_MIN_OBSERVATIONS_90D, type RouteObservation } from '@/lib/route-history';
 import { getRouteTrend } from '@/lib/fare-trends';
 import TrendBadge from '@/components/trend-badge';
 import { findAirportByCode } from '@/lib/airports';
@@ -40,13 +43,22 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const fromName = from?.municipality ?? o;
   const toName = to?.municipality ?? d;
   let latest: number | null = null;
+  let observations90d = 0;
   try {
-    latest = (await getRouteStats(o, d)).latest?.price ?? null;
+    const stats = await getRouteStats(o, d);
+    latest = stats.latest?.price ?? null;
+    observations90d = stats.history.length;
   } catch {
     latest = null;
+    observations90d = 0;
   }
   return {
     alternates: { canonical: `https://tripsignal.travel/routes/${o}/${d}` },
+    // Thin history stays out of the index until the route has real data
+    // behind it; the page itself keeps working for people either way.
+    robots: observations90d >= ROUTE_INDEX_MIN_OBSERVATIONS_90D
+      ? undefined
+      : { index: false, follow: true },
     title: `Cheap flights from ${fromName} to ${toName} (${o} → ${d})`,
     description: latest
       ? `Latest fare ${fromName} to ${toName} is ${priceLabel(latest)} — see the 30-day low, average and full price history, all from fares TripSignal actually checked.`
@@ -175,6 +187,10 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
               <div className="route-actions">
                 <a className="button button-primary" href={watchHref}>Watch this route</a>
                 <a className="text-link" href={`/cheapest-dates?origin=${o}&destination=${d}`}>Find the cheapest dates</a>
+                <a className="text-link" href={`/good-price-checker?origin=${o}&destination=${d}${latest ? `&price=${Math.round(latest.price)}` : ''}`}>Is this a good price?</a>
+                {isTrackedAirport(o) ? <a className="text-link" href={`/airports/${o}`}>More from {o}</a> : null}
+                {isTrackedAirport(d) ? <a className="text-link" href={`/destinations/${d}`}>Cheap flights into {d}</a> : null}
+                <a className="text-link" href="/guides/when-to-book">When to book</a>
                 <a className="text-link" href="/routes">All routes</a>
               </div>
             </>
@@ -182,6 +198,7 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
         </div>
       </article>
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Routes', path: '/routes' }, { name: `${o} to ${d}`, path: `/routes/${o}/${d}` }])} />
       <style dangerouslySetInnerHTML={{ __html: `
         .route-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:8px 0 20px}
         .route-stats>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
