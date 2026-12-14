@@ -11,6 +11,12 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    href: '/blog/cheapest-flight-different-airport',
+    title: 'The cheapest flight might leave from a different airport',
+    description: 'If you only ever check your closest airport, you may be paying more than you need to. Here is how to check nearby airports without fooling yourself.',
+    date: 'December 14, 2026',
+  },
+  {
     href: '/blog/before-you-book-that-cheap-fare',
     title: 'Before you book that cheap fare, check these five things',
     description: 'A low fare is only a good deal if the ticket actually works for your trip. Five things worth checking before you pay.',

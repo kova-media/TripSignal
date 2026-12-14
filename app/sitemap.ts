@@ -129,6 +129,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      url: `${base}/blog/cheapest-flight-different-airport`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${base}/deals`,
       changeFrequency: 'daily',
       priority: 0.7,
