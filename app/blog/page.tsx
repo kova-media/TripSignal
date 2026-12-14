@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site-footer';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/blog' },
   title: 'TripSignal Blog',
   description: 'Notes from TripSignal on flight prices, fare alerts, and booking smarter.',
 };

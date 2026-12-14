@@ -5,6 +5,7 @@ import ProUpgrade from '@/components/pro-upgrade';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/pricing' },
   title: 'Pricing — Free and Pro | TripSignal',
   description: 'TripSignal is free to start: one new fare watch a month. TripSignal Pro is $19.99 a year for unlimited watches.',
 };

@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/mistake-fares' },
   title: 'Mistake Fares: How They Happen and How to Catch One',
   description: 'What a mistake fare is, why it disappears fast, and how to catch one before the airline fixes the price.',
 };

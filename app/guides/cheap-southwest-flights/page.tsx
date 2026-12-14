@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/cheap-southwest-flights' },
   title: 'How to Find Cheap Southwest Flights',
   description: 'Southwest changed its fares, bags, and seating in 2025–2026. Here is how the new system works and how to get the lowest fare on it.',
 };

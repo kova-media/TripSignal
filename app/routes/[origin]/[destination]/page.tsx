@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     latest = null;
   }
   return {
+    alternates: { canonical: `https://tripsignal.travel/routes/${o}/${d}` },
     title: `Cheap flights from ${fromName} to ${toName} (${o} → ${d})`,
     description: latest
       ? `Latest fare ${fromName} to ${toName} is ${priceLabel(latest)} — see the 30-day low, average and full price history, all from fares TripSignal actually checked.`

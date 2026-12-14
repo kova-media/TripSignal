@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/faq' },
   title: 'Flight price alert FAQ',
   description: 'Frequently asked questions about TripSignal flight price alerts: how fare monitoring works, pricing, and how to get the most out of your watches.',
 };

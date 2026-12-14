@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/cheap-flights-to-europe' },
   title: 'How to Find Cheap Flights to Europe',
   description: 'Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that actually cut the price.',
 };

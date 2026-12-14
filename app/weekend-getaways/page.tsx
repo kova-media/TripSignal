@@ -7,6 +7,7 @@ import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/weekend-getaways' },
   title: 'Cheap weekend getaways',
   description: 'The cheapest Friday-to-Sunday round trips from your airport — real fares from live checks, ranked cheapest first.',
 };

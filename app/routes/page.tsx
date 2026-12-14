@@ -6,6 +6,7 @@ import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/routes' },
   title: 'Flight price history by route',
   description: 'Every route TripSignal watches, with the latest fare we saw and the lowest fare in the last 30 days — real fares from live checks, so you can tell whether a price is actually good.',
 };

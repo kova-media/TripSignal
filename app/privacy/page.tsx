@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/privacy' },
   title: 'Privacy Policy',
   description: 'TripSignal privacy policy covering account information, flight watch criteria, alerts, billing and service data.',
 };

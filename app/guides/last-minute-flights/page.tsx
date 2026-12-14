@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/last-minute-flights' },
   title: 'How to Find Last-Minute Flights',
   description: 'Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.',
 };

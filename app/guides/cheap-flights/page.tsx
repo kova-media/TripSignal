@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/cheap-flights' },
   title: 'How to Find Cheap Flights',
   description: 'Practical advice on finding cheap flights: flexible dates, fare alerts, alternate airports, and booking directly with airlines.',
 };

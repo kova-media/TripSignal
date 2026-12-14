@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site-footer';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/kansas' },
   title: 'Built in Kansas | TripSignal',
   description: 'TripSignal is a flight fare-alert service built in Kansas.',
 };

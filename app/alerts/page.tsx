@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site-footer';
 import TripDiscoveryDirect from '@/components/trip-discovery-direct';
 
 export const metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/alerts' },
   title: 'Create a Flight Price Alert',
   description: 'Create a TripSignal flight price watch by choosing your route, travel window, cabin, stops and target fare.',
 };

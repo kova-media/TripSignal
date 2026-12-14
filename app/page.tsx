@@ -16,6 +16,12 @@ import SampleAlert from '@/components/sample-alert';
 import Testimonials from '@/components/testimonials';
 import DealOfTheDay from '@/components/deal-of-the-day';
 
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/' },
+};
+
 export default function Home() {
   return (
     <main className="home-page">

@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/points-vs-cash' },
   title: 'Points vs. Cash: How to Decide',
   description: 'Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.',
 };

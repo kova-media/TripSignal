@@ -5,6 +5,7 @@ import CheapestDatesForm from './form';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/cheapest-dates' },
   title: 'Cheapest dates to fly',
   description: 'Pick a route and a month, and see which departure dates are cheapest — real fares from live checks, sampled across the month.',
 };

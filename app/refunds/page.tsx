@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/refunds' },
   title: 'Refund Policy',
   description: 'TripSignal refund policy for paid flight fare monitoring and Pro subscriptions.',
 };

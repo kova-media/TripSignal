@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/when-to-book' },
   title: 'When to Book Flights for the Lowest Fare',
   description: 'What actually matters when timing a flight booking: booking windows, seasonality, and why fare monitoring beats guessing.',
 };

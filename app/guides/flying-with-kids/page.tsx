@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/flying-with-kids' },
   title: 'Flying With Kids Without Overpaying',
   description: 'Family flights cost more than the fare: seats together, bags, and school-break prices. How to keep a family trip affordable.',
 };

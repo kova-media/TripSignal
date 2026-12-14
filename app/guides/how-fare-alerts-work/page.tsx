@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/guides/how-fare-alerts-work' },
   title: 'How Fare Alerts Work',
   description: 'How a fare alert watches a route for you, what makes it fire, and how to set one up so you only hear about it when the price is right.',
 };

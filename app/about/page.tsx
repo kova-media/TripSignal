@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/about' },
   title: 'About TripSignal',
   description: 'TripSignal monitors flight fares around the clock and emails you when a fare matches your criteria.',
 };

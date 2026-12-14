@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/terms' },
   title: 'Terms of Service',
   description: 'Terms governing use of TripSignal, including flight fare monitoring, accounts, subscriptions and alerts.',
 };

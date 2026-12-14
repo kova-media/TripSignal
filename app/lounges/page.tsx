@@ -12,6 +12,7 @@ function displayAirport(record: { municipality: string; name: string }) {
 import styles from './lounges.module.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/lounges' },
   title: 'Airport lounge guide',
   description: 'See which airport lounges can work for a departure or layover, how to get in, what they cost and what is included.',
 };

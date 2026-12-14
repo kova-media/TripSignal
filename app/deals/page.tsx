@@ -11,6 +11,7 @@ import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://tripsignal.travel/deals' },
   title: 'Flight fare drops this week',
   description: 'The biggest flight fare drops TripSignal spotted in the last 7 days — real fares from live checks, updated daily. Set a watch and get alerted when your route drops.',
 };
