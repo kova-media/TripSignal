@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import { getRouteStats, type RouteObservation } from '@/lib/route-history';
+import { getRouteTrend } from '@/lib/fare-trends';
+import TrendBadge from '@/components/trend-badge';
 import { findAirportByCode } from '@/lib/airports';
 import '../../../legal.css';
 
@@ -103,6 +105,7 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
   } catch {
     stats = null;
   }
+  const trend = await getRouteTrend(o, d).catch(() => null);
   const [from, to] = await Promise.all([findAirportByCode(o).catch(() => null), findAirportByCode(d).catch(() => null)]);
   const fromName = from?.municipality ? `${from.municipality} (${o})` : o;
   const toName = to?.municipality ? `${to.municipality} (${d})` : d;
@@ -145,6 +148,14 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
                 <div><span>90-day low</span><strong>{priceLabel(stats.low90d)}</strong><small>lowest in the last 90 days</small></div>
               </div>
               {verdict ? <p className="route-verdict">{verdict}</p> : null}
+              {trend ? (
+                <p style={{ marginTop: 4 }}>
+                  14-day trend<TrendBadge trend={trend} />
+                  <span style={{ color: 'var(--muted)', fontSize: 13, marginLeft: 10 }}>
+                    average ${trend.recentAvg.toLocaleString()} last 7 days vs ${trend.priorAvg.toLocaleString()} the week before
+                  </span>
+                </p>
+              ) : null}
               {stats.history.length > 1 ? (
                 <>
                   <h2>Price history · last 90 days</h2>

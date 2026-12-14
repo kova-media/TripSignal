@@ -83,6 +83,10 @@ export default function GuidesPage() {
             </section>
           ))}
           <p style={{ marginTop: 48 }}>
+            Tools: <a href="/flight-time-calculator">flight time and arrival calculator</a> — how
+            long a flight takes and what time you land in local time.
+          </p>
+          <p>
             Questions? <a href="/faq">Read the FAQ</a> or <a href="/contact">contact us</a>.
           </p>
         </div>

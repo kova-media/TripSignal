@@ -5,6 +5,8 @@ import SiteFooter from '@/components/site-footer';
 import ShareDeal from '@/components/share-deal';
 import DealsSignup from '@/components/deals-signup';
 import { getDeals, getRecentDeals, getDealOrigins, type Deal } from '@/lib/deals';
+import { getFareTrends, type FareTrend } from '@/lib/fare-trends';
+import TrendBadge from '@/components/trend-badge';
 import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { findAirportByCode } from '@/lib/airports';
 import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
@@ -91,8 +93,9 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
   let deals: Deal[] = [];
   let recentDeals: Deal[] = [];
   let origins: string[] = [];
+  let trends = new Map<string, FareTrend>();
   try {
-    [deals, origins] = await Promise.all([getDeals({ origin, cabin }), getDealOrigins()]);
+    [deals, origins, trends] = await Promise.all([getDeals({ origin, cabin }), getDealOrigins(), getFareTrends().catch(() => new Map<string, FareTrend>())]);
     if (!deals.length) recentDeals = await getRecentDeals({ origin, cabin });
   } catch {
     deals = [];
@@ -176,11 +179,12 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                 </>
               )}
               <div className="deal-list">
-                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); const watch = watchHref(deal); const dates = dateRangeLabel(deal); return (
+                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); const watch = watchHref(deal); const dates = dateRangeLabel(deal); const trend = deal.destinationMode === 'airport' ? trends.get(`${deal.origin}|${deal.destination.toUpperCase()}`) : undefined; return (
                   <article className="deal-card" key={dealKey(deal)}>
                     <div className="deal-route">
                       <strong>{deal.origin} → {destinationLabel(deal)}</strong>
                       {deal.lowest30d ? <span className="deal-lowest">Lowest in 30 days</span> : null}
+                      {trend ? <TrendBadge trend={trend} /> : null}
                       <small>{cabinLabel(deal.cabin)} · {tripLabel(deal.tripType)}{dates ? ` · ${dates}` : null} · spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
                       <div className="deal-actions">
                         {watch ? <a className="text-link" href={watch}>Watch this fare</a> : null}

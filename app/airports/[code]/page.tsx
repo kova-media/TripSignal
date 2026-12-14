@@ -5,6 +5,8 @@ import SiteFooter from '@/components/site-footer';
 import { isTrackedAirport, getCheapestDestinations, getCheapestInto, getLoungeCount, type HubFare } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
 import { getDeals, getRecentDeals, type Deal } from '@/lib/deals';
+import { getFareTrends, type FareTrend } from '@/lib/fare-trends';
+import TrendBadge from '@/components/trend-badge';
 import { SEED_ROUTES, EXTRA_SEED_ROUTES, SEED_ORIGINS } from '@/lib/seed-routes';
 import '../../legal.css';
 
@@ -76,10 +78,11 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
   } catch {
     deals = [];
   }
-  const [cheapestFrom, cheapestInto, loungeCount] = await Promise.all([
+  const [cheapestFrom, cheapestInto, loungeCount, trends] = await Promise.all([
     getCheapestDestinations(code).catch(() => [] as HubFare[]),
     getCheapestInto(code).catch(() => [] as HubFare[]),
     getLoungeCount(code).catch(() => 0),
+    getFareTrends().catch(() => new Map<string, FareTrend>()),
   ]);
 
   const allSeedRoutes = [...SEED_ROUTES, ...EXTRA_SEED_ROUTES];
@@ -131,10 +134,12 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
                   });
                   if (deal.destinationMode === 'airport') watchParams.set('destination', dest);
                   if (deal.cabin) watchParams.set('cabin', deal.cabin);
+                  const trend = deal.destinationMode === 'airport' ? trends.get(`${code}|${dest}`) : undefined;
                   return (
                     <div className="hub-row" key={`${deal.destination}-${deal.cabin}-${deal.tripType}-${deal.departureDate}`}>
                       <div>
                         <strong>{code} → {dest}</strong>
+                        {trend ? <TrendBadge trend={trend} /> : null}
                         <span>
                           {dep ? `${dep}${ret ? ` – ${ret}` : ''} · ` : ''}
                           seen {seenDate(deal.observedAt)}
