@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { isTrackedAirport } from '@/lib/airport-hubs';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import { getDb, ensureSchema } from '@/lib/db';
@@ -100,7 +101,7 @@ export default async function LoungesPage({ searchParams }: { searchParams: Prom
 
         {airport ? (
           <>
-            <div className={styles.heading}><div><span>Airport</span><strong>{airportLabel ? `${airportLabel} (${airport})` : airport}</strong></div><small>Data is shown only when it has a current source.</small>{liveLookup && <small>Live lookup · Priority Pass lounges — saved for next time.</small>}</div>
+            <div className={styles.heading}><div><span>Airport</span><strong>{airportLabel ? `${airportLabel} (${airport})` : airport}</strong></div><small>Data is shown only when it has a current source.</small>{liveLookup && <small>Live lookup · Priority Pass lounges — saved for next time.</small>}{isTrackedAirport(airport) && <small><a href={`/airports/${airport}`}>Cheap flights from {airport}</a> · <a href={`/destinations/${airport}`}>Cheap flights into {airport}</a> · <a href={`/lounge-access?airport=${airport}`}>Lounge access checker</a></small>}</div>
             {lounges.length > 0 ? lounges.map((lounge) => (
               <article className={styles.lounge} key={lounge.id}>
                 <div className={styles.loungeTop}><div><h2>{lounge.name}</h2>{lounge.terminal && <span>{lounge.terminal}</span>}</div>{lounge.airside != null && <b>{lounge.airside ? 'Airside' : 'Landside'}</b>}</div>

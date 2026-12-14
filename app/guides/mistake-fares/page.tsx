@@ -17,14 +17,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'Mistake fares: how they happen and how to catch one',
   description: 'What a mistake fare is, why it disappears fast, and how to catch one before the airline fixes the price.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/mistake-fares',
+  url: 'https://tripsignal.travel/guides/mistake-fares',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

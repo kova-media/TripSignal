@@ -24,8 +24,8 @@ export function tripSignalWebApplicationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    '@id': `${SITE}/#webapplication`,
-    name: 'TripSignal',
+    '@id': `${SITE}/#service`,
+    name: 'TripSignal Flight Fare Monitoring',
     url: `${SITE}/`,
     applicationCategory: 'TravelApplication',
     operatingSystem: 'Web',

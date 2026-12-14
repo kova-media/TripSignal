@@ -17,14 +17,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'How fare alerts work',
   description: 'How a fare alert watches a route for you, what makes it fire, and how to set one up so you only hear about it when the price is right.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/how-fare-alerts-work',
+  url: 'https://tripsignal.travel/guides/how-fare-alerts-work',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

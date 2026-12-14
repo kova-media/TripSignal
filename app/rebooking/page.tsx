@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import RebookingForm from './form';
 import '../legal.css';
 
@@ -52,7 +54,9 @@ export default function RebookingPage() {
             airline&rsquo;s change policy — some airlines credit the difference when you rebook the
             same flight at a lower fare, others charge a change fee or don&rsquo;t allow it on the
             cheapest tickets. Check your airline&rsquo;s policy first, and never cancel a ticket
-            you still need until the new booking is confirmed.
+            you still need until the new booking is confirmed. Our checklist,{' '}
+            <a href="/blog/before-you-book-that-cheap-fare">before you book that cheap fare</a>,
+            covers the change rules and bag costs to confirm.
           </p>
           <p>
             Looking for a flight you haven&rsquo;t booked yet? Set a{' '}
@@ -62,6 +66,7 @@ export default function RebookingPage() {
         </div>
       </article>
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Rebooking alerts', path: '/rebooking' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
         .contact-form select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:12px 13px;outline:none}
         .contact-form select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,141,239,.12)}

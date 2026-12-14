@@ -16,14 +16,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'How to find cheap flights to Europe',
   description: 'Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that actually cut the price.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/cheap-flights-to-europe',
+  url: 'https://tripsignal.travel/guides/cheap-flights-to-europe',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

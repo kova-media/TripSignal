@@ -51,7 +51,9 @@ export default function PricingPage() {
             <p>
               One watch is one route, one travel window, one cabin and one target price.
               A watch stays active until you delete it or it hits its end date. Free
-              gives you one new watch a month; Pro lets you add as many as you like.
+              gives you one new watch a month; Pro lets you add as many as you like. New to
+              this? <a href="/guides/how-fare-alerts-work">How fare alerts work</a> explains the
+              whole setup.
             </p>
           </section>
           <section>

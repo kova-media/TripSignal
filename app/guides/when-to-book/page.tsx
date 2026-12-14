@@ -17,14 +17,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'When to book flights for the lowest fare',
   description: 'What actually matters when timing a flight booking: booking windows, seasonality, and why fare monitoring beats guessing.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/when-to-book',
+  url: 'https://tripsignal.travel/guides/when-to-book',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

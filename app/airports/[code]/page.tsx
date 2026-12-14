@@ -51,6 +51,9 @@ function fareDates(fare: HubFare) {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { code: rawCode } = await params;
+  if (!/^[A-Za-z]{3}$/.test(rawCode) || !isTrackedAirport(rawCode)) {
+    return { title: 'Airport not found — TripSignal', robots: { index: false } };
+  }
   const code = rawCode.toUpperCase();
   const record = await findAirportByCode(code).catch(() => null);
   const city = record?.municipality ?? code;
@@ -116,6 +119,8 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
             ) : null}
             <a className="text-link" href={`/destinations/${code}`}>Cheap flights into {code}</a>
             <a className="text-link" href={`/lounge-access?airport=${code}`}>Lounge access at {code}</a>
+            <a className="text-link" href={`/deals?origin=${code}`}>Fare drops from {code}</a>
+            <a className="text-link" href="/guides/how-fare-alerts-work">How fare alerts work</a>
             <a className="text-link" href="/airports">All airports</a>
           </div>
 
@@ -175,7 +180,7 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
                 {cheapestFrom.map((fare) => (
                   <div className="hub-row" key={fare.destination}>
                     <div>
-                      <strong>{code} → {fare.destination}</strong>
+                      <strong>{code} → {isTrackedAirport(fare.destination) ? <a href={`/airports/${fare.destination}`}>{fare.destination}</a> : fare.destination}</strong>
                       <span>
                         {fareDates(fare) ? `flying ${fareDates(fare)} · ` : ''}
                         seen {seenDate(fare.observedAt)}
@@ -202,7 +207,7 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
                 {cheapestInto.map((fare) => (
                   <div className="hub-row" key={fare.origin}>
                     <div>
-                      <strong>{fare.origin} → {code}</strong>
+                      <strong>{isTrackedAirport(fare.origin) ? <a href={`/airports/${fare.origin}`}>{fare.origin}</a> : fare.origin} → {code}</strong>
                       <span>
                         {fareDates(fare) ? `flying ${fareDates(fare)} · ` : ''}
                         seen {seenDate(fare.observedAt)}

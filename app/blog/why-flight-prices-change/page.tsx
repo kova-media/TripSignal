@@ -17,14 +17,11 @@ const articleJsonLd = {
   headline: 'Why flight prices change every day',
   description: 'The same seat can cost three different prices in a week. Here\u2019s what moves a fare \u2014 and what you can actually do about it.',
   datePublished: '2026-11-30',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/blog/why-flight-prices-change',
+  url: 'https://tripsignal.travel/blog/why-flight-prices-change',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

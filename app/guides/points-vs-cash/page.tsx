@@ -16,14 +16,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'Points vs. cash: how to decide',
   description: 'Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/points-vs-cash',
+  url: 'https://tripsignal.travel/guides/points-vs-cash',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

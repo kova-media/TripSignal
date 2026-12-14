@@ -64,7 +64,13 @@ const guidesJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Flight Deal Guides',
+  url: 'https://tripsignal.travel/guides',
   description: 'Practical guides from TripSignal on finding cheap flights and booking at the right time.',
+  hasPart: guides.map((guide) => ({
+    '@type': 'Article',
+    headline: guide.title,
+    url: `https://tripsignal.travel${guide.href}`,
+  })),
 };
 
 export default function GuidesPage() {
@@ -90,7 +96,11 @@ export default function GuidesPage() {
             <a href="/lounge-access">lounge access checker</a>, and the{' '}
             <a href="/flight-time-calculator">flight time and arrival calculator</a>. Browse{' '}
             <a href="/airports">airport hubs</a>, <a href="/destinations">destinations</a>, and{' '}
-            <a href="/routes">route price histories</a> for the fares behind the advice.
+            <a href="/routes">route price histories</a> for the fares behind the advice. Also:{' '}
+            <a href="/cheapest-dates">cheapest dates</a>,{' '}
+            <a href="/weekend-getaways">weekend getaways</a>,{' '}
+            <a href="/rebooking">rebooking alerts</a>, and the{' '}
+            <a href="/embed">embeddable deals widget</a>.
           </p>
           <p>
             Questions? <a href="/faq">Read the FAQ</a> or <a href="/contact">contact us</a>.

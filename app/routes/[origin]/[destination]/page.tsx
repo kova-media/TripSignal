@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { SEED_ROUTES, EXTRA_SEED_ROUTES } from '@/lib/seed-routes';
 import { isTrackedAirport } from '@/lib/airport-hubs';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
@@ -128,7 +129,7 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
   const watchHref = `/alerts?${watchParams.toString()}`;
 
   let verdict: string | null = null;
-  if (latest && stats) {
+  if (latest && stats && stats.count30d >= 3) {
     if (stats.low30d !== null && latest.price <= stats.low30d) verdict = `Lowest we've seen in 30 days — a good time to book this route.`;
     else if (stats.avg30d !== null && latest.price <= stats.avg30d) verdict = `Below the 30-day average of ${priceLabel(stats.avg30d)} — a decent fare for this route.`;
     else if (stats.avg30d !== null) verdict = `Above the 30-day average of ${priceLabel(stats.avg30d)} — set a watch and we'll tell you when it drops.`;
@@ -191,6 +192,8 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
                 {isTrackedAirport(o) ? <a className="text-link" href={`/airports/${o}`}>More from {o}</a> : null}
                 {isTrackedAirport(d) ? <a className="text-link" href={`/destinations/${d}`}>Cheap flights into {d}</a> : null}
                 <a className="text-link" href="/guides/when-to-book">When to book</a>
+                <a className="text-link" href="/rebooking">Already booked? Watch for a drop</a>
+                {[...SEED_ROUTES, ...EXTRA_SEED_ROUTES].some((route) => route.origin === d && route.destination === o) ? <a className="text-link" href={`/routes/${d}/${o}`}>Reverse route {d} → {o}</a> : null}
                 <a className="text-link" href="/routes">All routes</a>
               </div>
             </>

@@ -17,14 +17,11 @@ const articleJsonLd = {
   headline: 'The cheapest flight might leave from a different airport',
   description: 'If you only ever check your closest airport, you may be paying more than you need to. Here is how to check nearby airports without fooling yourself.',
   datePublished: '2026-12-14',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/blog/cheapest-flight-different-airport',
+  url: 'https://tripsignal.travel/blog/cheapest-flight-different-airport',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

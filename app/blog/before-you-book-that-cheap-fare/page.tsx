@@ -17,14 +17,11 @@ const articleJsonLd = {
   headline: 'Before you book that cheap fare, check these five things',
   description: 'A low fare is only a good deal if the ticket actually works for your trip. Five things worth checking before you pay.',
   datePublished: '2026-12-07',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/blog/before-you-book-that-cheap-fare',
+  url: 'https://tripsignal.travel/blog/before-you-book-that-cheap-fare',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

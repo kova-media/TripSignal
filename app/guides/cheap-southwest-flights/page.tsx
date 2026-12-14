@@ -17,14 +17,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'How to find cheap Southwest flights',
   description: 'Southwest changed its fares, bags, and seating in 2025–2026. Here is how the new system works and how to get the lowest fare on it.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/cheap-southwest-flights',
+  url: 'https://tripsignal.travel/guides/cheap-southwest-flights',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

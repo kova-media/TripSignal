@@ -42,7 +42,13 @@ const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
   name: 'TripSignal Blog',
+  url: 'https://tripsignal.travel/blog',
   description: 'Notes from TripSignal on flight prices, fare alerts, and booking smarter.',
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    url: `https://tripsignal.travel${post.href}`,
+  })),
 };
 
 export default function BlogPage() {

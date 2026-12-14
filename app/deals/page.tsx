@@ -138,12 +138,17 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Recent flight fare drops',
-    description: 'Flight routes where TripSignal observed a fare drop in the last 7 days.',
-    itemListElement: deals.map((deal, index) => ({
+    description: deals.length
+      ? 'Flight routes where TripSignal observed a fare drop in the last 7 days.'
+      : 'The most recent flight fare drops TripSignal has observed.',
+    itemListElement: shownDeals.map((deal, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: `${deal.origin} → ${destinationLabel(deal)} · ${cabinLabel(deal.cabin)} · ${tripLabel(deal.tripType)}`,
       description: `Fare dropped ${deal.dropPercent}% to ${priceLabel(deal.latestPrice)} (was ${priceLabel(deal.previousPrice)}).`,
+      ...(deal.destinationMode === 'airport' && /^[A-Za-z]{3}$/.test(deal.destination)
+        ? { url: `https://tripsignal.travel/routes/${deal.origin}/${deal.destination.toUpperCase()}` }
+        : {}),
     })),
   };
 
@@ -210,7 +215,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
           )}
           <DealsSignup />
           <p style={{ marginTop: 48 }}>
-            Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops. Browse by <a href="/airports">departure airport</a> or <a href="/destinations">destination</a>, check a fare you found with the <a href="/good-price-checker">good price checker</a>, or subscribe to the <a href="/rss.xml">RSS feed of fare drops</a>.
+            Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops. Browse by <a href="/airports">departure airport</a> or <a href="/destinations">destination</a>, check a fare you found with the <a href="/good-price-checker">good price checker</a>, subscribe to the <a href="/rss.xml">RSS feed of fare drops</a>, or read <a href="/guides/cheap-flights">how to find cheap flights</a>.
           </p>
         </div>
       </article>

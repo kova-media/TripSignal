@@ -17,14 +17,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'How to find cheap flights',
   description: 'Practical advice on finding cheap flights: flexible dates, fare alerts, alternate airports, and booking directly with airlines.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/cheap-flights',
+  url: 'https://tripsignal.travel/guides/cheap-flights',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

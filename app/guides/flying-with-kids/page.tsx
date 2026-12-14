@@ -16,14 +16,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'Flying with kids without overpaying',
   description: 'Family flights cost more than the fare: seats together, bags, and school-break prices. How to keep a family trip affordable.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/flying-with-kids',
+  url: 'https://tripsignal.travel/guides/flying-with-kids',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

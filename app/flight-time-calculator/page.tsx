@@ -80,12 +80,15 @@ export default async function FlightTimeCalculatorPage() {
             Planning the trip itself? <a href="/alerts">Create a fare watch</a> and we&rsquo;ll email
             you when the price drops, check <a href="/deals">this week&rsquo;s fare drops</a>, compare{' '}
             <a href="/baggage-fees">baggage fees</a>, or see{' '}
-            <a href="/lounge-access">which lounges you can get into</a> at either end.
+            <a href="/lounge-access">which lounges you can get into</a> at either end. Flying
+            long-haul? Read <a href="/guides/cheap-flights-to-europe">how to find cheap flights
+            to Europe</a>.
           </p>
         </div>
       </article>
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }, { name: 'Flight time calculator', path: '/flight-time-calculator' }])} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'TripSignal flight time and arrival calculator', url: 'https://tripsignal.travel/flight-time-calculator', applicationCategory: 'TravelApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }} />
       <style dangerouslySetInnerHTML={{ __html: `
         .dates-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:26px}
         .dates-form label{display:flex;flex-direction:column;gap:8px;min-width:0}

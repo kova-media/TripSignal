@@ -17,14 +17,11 @@ const articleJsonLd = {
   headline: 'What to do when your fare alert fires',
   description: 'Your alert just fired and the fare is under your target. Here\u2019s how to turn that email into a booked ticket \u2014 fast.',
   datePublished: '2026-11-30',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/blog/when-your-fare-alert-fires',
+  url: 'https://tripsignal.travel/blog/when-your-fare-alert-fires',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { isTrackedAirport } from '@/lib/airport-hubs';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import { getRouteList, ROUTE_INDEX_MIN_OBSERVATIONS_90D, type RouteSummary } from '@/lib/route-history';
@@ -64,7 +65,7 @@ export default async function RoutesPage() {
           ) : (
             origins.map((origin) => (
               <section key={origin}>
-                <h2>From {cityLabel(origin, names)}</h2>
+                <h2>From {isTrackedAirport(origin) ? <a href={`/airports/${origin}`}>{cityLabel(origin, names)}</a> : cityLabel(origin, names)}</h2>
                 <div className="route-list">
                   {(byOrigin.get(origin) ?? []).map((route) => (
                     <a className="route-row-card" key={`${route.origin}-${route.destination}`} href={`/routes/${route.origin}/${route.destination}`}>

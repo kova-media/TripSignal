@@ -16,14 +16,11 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'How to find last-minute flights',
   description: 'Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.',
-  author: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'TripSignal',
-  },
+  mainEntityOfPage: 'https://tripsignal.travel/guides/last-minute-flights',
+  url: 'https://tripsignal.travel/guides/last-minute-flights',
+  image: 'https://tripsignal.travel/og-image.png',
+  author: { '@id': 'https://tripsignal.travel/#organization' },
+  publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
 const breadcrumbJsonLdData = breadcrumbJsonLd([
   { name: 'Home', path: '/' },
