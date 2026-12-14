@@ -69,7 +69,7 @@ export default async function WeekendGetawaysPage({ searchParams }: { searchPara
         .weekend-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:26px}
         .weekend-form label{display:flex;flex-direction:column;gap:8px}
         .weekend-form label>span{font-size:12px;font-weight:600}
-        .weekend-form select{border:1px solid var(--line-strong);background:var(--bg);border-radius:11px;padding:13px 14px;color:var(--ink);outline:none;font-size:15px}
+        .weekend-form select{border:1px solid var(--line-strong);background:var(--bg);border-radius:11px;padding:13px 14px;color:var(--ink);outline:none;font-size:15px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a94a6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
         .weekend-form select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
         .weekend-form button{padding:14px 18px;white-space:nowrap}
         .weekend-error{color:#a24f4f;font-size:13px;margin:0 0 18px}
