@@ -1,0 +1,119 @@
+/* Multi-column footer (Dec 14, 2026). Imported last in app/layout.tsx so
+   these rules win over the old single-row .footer rules scattered through
+   globals.css / home-*.css. Selectors are scoped to .footer-v2 so nothing
+   else on the site is affected. */
+
+.footer.footer-v2 {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 48px 0 28px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+.footer-v2 .footer-main {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.2fr) 3fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.footer-v2 .footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.footer-v2 .footer-brand .brand-link {
+  display: inline-flex;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer-v2 .footer-tagline {
+  margin: 0;
+  max-width: 280px;
+  line-height: 1.55;
+  color: var(--quiet);
+}
+
+.footer-v2 .footer-social {
+  display: flex;
+  gap: 18px;
+}
+
+.footer-v2 .footer-social a {
+  color: var(--quiet);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-v2 .footer-social a:hover {
+  color: var(--ink);
+}
+
+.footer-v2 .footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.footer-v2 .footer-column h3 {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.footer-v2 .footer-column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-v2 .footer-column a {
+  color: var(--quiet);
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.footer-v2 .footer-column a:hover {
+  color: var(--ink);
+}
+
+.footer-v2 .footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+@media (max-width: 900px) {
+  .footer-v2 .footer-main {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer.footer-v2 {
+    padding: 36px 0 24px;
+  }
+
+  .footer-v2 .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .footer-v2 .footer-bottom {
+    margin-top: 32px;
+  }
+}
