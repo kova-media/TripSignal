@@ -7,6 +7,8 @@ import FlightTimeForm, { type CalculatorAirport } from './form';
 import { FLIGHT_TIME_AIRPORTS } from '@/lib/flight-time-airports';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
+import '../design-polish.css';
+import { PhotoStrip } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -45,7 +47,7 @@ export default async function FlightTimeCalculatorPage() {
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Flight time and arrival calculator</h1>
@@ -55,10 +57,12 @@ export default async function FlightTimeCalculatorPage() {
           </p>
         </header>
         <div className="legal-body">
+          <PhotoStrip codes={['JFK', 'LAX', 'SEA', 'ORD']} hrefFor={(code) => `/destinations/${code}`} />
           <FlightTimeForm airports={airports} defaultDate={tomorrow} />
 
-          <h2>How the estimate works</h2>
-          <p>
+          <div className="explain-grid">
+          <details className="explain"><summary>How the estimate works</summary>
+<p>
             The duration is estimated from the straight-line distance between the two airports at a
             typical jet cruising speed, plus an allowance for taxiing, climb, and descent. Real
             flights vary with the aircraft, winds, routing, and airport congestion — westbound
@@ -66,8 +70,9 @@ export default async function FlightTimeCalculatorPage() {
             ticket shows an exact flight duration, enter it above and the arrival time becomes
             exact instead of estimated.
           </p>
-          <h2>Why you can land the next day — or the day before</h2>
-          <p>
+          </details>
+<details className="explain"><summary>Why you can land the next day — or the day before</summary>
+<p>
             Arrival times on tickets are always local time at the destination. Fly east across
             several time zones and the clock jumps forward, so an evening departure can land the
             following morning or even the next calendar day. Fly west and the clock falls back,
@@ -76,7 +81,9 @@ export default async function FlightTimeCalculatorPage() {
             calculator works in real elapsed time first, then converts to each airport&rsquo;s local
             clock, including daylight saving changes on your travel date.
           </p>
-          <p style={{ marginTop: 40 }}>
+          </details>
+          </div>
+          <p className="tool-next">
             Planning the trip itself? <a href="/alerts">Create a fare watch</a> and we&rsquo;ll email
             you when the price drops, check <a href="/deals">this week&rsquo;s fare drops</a>, compare{' '}
             <a href="/baggage-fees">baggage fees</a>, or see{' '}

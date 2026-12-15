@@ -6,6 +6,8 @@ import JsonLd from '@/components/json-ld';
 import PassportCheckerForm from './form';
 import { PASSPORT_COUNTRIES } from '@/lib/passport-rules';
 import '../legal.css';
+import '../design-polish.css';
+import { PhotoStrip } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +22,7 @@ export default function PassportCheckerPage() {
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Passport and entry checker</h1>
@@ -32,10 +34,12 @@ export default function PassportCheckerPage() {
           </p>
         </header>
         <div className="legal-body">
+          <PhotoStrip codes={['CUN', 'MIA', 'JFK', 'SFO']} hrefFor={(code) => `/destinations/${code}`} />
           <PassportCheckerForm />
 
-          <h2>The 6-month rule, explained</h2>
-          <p>
+          <div className="explain-grid">
+          <details className="explain"><summary>The 6-month rule, explained</summary>
+<p>
             A long list of countries requires your passport to be valid for at least six months
             beyond your arrival — or beyond your departure from that country. The rule exists so
             your passport cannot expire while you are there, even if you overstay or get delayed.
@@ -46,8 +50,9 @@ export default function PassportCheckerPage() {
             country&rsquo;s actual rule to your dates.
           </p>
 
-          <h2>What airlines check at boarding</h2>
-          <p>
+          </details>
+<details className="explain"><summary>What airlines check at boarding</summary>
+<p>
             Airlines are fined for carrying passengers who get refused entry, so check-in agents
             verify passport validity and visa or travel authorization requirements before they hand
             you a boarding pass — using the same rule databases border officers use. That means the
@@ -56,8 +61,9 @@ export default function PassportCheckerPage() {
             believe it and renew.
           </p>
 
-          <h2>Renewal timing basics</h2>
-          <p>
+          </details>
+<details className="explain"><summary>Renewal timing basics</summary>
+<p>
             US passport renewal by mail is the normal route for adults whose passport is undamaged
             and was issued within the last 15 years; processing times vary, and expedited service
             costs extra. The practical rule: if your passport expires within a year and you travel
@@ -66,6 +72,8 @@ export default function PassportCheckerPage() {
             renewal even with years of validity left.
           </p>
 
+          </details>
+          </div>
           <p className="dates-note">
             This checker is general guidance for US passport holders traveling for tourism, built
             from US State Department country information checked in December 2026. Entry rules
@@ -73,7 +81,7 @@ export default function PassportCheckerPage() {
             Always confirm with the State Department and your airline before you travel.
           </p>
 
-          <p style={{ marginTop: 40 }}>
+          <p className="tool-next">
             Passport sorted? <a href="/alerts">Create a fare watch</a> for the trip, browse{' '}
             <a href="/deals">this week&rsquo;s fare drops</a>, or check{' '}
             <a href="/baggage-fees">baggage fees</a> and{' '}

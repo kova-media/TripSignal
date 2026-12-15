@@ -5,6 +5,9 @@ import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import DestinationWeather from '@/components/destination-weather';
+import { CardThumb, PhotoCreditLine, PhotoStrip } from '@/components/photo-strip';
+import { getCityPhoto } from '@/lib/city-photos';
+import '../design-polish.css';
 
 const REGIONS = [
   'Europe',
@@ -88,6 +91,7 @@ export default function AnywherePage() {
           airports in that region — departing about a month out, trips of 7–14 days — and show the
           cheapest spots under your max price.
         </p>
+        <PhotoStrip codes={['CUN', 'LAS', 'MIA', 'SFO']} hrefFor={(code) => `/destinations/${code}`} />
 
         <form onSubmit={submit} className="anywhere-form">
           <label>
@@ -150,6 +154,8 @@ export default function AnywherePage() {
                 <div className="anywhere-grid">
                   {results.map((result) => (
                     <article className="anywhere-card" key={result.destination}>
+                      <CardThumb code={result.destination} caption={getCityPhoto(result.destination) ? `${getCityPhoto(result.destination)!.city} (${result.destination})` : null} />
+                      <div className="anywhere-card-body">
                       <div className="anywhere-card-top">
                         <strong>{result.destination}</strong>
                         <span className="anywhere-price">${Math.round(result.price).toLocaleString()}</span>
@@ -160,9 +166,11 @@ export default function AnywherePage() {
                       </small>
                       <DestinationWeather code={result.destination} />
                       <a className="text-link" href="/alerts">Watch this fare</a>
+                      </div>
                     </article>
                   ))}
                 </div>
+                <PhotoCreditLine codes={results.map((r) => r.destination)} />
               </>
             ) : (
               <p className="anywhere-note">No fares found under your max price. Try a higher budget or a different region.</p>
@@ -175,7 +183,7 @@ export default function AnywherePage() {
 
       <style jsx global>{`
         .anywhere-page{min-height:100vh;display:flex;flex-direction:column}
-        .anywhere-shell{flex:1;padding:56px 0 90px;max-width:1020px}
+        .anywhere-shell{flex:1;padding:56px 0 90px;max-width:1240px}
         .anywhere-shell h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5vw,54px);line-height:1.02;letter-spacing:-.05em;margin:10px 0 14px}
         .anywhere-lede{color:var(--muted);font-size:15px;line-height:1.7;max-width:640px;margin:0 0 30px}
         .anywhere-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:26px}
@@ -189,7 +197,7 @@ export default function AnywherePage() {
         .anywhere-note{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px}
         .anywhere-results h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;margin:34px 0 10px}
         .anywhere-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
-        .anywhere-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+        .anywhere-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.anywhere-card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.anywhere-card .card-thumb{height:110px}
         .anywhere-card-top{display:flex;align-items:baseline;justify-content:space-between}
         .anywhere-card-top strong{font-family:'Space Grotesk',sans-serif;font-size:26px;letter-spacing:-.02em}
         .anywhere-price{font-size:20px;font-weight:700;color:var(--accent,#2f7de1)}

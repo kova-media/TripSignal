@@ -13,6 +13,8 @@ import {
   type GoodPriceVerdict,
 } from '@/lib/good-price';
 import '../legal.css';
+import '../design-polish.css';
+import { PhotoStrip } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -93,7 +95,7 @@ export default async function GoodPriceCheckerPage({
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Is this a good price?</h1>
@@ -104,6 +106,7 @@ export default async function GoodPriceCheckerPage({
           </p>
         </header>
         <div className="legal-body">
+          <PhotoStrip codes={[destination ?? '', 'LAS', 'MIA', 'DEN', 'JFK']} hrefFor={(code) => `/destinations/${code}`} />
           <form className="gp-form" action="/good-price-checker" method="get">
             <label>
               <span>From (airport code)</span>
@@ -188,8 +191,8 @@ export default async function GoodPriceCheckerPage({
             </section>
           )}
 
-          <h2>How this check works</h2>
-          <p>
+          <details className="explain"><summary>How this check works</summary>
+<p>
             TripSignal checks fares on the routes it tracks and stores what it actually sees.
             This checker compares your price against those stored observations for the exact
             route and direction you entered — economy round trips only, last{' '}
@@ -204,7 +207,8 @@ export default async function GoodPriceCheckerPage({
             all. A price can also be &ldquo;typical&rdquo; for the route and still be right for
             your dates — holiday weeks and weekends usually cost more than the median.
           </p>
-          <p style={{ marginTop: 40 }}>
+          </details>
+<p className="tool-next">
             Flying soon? Check <a href="/lounge-access">which lounges your access gets you into</a>,
             or browse <a href="/deals">this week&rsquo;s fare drops</a>.
           </p>

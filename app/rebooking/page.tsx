@@ -5,6 +5,8 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import RebookingForm from './form';
 import '../legal.css';
+import '../design-polish.css';
+import { PhotoStrip } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -17,7 +19,7 @@ export default function RebookingPage() {
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Rebooking alerts</h1>
@@ -28,6 +30,7 @@ export default function RebookingPage() {
           </p>
         </header>
         <div className="legal-body">
+          <PhotoStrip codes={['MCI', 'DEN', 'ORD', 'ATL']} hrefFor={(code) => `/airports/${code}`} />
           <h2>Watch your booked flight</h2>
           <p>
             Use the airport codes, dates and cabin from your booking confirmation, and the total
@@ -36,20 +39,14 @@ export default function RebookingPage() {
           <RebookingForm />
 
           <h2>How it works</h2>
-          <ul>
-            <li>We check your exact route, dates and cabin once a day until you fly.</li>
-            <li>
-              If the fare falls at least $25 below what you paid, we email you the new price and
-              the difference.
-            </li>
-            <li>
-              If it drops another $25 after that, we email you again. Otherwise we stay quiet.
-            </li>
-            <li>The watch stops on its own once your departure date passes.</li>
+          <ul className="quick-lines">
+            <li><strong>Daily check</strong><span>We check your exact route, dates and cabin once a day until you fly.</span></li>
+            <li><strong>$25 drop = email</strong><span>If the fare falls at least $25 below what you paid, we email you the new price and the difference.</span></li>
+            <li><strong>Quiet otherwise</strong><span>If it drops another $25 after that, we email you again. Otherwise we stay quiet. The watch stops on its own once your departure date passes.</span></li>
           </ul>
 
-          <h2>Before you rebook</h2>
-          <p>
+          <details className="explain"><summary>Before you rebook</summary>
+<p>
             Whether you get the difference back as credit or a refund depends on your
             airline&rsquo;s change policy — some airlines credit the difference when you rebook the
             same flight at a lower fare, others charge a change fee or don&rsquo;t allow it on the
@@ -63,7 +60,8 @@ export default function RebookingPage() {
             <a href="/alerts">fare watch</a> instead, or browse this week&rsquo;s{' '}
             <a href="/deals">fare drops</a>.
           </p>
-        </div>
+        </details>
+</div>
       </article>
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Rebooking alerts', path: '/rebooking' }])} />

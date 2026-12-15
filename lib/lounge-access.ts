@@ -1,8 +1,10 @@
 import { LOUNGE_SEED_DATA, type LoungeSeedEntry } from '@/lib/lounge-seed-data';
 
 // Lounge access checker (Dec 14, 2026). Zero-credit by design: this reads
-// only the stored, verified seed records in lib/lounge-seed-data.ts
-// (160 lounges across the 15 tracked airports, checked 2026-12-10/14). It
+// only the stored, verified seed records in lib/lounge-seed-data.ts.
+// The airport list and every count below are derived from that seed at
+// module load, so expanding the seed expands this checker with no code
+// change here. It
 // never calls the live Priority Pass lookup in lib/lounges-live.ts and
 // never touches the database, so it cannot trigger a search or a scrape.
 //
@@ -102,9 +104,10 @@ export function loungeAccessMethod(id: LoungeAccessMethodId): LoungeAccessMethod
   return LOUNGE_ACCESS_METHODS.find((method) => method.id === id)!;
 }
 
-// The 15 tracked airports, derived from the seed data itself (MCI first,
-// then alphabetical — same order as the airport hub pages), with how many
-// lounge records we hold for each.
+// Every airport present in the seed data (MCI first, then alphabetical —
+// same order as the airport hub pages), with how many lounge records we
+// hold for each. Data-driven on purpose: do not hardcode the airport set
+// or any lounge/airport count anywhere downstream of this.
 export const LOUNGE_ACCESS_AIRPORTS: Array<{ code: string; loungeCount: number }> = [
   ...new Set(LOUNGE_SEED_DATA.map((entry) => entry.airport)),
 ]
@@ -113,6 +116,9 @@ export const LOUNGE_ACCESS_AIRPORTS: Array<{ code: string; loungeCount: number }
     code,
     loungeCount: LOUNGE_SEED_DATA.filter((entry) => entry.airport === code).length,
   }));
+
+// Total verified lounge records across every tracked airport.
+export const LOUNGE_ACCESS_TOTAL: number = LOUNGE_SEED_DATA.length;
 
 export function isLoungeAccessAirport(code: string | undefined | null): boolean {
   const normalized = String(code ?? '').trim().toUpperCase();

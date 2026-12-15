@@ -5,6 +5,8 @@ import WeekendForm from './form';
 import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
+import '../design-polish.css';
+import { PhotoStrip } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -52,15 +54,16 @@ export default async function WeekendGetawaysPage({ searchParams }: { searchPara
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Cheap weekend getaways</h1>
           <p>Friday out, Sunday back. Pick your home airport and a weekend and we&rsquo;ll rank the cheapest round trips we track from there — every price a real fare from a live check.</p>
         </header>
         <div className="legal-body">
+          <PhotoStrip codes={['BNA', 'LAS', 'MCO', 'DEN']} hrefFor={(code) => `/destinations/${code}`} />
           <WeekendForm origins={originOptions} weekends={weekends} initialOrigin={origin} />
-          <p style={{ marginTop: 40 }}>
+          <p className="tool-next">
             Want a longer trip instead? <a href="/cheapest-dates">Find the cheapest dates</a> for any route, or <a href="/anywhere">see where your budget can take you</a>.
           </p>
         </div>
@@ -77,7 +80,7 @@ export default async function WeekendGetawaysPage({ searchParams }: { searchPara
         .weekend-note{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px}
         .weekend-results h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;margin:34px 0 10px}
         .weekend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
-        .weekend-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+        .weekend-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.weekend-card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.weekend-card .card-thumb{height:110px}
         .weekend-card-top{display:flex;align-items:baseline;justify-content:space-between}
         .weekend-card-top strong{font-family:'Space Grotesk',sans-serif;font-size:26px;letter-spacing:-.02em}
         .weekend-price{font-size:20px;font-weight:700;color:var(--accent,#2f7de1)}

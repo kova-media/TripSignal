@@ -14,6 +14,9 @@ import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { findAirportByCode } from '@/lib/airports';
 import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
+import '../design-polish.css';
+import { CardThumb, PhotoCreditLine } from '@/components/photo-strip';
+import { getCityPhoto } from '@/lib/city-photos';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -156,7 +159,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Recent fare drops</h1>
@@ -187,67 +190,81 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                   <p>Nothing dropped in the last 7 days — these are the latest drops we&rsquo;ve spotted, with the date each was seen.</p>
                 </>
               )}
-              <div className="deal-list">
-                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); const watch = watchHref(deal); const dates = dateRangeLabel(deal); const trend = deal.destinationMode === 'airport' ? trends.get(`${deal.origin}|${deal.destination.toUpperCase()}`) : undefined; return (
+              <div className="deal-list card-grid-2">
+                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); const watch = watchHref(deal); const dates = dateRangeLabel(deal); const trend = deal.destinationMode === 'airport' ? trends.get(`${deal.origin}|${deal.destination.toUpperCase()}`) : undefined; const destCode = deal.destinationMode === 'airport' ? deal.destination.toUpperCase() : ''; const destPhoto = destCode ? getCityPhoto(destCode) : null; return (
                   <article className="deal-card" key={dealKey(deal)}>
-                    <div className="deal-route">
-                      <strong>{deal.origin} → {destinationLabel(deal)}</strong>
-                      {deal.lowest30d ? <span className="deal-lowest">Lowest in 30 days</span> : null}
-                      {trend ? <TrendBadge trend={trend} /> : null}
-                      <small>{cabinLabel(deal.cabin)} · {tripLabel(deal.tripType)}{dates ? ` · ${dates}` : null} · spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
+                    <CardThumb code={destCode || destinationLabel(deal)} badge={`−${deal.dropPercent}%`} caption={destPhoto ? `${destPhoto.city} (${destCode})` : null} />
+                    <div className="deal-card-body">
+                      <div className="deal-card-top">
+                        <strong className="deal-route-name">{deal.origin} → {destinationLabel(deal)}</strong>
+                        <span className="deal-price">{priceLabel(deal.latestPrice)} <s>{priceLabel(deal.previousPrice)}</s></span>
+                      </div>
+                      <div className="chip-row">
+                        {deal.lowest30d ? <span className="deal-lowest">Lowest in 30 days</span> : null}
+                        {trend ? <TrendBadge trend={trend} /> : null}
+                        <span className="chip">{cabinLabel(deal.cabin)}</span>
+                        <span className="chip">{tripLabel(deal.tripType)}</span>
+                        {dates ? <span className="chip">{dates}</span> : null}
+                      </div>
+                      <small className="deal-meta">Spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
                       <div className="deal-actions">
-                        {watch ? <a className="text-link" href={watch}>Watch this fare</a> : null}
-                        {deal.destinationMode === 'airport' && /^[A-Za-z]{3}$/.test(deal.destination) ? <a className="text-link" href={`/routes/${deal.origin}/${deal.destination.toUpperCase()}`}>Price history</a> : null}
-                        {isTrackedAirport(deal.origin) ? <a className="text-link" href={`/airports/${deal.origin}`}>More from {deal.origin}</a> : null}
-                        {deal.destinationMode === 'airport' && isTrackedAirport(deal.destination) ? <a className="text-link" href={`/destinations/${deal.destination.toUpperCase()}`}>Flights into {deal.destination.toUpperCase()}</a> : null}
+                        {watch ? <a className="deal-watch" href={watch}>Watch this fare</a> : null}
+                        {deal.destinationMode === 'airport' && /^[A-Za-z]{3}$/.test(deal.destination) ? <a className="deal-history" href={`/routes/${deal.origin}/${deal.destination.toUpperCase()}`}>Price history</a> : null}
                         <ShareDeal text={shareText(deal)} />
                       </div>
-                    </div>
-                    <div className="deal-drop">
-                      <strong>−{deal.dropPercent}%</strong>
-                      <small>{priceLabel(deal.latestPrice)} <s>{priceLabel(deal.previousPrice)}</s></small>
+                      {(isTrackedAirport(deal.origin) || (deal.destinationMode === 'airport' && isTrackedAirport(deal.destination))) ? (
+                        <div className="deal-secondary">
+                          {isTrackedAirport(deal.origin) ? <a href={`/airports/${deal.origin}`}>More from {deal.origin}</a> : null}
+                          {deal.destinationMode === 'airport' && isTrackedAirport(deal.destination) ? <a href={`/destinations/${deal.destination.toUpperCase()}`}>Flights into {deal.destination.toUpperCase()}</a> : null}
+                        </div>
+                      ) : null}
                     </div>
                   </article>
                 ); })}
               </div>
+              <PhotoCreditLine codes={shownDeals.filter((d) => d.destinationMode === 'airport').map((d) => d.destination)} />
             </>
           ) : (
             <p>{originLabel ? `No fresh drops out of ${originLabel} yet — the first checks are still laying down baselines, so check back soon.` : `No fresh deals right now — check back soon.`}</p>
           )}
           <DealsSignup />
-          <p style={{ marginTop: 48 }}>
+          <p className="tool-next">
             Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops. Browse by <a href="/airports">departure airport</a> or <a href="/destinations">destination</a>, check a fare you found with the <a href="/good-price-checker">good price checker</a>, subscribe to the <a href="/rss.xml">RSS feed of fare drops</a>, or read <a href="/guides/cheap-flights">how to find cheap flights</a>.
           </p>
         </div>
       </article>
             <SiteFooter />
       <style dangerouslySetInnerHTML={{ __html: `
-        .deal-list{display:flex;flex-direction:column;gap:14px;margin-top:8px}
-        .deal-filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-        .deal-filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+        .deal-list{margin-top:8px}
+        .deal-filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+        .deal-filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted);flex:1 1 200px}
         .deal-filters select{border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:11px 12px;color:var(--ink);font:inherit;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a94a6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
         .deal-filters select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
         .deal-filters .text-link{align-self:center;padding-bottom:2px}
-        .deal-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
-        .deal-route strong{font-size:18px;letter-spacing:-.02em}
-        .deal-route small{display:block;color:var(--muted);font-size:13px;margin-top:5px}
-        .deal-drop{text-align:right;flex:none}
-        .deal-drop strong{color:#2e7d4f;font-size:24px;letter-spacing:-.02em}
-        .deal-drop small{display:block;color:var(--muted);font-size:13px;margin-top:5px}
-        .deal-drop s{color:var(--quiet)}
-        .deal-lowest{display:inline-block;margin-left:10px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;vertical-align:middle}
-        .deal-actions{display:flex;gap:14px;margin-top:8px;font-size:13px}
-        .deal-actions .text-link{font-size:13px}
-        .deal-share{padding:0}
-        .deals-signup{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+        .deal-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+        .deal-card-body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+        .deal-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+        .deal-route-name{font-family:'Space Grotesk',sans-serif;font-size:21px;letter-spacing:-.02em;color:var(--ink)}
+        .deal-price{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+        .deal-price s{font-size:14px;font-weight:500;color:var(--quiet,var(--muted))}
+        .deal-lowest{display:inline-flex;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+        .deal-meta{color:var(--muted);font-size:13px}
+        .deal-actions{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:4px;font-size:14px}
+        .deal-watch{background:linear-gradient(150deg,#123a7d,#2f6fff);color:#fff!important;font-weight:700;text-decoration:none!important;border-radius:10px;padding:9px 16px}
+        .deal-watch:hover{filter:brightness(1.1)}
+        .deal-history{font-weight:600}
+        .deal-actions .deal-share{font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+        .deal-secondary{display:flex;gap:16px;border-top:1px solid var(--line);padding-top:10px;font-size:12px}
+        .deal-secondary a{color:var(--muted)}
+        .deals-signup{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
         .deals-signup label{font-weight:600;font-size:15px}
         .deals-signup-row{display:flex;gap:10px;margin-top:12px}
         .deals-signup-row input{flex:1;min-width:0;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:11px 12px;color:var(--ink);font:inherit;outline:none}
         .deals-signup-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
         .deals-signup small{display:block;color:var(--muted);font-size:12px;margin-top:10px}
         .deals-signup-error{color:#b3261e;font-size:13px;margin-top:10px}
-        .deals-signup-done{margin-top:40px;font-weight:600}
-        @media(max-width:560px){.deal-card{flex-direction:column;align-items:flex-start}.deal-drop{text-align:left}.deals-signup-row{flex-direction:column}}
+        .deals-signup-done{margin-top:32px;font-weight:600}
+        @media(max-width:560px){.deal-card-body{padding:14px 16px 16px}.deal-route-name{font-size:19px}.deal-price{font-size:20px}.deals-signup-row{flex-direction:column}.deal-actions{flex-wrap:wrap;gap:12px}}
       ` }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dealsJsonLd) }} />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Fare drops', path: '/deals' }])} />

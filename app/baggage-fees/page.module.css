@@ -155,3 +155,59 @@
     white-space: normal;
   }
 }
+
+/* Design polish (Dec 15, 2026): price-forward, scannable table. */
+.wrap { max-width: none; }
+.tableScroll { overflow: auto; max-height: 80vh; }
+.table { min-width: 900px; }
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+}
+.table tbody tr:hover td { background: var(--surface-2, transparent); }
+.airlineCell { white-space: nowrap; }
+.airlineBadge {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-right: 12px;
+  border-radius: 11px;
+  background: linear-gradient(150deg, #123a7d, #2f6fff);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  vertical-align: middle;
+}
+.priceBig {
+  display: block;
+  color: var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+.priceDetail { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.55; }
+.limit { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.conditions summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.conditions summary::marker { color: var(--accent); }
+.conditions p { margin: 10px 0; min-width: 260px; }
+.body { max-width: none; }
+@media (max-width: 760px) {
+  .tableScroll { max-height: none; overflow: visible; }
+  .airlineCell { white-space: normal; }
+  .conditions p { min-width: 0; }
+  .priceBig { font-size: 20px; }
+}

@@ -6,6 +6,7 @@ import { getDb, ensureSchema } from '@/lib/db';
 import { requireAdmin, isAdminError, isProUser } from '@/lib/admin';
 import { fallbackUsage } from '@/lib/flights/fallback-shared';
 import { travelpayoutsConfigured } from '@/lib/flights/travelpayouts';
+import { LOUNGE_SEED_DATA } from '@/lib/lounge-seed-data';
 import { formatTimeCT } from '@/lib/format-date';
 import styles from '../admin.module.css';
 
@@ -56,6 +57,20 @@ export default async function AdminHealthPage() {
         ? 'Configured · cached Aviasales prices back seed routes only, never alerts.'
         : 'Not configured yet · seed routes have no cached-price backup until the token is set.',
     });
+
+    // Lounge seed freshness: recheck every 6 months (cron
+    // tripsignal-lounge-recheck). Oldest verification drives status.
+    {
+      const airports = new Set(LOUNGE_SEED_DATA.map((l) => l.airport));
+      const dates = LOUNGE_SEED_DATA.map((l) => l.last_verified_at).filter(Boolean).sort() as string[];
+      const oldest = dates[0] ?? 'unknown';
+      const ageDays = oldest !== 'unknown' ? Math.floor((Date.now() - Date.parse(oldest)) / 86400000) : 9999;
+      checks.push({
+        name: 'Lounge data',
+        status: ageDays > 183 ? 'warning' : 'ok',
+        detail: `${LOUNGE_SEED_DATA.length} verified lounges across ${airports.size} airports · oldest check ${oldest} (${ageDays} days ago) · recheck every 6 months.`,
+      });
+    }
 
     if (checks[0]?.status === 'ok') {
       const [runs, due, stuck, signals, users, alerts] = await Promise.all([

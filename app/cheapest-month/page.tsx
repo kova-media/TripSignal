@@ -7,6 +7,9 @@ import JsonLd from '@/components/json-ld';
 import { getCheapestMonthRoutes, type CheapestMonthSummary } from '@/lib/cheapest-month';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
+import '../design-polish.css';
+import { CardThumb, PhotoCreditLine } from '@/components/photo-strip';
+import { getCityPhoto } from '@/lib/city-photos';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -56,7 +59,7 @@ export default async function CheapestMonthIndexPage() {
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Cheapest month to fly, by route</h1>
@@ -84,13 +87,15 @@ export default async function CheapestMonthIndexPage() {
                     cityLabel(origin, names)
                   )}
                 </h2>
-                <div className="route-list">
+                <div className="route-list card-grid-2">
                   {(byOrigin.get(origin) ?? []).map((route) => (
                     <a
                       className="route-row-card"
                       key={`${route.origin}-${route.destination}`}
                       href={`/cheapest-month/${route.origin}/${route.destination}`}
                     >
+                      <CardThumb code={route.destination} badge={route.cheapest ? route.cheapest.label : null} caption={getCityPhoto(route.destination) ? `${getCityPhoto(route.destination)!.city} (${route.destination})` : null} />
+                      <span className="route-card-body">
                       <span>
                         <strong>
                           {route.origin} → {route.destination}
@@ -116,13 +121,15 @@ export default async function CheapestMonthIndexPage() {
                           </>
                         )}
                       </span>
+                      </span>
                     </a>
                   ))}
                 </div>
               </section>
             ))
           )}
-          <p style={{ marginTop: 40 }}>
+          <PhotoCreditLine codes={codes} />
+          <p className="tool-next">
             Flexible on dates within a month? Try{' '}
             <a href="/cheapest-dates">cheapest dates</a> for a specific route, see the{' '}
             <a href="/routes">price history by route</a>, or{' '}
@@ -143,8 +150,8 @@ export default async function CheapestMonthIndexPage() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-        .route-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-        .route-row-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}
+        .route-list{margin-top:8px}
+        .route-row-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink)}.route-card-body{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
         .route-row-card:hover{border-color:var(--accent)}
         .route-row-card strong{font-size:17px;letter-spacing:-.02em}
         .route-row-card small{display:block;color:var(--muted);font-size:13px;margin-top:4px}

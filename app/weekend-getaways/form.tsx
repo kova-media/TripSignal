@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from 'react';
 import DestinationWeather from '@/components/destination-weather';
+import { CardThumb, PhotoCreditLine } from '@/components/photo-strip';
+import { getCityPhoto } from '@/lib/city-photos';
 
 type WeekendOffer = {
   id: string;
@@ -119,6 +121,8 @@ export default function WeekendForm({ origins, weekends, initialOrigin }: {
               <div className="weekend-grid">
                 {result.results.map((r) => (
                   <article className="weekend-card" key={r.destination}>
+                    <CardThumb code={r.destination} caption={getCityPhoto(r.destination) ? `${getCityPhoto(r.destination)!.city} (${r.destination})` : null} />
+                    <div className="weekend-card-body">
                     <div className="weekend-card-top">
                       <strong>{r.destination}</strong>
                       <span className="weekend-price">${Math.round(r.price).toLocaleString()}</span>
@@ -129,9 +133,11 @@ export default function WeekendForm({ origins, weekends, initialOrigin }: {
                     </small>
                     <DestinationWeather code={r.destination} />
                     <a className="text-link" href={watchHref(result.origin, r.destination, r.price)}>Watch this fare</a>
+                    </div>
                   </article>
                 ))}
               </div>
+              <PhotoCreditLine codes={result.results.map((r) => r.destination)} />
             </>
           ) : (
             <p className="weekend-note">{result.message ?? 'No fares could be loaded right now. Try again in a moment.'}</p>

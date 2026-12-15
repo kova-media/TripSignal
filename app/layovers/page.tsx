@@ -7,6 +7,8 @@ import { LAYOVER_GUIDES, LAYOVER_GUIDES_CHECKED } from '@/lib/layovers';
 import { seedLoungeCount } from '@/lib/airport-hubs';
 import { LayoverThumb } from '@/components/city-photo';
 import '../legal.css';
+import '../design-polish.css';
+import { PhotoCreditLine } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -21,7 +23,7 @@ export default function LayoversIndexPage() {
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Airport layover guides</h1>
@@ -34,7 +36,7 @@ export default function LayoversIndexPage() {
           </p>
         </header>
         <div className="legal-body">
-          <div className="route-list">
+          <div className="route-list card-grid-2">
             {LAYOVER_GUIDES.map((guide) => (
               <a className="route-row-card" key={guide.code} href={`/layovers/${guide.code}`}>
                 <LayoverThumb code={guide.code} />
@@ -53,7 +55,8 @@ export default function LayoversIndexPage() {
               </a>
             ))}
           </div>
-          <p style={{ marginTop: 40 }}>
+          <PhotoCreditLine codes={LAYOVER_GUIDES.map((g) => g.code)} />
+          <p className="tool-next">
             Staying airside instead? See <a href="/lounges">airport lounges</a> and{' '}
             <a href="/lounge-access">which ones you can get into</a>, check{' '}
             <a href="/baggage-fees">baggage fees</a> before you fly, or{' '}
@@ -72,8 +75,8 @@ export default function LayoversIndexPage() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-        .route-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-        .route-row-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}
+        .route-list{margin-top:8px}
+        .route-row-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 14px;text-decoration:none;color:var(--ink)}
         .route-row-card:hover{border-color:var(--accent)}
         .route-row-card strong{font-size:17px;letter-spacing:-.02em}
         .route-row-card small{display:block;color:var(--muted);font-size:13px;margin-top:4px}

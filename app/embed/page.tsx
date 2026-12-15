@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../legal.css';
+import '../design-polish.css';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +21,7 @@ export default function EmbedPage() {
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell tool-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Embed fare drops on your site</h1>
@@ -30,6 +31,8 @@ export default function EmbedPage() {
           </p>
         </header>
         <div className="legal-body">
+          <div className="embed-layout">
+          <div>
           <h2>Preview</h2>
           <iframe
             src="/embed/deals"
@@ -40,6 +43,8 @@ export default function EmbedPage() {
             loading="lazy"
           />
 
+          </div>
+          <div>
           <h2>Add it to your site</h2>
           <p>Copy this snippet into your page where you want the widget to appear:</p>
           <pre className="embed-snippet">{SNIPPET}</pre>
@@ -53,7 +58,9 @@ export default function EmbedPage() {
             and the list refreshes automatically as new drops are spotted. Fares are real
             observations from TripSignal&rsquo;s own checks, never made-up deals.
           </p>
-          <p style={{ marginTop: 40 }}>
+          </div>
+          </div>
+          <p className="tool-next">
             Want alerts for your own routes instead? <a href="/alerts">Create a fare watch</a> and
             we&rsquo;ll email you when a price drops. The full list lives on the{' '}
             <a href="/deals">fare drops page</a>, with <a href="/routes">price history</a> behind
@@ -64,7 +71,7 @@ export default function EmbedPage() {
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Embed deals', path: '/embed' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
-        .legal-body h2{font-size:22px;margin:28px 0 8px}
+        .legal-body h2{font-size:22px;margin:28px 0 8px}.embed-layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:36px;align-items:start}.embed-layout h2:first-child{margin-top:0}@media(max-width:860px){.embed-layout{grid-template-columns:1fr}}
         .embed-snippet{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
       ` }} />
     </main>
