@@ -34,3 +34,10 @@
 .success { border: 1px solid rgba(91,141,239,.6); border-radius: 16px; padding: 22px; }
 .avail { columns: 2; column-gap: 28px; line-height: 1.9; padding-left: 18px; }
 @media (max-width: 640px) { .avail { columns: 1; } }
+.availLink { display: inline-flex; align-items: baseline; gap: 6px; color: inherit; text-decoration: none; }
+.availLink span:last-child { color: #5b8def; font-weight: 700; transition: transform .15s ease; }
+.availLink:hover, .availLink:focus-visible { color: #5b8def; text-decoration: underline; text-underline-offset: 3px; }
+.availLink:hover span:last-child, .availLink:focus-visible span:last-child { transform: translateX(3px); }
+.preview { margin: -6px 0 0; font-size: 14px; }
+.preview a { color: #5b8def; font-weight: 700; text-decoration: none; }
+.preview a:hover, .preview a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }

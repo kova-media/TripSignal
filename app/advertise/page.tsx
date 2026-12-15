@@ -99,11 +99,14 @@ export default async function AdvertisePage({
         <div className={styles.split}>
           <div>
             <h2>Sponsors by airport</h2>
-            <p>Every airport is open.</p>
+            <p>Every airport is open. Tap an airport to see its layover page, where the ads run.</p>
             <ul className={styles.avail}>
               {airports.map((airport) => (
                 <li key={airport.code}>
-                  {airport.city} ({airport.code}): {airport.sponsorCount === 0 ? 'no sponsors yet' : `${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'}`}
+                  <a href={`/layovers/${airport.code}`} className={styles.availLink}>
+                    <span>{airport.city} ({airport.code}): {airport.sponsorCount === 0 ? 'no sponsors yet' : `${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'}`}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
                 </li>
               ))}
             </ul>

@@ -14,6 +14,7 @@ export default function AdvertiseForm({
 }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [error, setError] = useState('');
+  const [airportCode, setAirportCode] = useState(initialAirport);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,7 +62,7 @@ export default function AdvertiseForm({
       </label>
       <label>
         Airport
-        <select name="airportCode" required defaultValue={initialAirport}>
+        <select name="airportCode" required value={airportCode} onChange={(e) => setAirportCode(e.target.value)}>
           <option value="" disabled>Pick your airport</option>
           {airports.map((airport) => (
             <option key={airport.code} value={airport.code}>
@@ -70,6 +71,13 @@ export default function AdvertiseForm({
           ))}
         </select>
       </label>
+      {airportCode ? (
+        <p className={styles.preview}>
+          <a href={`/layovers/${airportCode}`} target="_blank" rel="noopener noreferrer">
+            Preview your airport page →
+          </a>
+        </p>
+      ) : null}
       <label>
         Category
         <select name="category" required defaultValue="restaurant">
