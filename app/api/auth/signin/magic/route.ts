@@ -6,9 +6,11 @@ import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
   let email = '';
+  let next = '';
   try {
     const body = await request.json();
     email = String(body?.email ?? '').trim().toLowerCase();
+    next = String(body?.next ?? '');
   } catch {
     return NextResponse.json({ error: 'Enter your email address.' }, { status: 400 });
   }
@@ -34,7 +36,8 @@ export async function POST(request: Request) {
   if (existing.rows.length > 0) {
     try {
       const link = await createMagicLink(email);
-      await sendMagicLinkEmail(email, link.url);
+      const safeNext = next.startsWith('/') && !next.startsWith('//') ? next : '';
+      await sendMagicLinkEmail(email, safeNext ? `${link.url}&next=${encodeURIComponent(safeNext)}` : link.url);
     } catch (error) {
       console.error('TripSignal magic sign-in error:', error);
       return NextResponse.json({ error: 'Could not send the sign-in link. Try again in a moment.' }, { status: 500 });

@@ -20,5 +20,5 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
       {users.rows.map((user) => <Link href={`/admin/users/${user.id}`} className={styles.tableRowLink} key={user.id}><div className={styles.tableRow}><div><strong>{user.name || user.email.split('@')[0]}</strong><small>{user.email}</small>{(formatLocation(user.last_city, user.last_region, user.last_country) || formatLocation(user.signup_city, user.signup_region, user.signup_country)) && <small>{formatLocation(user.last_city, user.last_region, user.last_country) || formatLocation(user.signup_city, user.signup_region, user.signup_country)}</small>}</div><span>{isProUser(user) ? 'Pro' : 'Free'} · {user.subscription_status}</span><span>{user.watches}</span><span>{user.last_seen_at ? formatDate(user.last_seen_at) : `joined ${formatDate(user.created_at)}`}</span></div></Link>)}
       {!users.rows.length && <div className={styles.empty}>No accounts{proOnly ? ' on Pro' : ''} yet.</div>}</div></section>
     </div></section></main>;
-  } catch (error) { if (isAdminError(error)) redirect('/signin'); throw error; }
+  } catch (error) { if (isAdminError(error)) redirect('/signin?next=/admin/users'); throw error; }
 }

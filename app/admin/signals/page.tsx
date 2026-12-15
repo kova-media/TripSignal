@@ -23,5 +23,5 @@ export default async function AdminSignalsPage() {
       {signals.rows.map((s) => <Link href={`/admin/alerts/${s.alert_id}`} className={styles.tableRowLink} key={s.id}><div className={styles.tableRow}><div><strong>{label(s.offer || {})}</strong></div><span>{s.email}</span><span>{formatDate(s.sent_at)}</span><span>view →</span></div></Link>)}
       {!signals.rows.length && <div className={styles.empty}>No fare signals sent yet.</div>}</div></section>
     </div></section></main>;
-  } catch (error) { if (isAdminError(error)) redirect('/signin'); throw error; }
+  } catch (error) { if (isAdminError(error)) redirect('/signin?next=/admin/signals'); throw error; }
 }

@@ -120,7 +120,7 @@ export default async function AdminHealthPage() {
       </div></section>
     </main>;
   } catch (error) {
-    if (isAdminError(error)) redirect('/signin');
+    if (isAdminError(error)) redirect('/signin?next=/admin/health');
     throw error;
   }
 }
