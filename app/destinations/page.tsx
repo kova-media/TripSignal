@@ -7,6 +7,7 @@ import { getLoungeCount } from '@/lib/airport-hubs';
 import { getDestinationSummaries } from '@/lib/destinations';
 import { findAirportByCode } from '@/lib/airports';
 import { CardPhoto } from '@/components/city-photo';
+import CollapsibleGrid from '@/components/collapsible-grid';
 import '../legal.css';
 import { pageMetadata } from '@/lib/seo';
 
@@ -73,13 +74,13 @@ export default async function DestinationsPage() {
           </p>
         </header>
         <div className="legal-body">
-          <div className="dest-grid">
+          <CollapsibleGrid gridClassName="dest-grid" initial={15} noun="destinations">
             {destinations.map((destination) => {
               const cheapest = destination.cheapest;
               const dep = cheapest ? shortDate(cheapest.departureDate) : null;
               const ret = cheapest ? shortDate(cheapest.returnDate) : null;
               return (
-                <a className="dest-card" href={`/destinations/${destination.code}`} key={destination.code}>
+                <a className="dest-card" href={`/destinations/${destination.code}`} key={destination.code} data-search={`${destination.city} ${destination.code} ${destination.name ?? ''}`}>
                   <CardPhoto code={destination.code} label={destination.city} />
                   {destination.name ? <span className="dest-name">{destination.name}</span> : null}
                   {cheapest ? (
@@ -104,7 +105,7 @@ export default async function DestinationsPage() {
                 </a>
               );
             })}
-          </div>
+          </CollapsibleGrid>
           <p>
             Going somewhere else? Set a <a href="/alerts">fare watch</a> to any airport, browse
             this week&rsquo;s <a href="/deals">fare drops</a>, or start from your{' '}
@@ -115,7 +116,7 @@ export default async function DestinationsPage() {
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Destinations', path: '/destinations' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
-        .legal-body{max-width:none}.dest-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:8px 0 28px}@media(max-width:1150px){.dest-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.dest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .legal-body{max-width:none}.dest-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:8px 0 28px}@media(max-width:1150px){.dest-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.dest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .dest-card{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
         .dest-card:hover{border-color:var(--accent)}
         .dest-code{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}

@@ -6,6 +6,7 @@ import JsonLd from '@/components/json-ld';
 import { TRACKED_AIRPORTS, getLoungeCount } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
 import { CardPhoto } from '@/components/city-photo';
+import CollapsibleGrid from '@/components/collapsible-grid';
 import '../legal.css';
 import { pageMetadata } from '@/lib/seo';
 
@@ -25,6 +26,12 @@ export default async function AirportsPage() {
       return { code, city: record?.municipality ?? code, name: record?.name ?? null, lounges };
     }),
   );
+  const popular = ['MCI','ATL','DFW','DEN','ORD','LAX','JFK','CLT','LAS','MCO','MIA','PHX','SEA','SFO','EWR','IAH','BOS','MSP','FLL','LGA'];
+  airports.sort((a, b) => {
+    const ai = popular.indexOf(a.code), bi = popular.indexOf(b.code);
+    if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+    return a.city.localeCompare(b.city);
+  });
 
   return (
     <main className="legal-page">
@@ -39,9 +46,9 @@ export default async function AirportsPage() {
           </p>
         </header>
         <div className="legal-body">
-          <div className="airport-grid">
+          <CollapsibleGrid gridClassName="airport-grid" initial={15} noun="airports">
             {airports.map((airport) => (
-              <a className="airport-card" href={`/airports/${airport.code}`} key={airport.code}>
+              <a className="airport-card" href={`/airports/${airport.code}`} key={airport.code} data-search={`${airport.city} ${airport.code} ${airport.name ?? ''}`}>
                 <CardPhoto code={airport.code} label={airport.city} />
                 {airport.name ? <span className="airport-name">{airport.name}</span> : null}
                 {airport.lounges > 0 ? (
@@ -51,7 +58,7 @@ export default async function AirportsPage() {
                 ) : null}
               </a>
             ))}
-          </div>
+          </CollapsibleGrid>
           <p>
             Flying from somewhere else? Set a <a href="/alerts">fare watch</a> from any airport,
             browse this week&rsquo;s <a href="/deals">fare drops</a>, or flip it around and see
@@ -62,7 +69,7 @@ export default async function AirportsPage() {
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Airports', path: '/airports' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
-        .legal-body{max-width:none}.airport-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:8px 0 28px}@media(max-width:1150px){.airport-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.airport-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .legal-body{max-width:none}.airport-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:8px 0 28px}@media(max-width:1150px){.airport-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.airport-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .airport-card{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
         .airport-card:hover{border-color:var(--accent)}
         .airport-code{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}
