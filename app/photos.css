@@ -34,3 +34,7 @@
 .cta-card .cta-sub{font-size:13.5px;line-height:1.5;opacity:.92}
 .cta-card:hover{filter:brightness(1.07)}
 @media(max-width:700px){.cta-card:last-child{grid-column:span 2}}
+.card-photo{position:relative}
+.card-photo-label{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 10px;background:linear-gradient(to top,rgba(4,8,14,.82),rgba(4,8,14,0));color:#fff;font-weight:700;font-size:16px;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.card-photo-fallback{display:flex;align-items:center;justify-content:center;height:132px;background:linear-gradient(150deg,#0d2547,#1d4f9e 55%,#2f6fff 125%);color:rgba(255,255,255,.35);font-size:34px;font-weight:700;letter-spacing:.04em}
+@media(max-width:700px){.card-photo img,.card-photo-fallback{height:92px}.card-photo-label{font-size:14px;padding:24px 10px 8px}.layover-thumb{display:block;width:64px;height:52px}}

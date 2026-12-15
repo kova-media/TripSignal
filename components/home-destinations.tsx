@@ -35,8 +35,8 @@ export default function HomeDestinations() {
                 style={{ objectPosition: photo.focal }}
               />
               <span>
-                <strong>{photo.city}</strong>
-                <small>{code} · Cheap flights</small>
+                <strong>{photo.city} · {code}</strong>
+                <small>Cheap flights</small>
               </span>
             </a>
           );

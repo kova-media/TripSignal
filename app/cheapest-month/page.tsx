@@ -94,7 +94,7 @@ export default async function CheapestMonthIndexPage() {
                       key={`${route.origin}-${route.destination}`}
                       href={`/cheapest-month/${route.origin}/${route.destination}`}
                     >
-                      <CardThumb code={route.destination} badge={route.cheapest ? route.cheapest.label : null} caption={getCityPhoto(route.destination) ? `${getCityPhoto(route.destination)!.city} (${route.destination})` : null} />
+                      <CardThumb code={route.destination} badge={route.cheapest ? route.cheapest.label : null} caption={getCityPhoto(route.destination) ? `${getCityPhoto(route.destination)!.city} · ${route.destination}` : null} />
                       <span className="route-card-body">
                       <span>
                         <strong>

@@ -42,9 +42,7 @@ export default async function AirportsPage() {
           <div className="airport-grid">
             {airports.map((airport) => (
               <a className="airport-card" href={`/airports/${airport.code}`} key={airport.code}>
-                <CardPhoto code={airport.code} />
-                <span className="airport-code">{airport.code}</span>
-                <strong>{airport.city}</strong>
+                <CardPhoto code={airport.code} label={airport.city} />
                 {airport.name ? <span className="airport-name">{airport.name}</span> : null}
                 {airport.lounges > 0 ? (
                   <span className="airport-meta">

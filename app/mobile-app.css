@@ -119,11 +119,11 @@
   /* ---- Dense 2-col card grids ---- */
   .dest-grid, .airport-grid {
     display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
-  .dest-card, .airport-card { padding: 14px !important; border-radius: 16px !important; }
-  .card-photo { margin: -14px -14px 10px !important; }
-  .card-photo img { height: 84px !important; }
+  .dest-card, .airport-card { padding: 12px !important; border-radius: 16px !important; min-width: 0 !important; overflow: hidden; }
+  .card-photo { margin: -12px -12px 10px !important; }
+  .card-photo img, .card-photo-fallback { height: 92px !important; }
   .dest-name, .airport-name { font-size: 16px !important; line-height: 1.2; }
   .dest-meta, .airport-meta { font-size: 12.5px !important; line-height: 1.4; }
   .dest-fare { font-size: 15px !important; }

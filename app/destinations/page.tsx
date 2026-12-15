@@ -80,9 +80,7 @@ export default async function DestinationsPage() {
               const ret = cheapest ? shortDate(cheapest.returnDate) : null;
               return (
                 <a className="dest-card" href={`/destinations/${destination.code}`} key={destination.code}>
-                  <CardPhoto code={destination.code} />
-                  <span className="dest-code">{destination.code}</span>
-                  <strong>{destination.city}</strong>
+                  <CardPhoto code={destination.code} label={destination.city} />
                   {destination.name ? <span className="dest-name">{destination.name}</span> : null}
                   {cheapest ? (
                     <span className="dest-fare">

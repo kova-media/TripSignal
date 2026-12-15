@@ -30,21 +30,26 @@ export function CityHero({ code, label }: { code: string; label?: string }) {
   );
 }
 
-/** Card-top thumbnail for destination / airport index cards. */
-export function CardPhoto({ code }: { code: string }) {
+/** Card-top thumbnail with overlaid "City · CODE" label; gradient fallback. */
+export function CardPhoto({ code, label }: { code: string; label?: string }) {
   const photo = getCityPhoto(code);
-  if (!photo) return null;
+  const text = label ? `${label} · ${code}` : code;
   return (
     <span className="card-photo">
-      <Image
-        src={cityPhotoUrl(photo, 640)}
-        alt={photo.alt}
-        width={640}
-        height={360}
-        sizes="(max-width: 640px) 100vw, 320px"
-        loading="lazy"
-        style={{ objectPosition: photo.focal }}
-      />
+      {photo ? (
+        <Image
+          src={cityPhotoUrl(photo, 640)}
+          alt={photo.alt}
+          width={640}
+          height={360}
+          sizes="(max-width: 700px) 50vw, 320px"
+          loading="lazy"
+          style={{ objectPosition: photo.focal }}
+        />
+      ) : (
+        <span className="card-photo-fallback" aria-hidden="true">{code}</span>
+      )}
+      <span className="card-photo-label">{text}</span>
     </span>
   );
 }
