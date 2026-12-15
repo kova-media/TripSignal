@@ -54,7 +54,40 @@ export default function EasterEggs() {
   const [toast, setToast] = useState(false);
   const [overlay, setOverlay] = useState(false);
   const state = useRef({ konami: 0, typed: '', gAt: 0, logoClicks: [] as number[] });
+  const flyRef = useRef<HTMLDivElement>(null);
   const reduced = useRef(false);
+
+  useEffect(() => {
+    const el = flyRef.current;
+    if (!fly || !el) return;
+    const vw = window.innerWidth;
+    const startX = -340;
+    const endX = vw + 120;
+    const travel = endX - startX;
+    // Shallow cubic arc across the middle of the screen. The mark itself is
+    // rotated nose-right in CSS; this adds only the small tangent deviation.
+    const p0 = { x: startX, y: 54 };
+    const p1 = { x: startX + travel * 0.34, y: -34 };
+    const p2 = { x: startX + travel * 0.68, y: -58 };
+    const p3 = { x: endX, y: -18 };
+    const frames: Keyframe[] = [];
+    const steps = 90;
+    for (let i = 0; i <= steps; i++) {
+      const raw = i / steps;
+      const t = raw < 0.5 ? 2 * raw * raw : 1 - ((-2 * raw + 2) ** 2) / 2;
+      const mt = 1 - t;
+      const x = mt ** 3 * p0.x + 3 * mt ** 2 * t * p1.x + 3 * mt * t ** 2 * p2.x + t ** 3 * p3.x;
+      const y = mt ** 3 * p0.y + 3 * mt ** 2 * t * p1.y + 3 * mt * t ** 2 * p2.y + t ** 3 * p3.y;
+      const dx = 3 * mt ** 2 * (p1.x - p0.x) + 6 * mt * t * (p2.x - p1.x) + 3 * t ** 2 * (p3.x - p2.x);
+      const dy = 3 * mt ** 2 * (p1.y - p0.y) + 6 * mt * t * (p2.y - p1.y) + 3 * t ** 2 * (p3.y - p2.y);
+      const tangent = Math.atan2(dy, dx) * 180 / Math.PI;
+      const bank = Math.max(-15, Math.min(15, tangent));
+      const opacity = raw < 0.05 ? raw / 0.05 : raw > 0.94 ? Math.max(0, (1 - raw) / 0.06) : 1;
+      frames.push({ transform: `translate3d(${x}px, ${y}px, 0) rotate(${bank}deg)`, opacity, offset: raw });
+    }
+    const animation = el.animate(frames, { duration: 3200, easing: 'linear', fill: 'forwards' });
+    return () => animation.cancel();
+  }, [fly]);
 
   useEffect(() => {
     reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,10 +149,11 @@ export default function EasterEggs() {
         try { sessionStorage.removeItem('ts-logo-clicks'); } catch { /* noop */ }
         const symbol = link.querySelector('.brand-symbol') as HTMLElement | null;
         if (symbol && !reduced.current) {
-          symbol.classList.remove('egg-barrel-roll');
-          void symbol.offsetWidth;
-          symbol.classList.add('egg-barrel-roll');
-          window.setTimeout(() => symbol.classList.remove('egg-barrel-roll'), 1400);
+          symbol.animate([
+            { transform: 'rotate(0deg) scale(1)', filter: 'drop-shadow(0 0 0 rgba(47,123,255,0))' },
+            { transform: 'rotate(180deg) scale(1.28)', filter: 'drop-shadow(0 0 10px rgba(47,123,255,.75))', offset: 0.52 },
+            { transform: 'rotate(360deg) scale(1)', filter: 'drop-shadow(0 0 0 rgba(47,123,255,0))' },
+          ], { duration: 1250, easing: 'cubic-bezier(.45,.05,.35,1)' });
         }
         setToast(true);
         window.setTimeout(() => setToast(false), 2600);
@@ -140,8 +174,7 @@ export default function EasterEggs() {
         </div>
       )}
       {fly && (
-        <div className="egg-flyby" aria-hidden="true">
-          <span className="egg-trail" />
+        <div ref={flyRef} className="egg-flyby" aria-hidden="true">
           <span className="egg-flyby-plane"><PlaneMark size={220} /></span>
         </div>
       )}

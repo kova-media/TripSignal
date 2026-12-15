@@ -196,9 +196,8 @@
 }
 
 /* Easter eggs */
-.egg-flyby{position:fixed;top:32%;left:0;z-index:1200;pointer-events:none;animation:egg-fly 3.2s cubic-bezier(.45,.05,.55,.95) forwards;will-change:transform}
-.egg-flyby-plane{display:block;transform:rotate(90deg);filter:drop-shadow(0 0 26px rgba(47,123,255,.85)) drop-shadow(0 14px 28px rgba(0,0,0,.55))}
-.egg-trail{position:absolute;right:78%;top:50%;width:46vw;height:10px;transform:translateY(-50%);border-radius:999px;background:repeating-linear-gradient(90deg,rgba(47,123,255,.95) 0 22px,transparent 22px 38px);opacity:.85;filter:drop-shadow(0 0 10px rgba(47,123,255,.8))}
+.egg-flyby{position:fixed;top:32%;left:0;z-index:1200;pointer-events:none;opacity:0;will-change:transform,opacity}
+.egg-flyby-plane{display:block;transform:rotate(90deg);transform-origin:center;filter:drop-shadow(0 10px 24px rgba(0,0,0,.42))}
 @keyframes egg-fly{0%{transform:translate(-320px,60px)}45%{transform:translate(42vw,-30px)}100%{transform:translate(calc(100vw + 340px),-110px)}}
 .egg-secret-backdrop{position:fixed;inset:0;z-index:1250;background:rgba(2,8,20,.62);display:grid;place-items:center;padding:20px;animation:egg-fade .25s ease-out}
 @keyframes egg-fade{from{opacity:0}to{opacity:1}}
@@ -222,27 +221,14 @@
   75%{transform:translate3d(calc(var(--sway)*.55),82vh,0) rotate(calc(var(--spin)*.8)) rotateY(30deg)}
   100%{transform:translate3d(calc(var(--sway)*-.3),112vh,0) rotate(var(--spin)) rotateY(-16deg);opacity:.25}
 }
-.egg-barrel-roll{animation:egg-roll 1.15s cubic-bezier(.3,.6,.4,1);filter:drop-shadow(0 0 12px rgba(47,123,255,.9))}
-@keyframes egg-roll{0%{transform:rotate(0) scale(1)}35%{transform:rotate(160deg) scale(1.45)}70%{transform:rotate(300deg) scale(1.3)}100%{transform:rotate(360deg) scale(1)}}
-.egg-paper-flight{position:fixed;z-index:1250;pointer-events:none;animation:egg-paper-fly 1.9s cubic-bezier(.3,.7,.4,1) forwards;will-change:transform,opacity}
-.egg-paper-flight svg{display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4))}
-.egg-paper-trail{position:absolute;right:82%;top:58%;width:26vw;height:6px;transform:rotate(14deg);transform-origin:right center;border-radius:999px;background:repeating-linear-gradient(90deg,rgba(160,195,255,.95) 0 14px,transparent 14px 26px);opacity:.8;animation:egg-trail-fade 1.9s ease-out forwards}
-@keyframes egg-trail-fade{0%,55%{opacity:.8}100%{opacity:0}}
-@keyframes egg-paper-fly{
-  0%{transform:translate(0,0) rotate(-8deg) scale(.55);opacity:0}
-  10%{opacity:1}
-  28%{transform:translate(20vw,-20vh) rotate(-26deg) scale(1)}
-  48%{transform:translate(36vw,-32vh) rotate(6deg) scale(1.05)}
-  64%{transform:translate(48vw,-24vh) rotate(34deg) scale(1)}
-  82%{transform:translate(62vw,-38vh) rotate(-16deg) scale(.92);opacity:1}
-  100%{transform:translate(80vw,-56vh) rotate(-24deg) scale(.8);opacity:0}
-}
+.egg-paper-flight{position:fixed;z-index:1250;pointer-events:none;opacity:0;transform-origin:50% 50%;will-change:transform,opacity}
+.egg-paper-flight svg{display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.32))}
 .egg-overlay{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}
 .egg-overlay-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:380px;width:100%}
 .egg-overlay-card ul{list-style:none;padding:0;line-height:2.1}
 .egg-overlay-card kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit}
 .egg-game{position:relative;height:220px;margin:0 0 22px;border:1px dashed var(--line);border-radius:16px;overflow:hidden;touch-action:none;background:color-mix(in srgb,var(--surface) 60%,transparent)}
-.egg-game-plane{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;transition:left .05s linear,top .05s linear;will-change:transform}
+.egg-game-plane{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;transform-origin:center;will-change:left,top,transform}
 .egg-game-plane svg{display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
 .egg-game-runway{position:absolute;right:4%;bottom:8%;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .egg-game-hint{position:absolute;left:0;right:0;bottom:6px;margin:0;font-size:13px;color:var(--muted)}
@@ -250,7 +236,7 @@
 .egg-footer-plane a{margin-left:8px}
 .egg-april-fools{text-align:center;padding:10px;background:var(--accent-soft);font-size:14px}
 @media (prefers-reduced-motion: reduce){
-  .egg-flyby,.egg-pass,.egg-barrel-roll,.egg-paper-flight,.egg-secret,.egg-toast{animation:none !important}
+  .egg-flyby,.egg-pass,.egg-paper-flight,.egg-secret,.egg-toast{animation:none !important}
 }
 .discovery-locate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 16px}
 .discovery-locate-button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--accent,#3f86ff);cursor:pointer;font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:6px 14px}
