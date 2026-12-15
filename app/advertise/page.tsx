@@ -7,9 +7,10 @@ import { pageMetadata } from '@/lib/seo';
 import { TRACKED_AIRPORTS } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
 import { getSponsorCountsByAirport, countActiveSponsors } from '@/lib/sponsors';
-import { PhotoStrip, PhotoCreditLine } from '@/components/photo-strip';
+import { getCityPhoto, cityPhotoUrl } from '@/lib/city-photos';
 import AdvertiseForm, { type AdvertiseAirport } from './advertise-form';
 import styles from './advertise.module.css';
+import slotStyles from '@/components/sponsor-slot.module.css';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Advertise at your airport',
@@ -39,6 +40,7 @@ export default async function AdvertisePage({
   airports.sort((a, b) => a.city.localeCompare(b.city));
   const foundingLeft = Math.max(0, FOUNDING_SLOTS - activeCount);
   const initialAirport = airports.some((a) => a.code === requested) ? requested : '';
+  const previewPhoto = getCityPhoto('ATL');
 
   return (
     <main>
@@ -46,17 +48,49 @@ export default async function AdvertisePage({
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Advertise', path: '/advertise' }])} />
       <div className={styles.page}>
         <header className={styles.hero}>
-          <p className={styles.kicker}>TripSignal · Airport sponsors</p>
-          <h1>Show travelers a stop worth making</h1>
-          <p className={styles.lede}>Reach travelers on layovers at your terminal.</p>
-          <p>
-            <strong>$49/month. First month free.</strong> Founding rate, first {FOUNDING_SLOTS} sponsors
-            {foundingLeft > 0 ? `, ${foundingLeft} left` : ' (gone)'}. Then $99/month.
-          </p>
+          <div className={styles.heroCopy}>
+            <p className={styles.kicker}>TripSignal · Airport sponsors</p>
+            <h1>Show travelers a stop worth making</h1>
+            <p className={styles.lede}>Reach travelers on layovers at your terminal.</p>
+            <p className={styles.heroPrice}>
+              <strong>$49/month. First month free.</strong> Founding rate, first {FOUNDING_SLOTS} sponsors
+              {foundingLeft > 0 ? `, ${foundingLeft} left` : ' (gone)'}. Then $99/month.
+            </p>
+            <a className={styles.heroCta} href="#get-placement">
+              Get your placement
+            </a>
+          </div>
+          <figure className={styles.previewWrap}>
+            <article className={`${slotStyles.slot} ${styles.previewCard}`} aria-label="Preview of a sponsored placement">
+              <div
+                className={`${slotStyles.thumb} ${styles.previewThumb}`}
+                style={
+                  previewPhoto
+                    ? {
+                        backgroundImage: `url(${cityPhotoUrl(previewPhoto, 900)})`,
+                        backgroundPosition: previewPhoto.focal,
+                      }
+                    : undefined
+                }
+                aria-hidden="true"
+              />
+              <div className={slotStyles.body}>
+                <span className={slotStyles.kicker}>Sponsored · ATL</span>
+                <h2 className={slotStyles.name}>Your restaurant or lounge</h2>
+                <p className={slotStyles.tagline}>Your tagline, right where layover travelers decide.</p>
+                <p className={slotStyles.meta}>Restaurant · Concourse B · Open 6 AM to 10 PM</p>
+                <div className={slotStyles.row}>
+                  <span className={slotStyles.coupon}>Show this for 10% off</span>
+                  <span className={slotStyles.cta}>Visit your business</span>
+                </div>
+              </div>
+            </article>
+            <figcaption className={styles.previewCaption}>
+              Preview. This card sits at the top of your airport&rsquo;s layover, airport and lounge pages.
+              {previewPhoto ? ` Photo: ${previewPhoto.photographer} via Pexels.` : ''}
+            </figcaption>
+          </figure>
         </header>
-
-        <PhotoStrip codes={['ATL', 'DEN', 'LAS', 'ORD', 'DFW']} />
-        <PhotoCreditLine codes={['ATL', 'DEN', 'LAS', 'ORD', 'DFW']} />
 
         <h2>How it works</h2>
         <ul>
@@ -66,15 +100,6 @@ export default async function AdvertisePage({
           <li>Labeled Sponsored. Clicks counted and reported.</li>
           <li>Sponsors show in signup order. Early in, front spot.</li>
         </ul>
-
-        <h2>What it looks like</h2>
-        <div className={styles.mock} aria-hidden="true">
-          <span className={styles.tag}>Sponsored · Your airport</span>
-          <h3>Your restaurant or lounge</h3>
-          <p>Your tagline, terminal and hours.</p>
-          <span className={styles.chip}>Show this for 10% off</span>
-          <span className={styles.mockBtn}>Visit your business</span>
-        </div>
 
         <h2>Pricing</h2>
         <div className={styles.grid}>
@@ -111,7 +136,7 @@ export default async function AdvertisePage({
               ))}
             </ul>
           </div>
-          <div>
+          <div id="get-placement">
             <h2>Get your placement</h2>
             <AdvertiseForm airports={airports} initialAirport={initialAirport} />
           </div>
