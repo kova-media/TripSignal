@@ -196,31 +196,56 @@
 }
 
 /* Easter eggs */
-.egg-flyby{position:fixed;top:18%;left:-80px;z-index:1200;font-size:44px;color:var(--accent);animation:egg-fly 2.4s ease-in-out forwards;pointer-events:none}
-.egg-trail{display:block;width:120px;height:3px;margin-top:-8px;background:repeating-linear-gradient(90deg,var(--accent) 0 10px,transparent 10px 18px);opacity:.7}
-@keyframes egg-fly{to{transform:translateX(calc(100vw + 160px)) translateY(-60px) rotate(8deg)}}
-.egg-secret{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:1200;display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--accent);box-shadow:0 16px 40px rgba(0,0,0,.4)}
-.egg-secret button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
-.egg-confetti{position:fixed;inset:0;z-index:1200;pointer-events:none;overflow:hidden}
-.egg-confetti span{position:absolute;top:-40px;font-size:22px;animation:egg-fall 2.8s ease-in forwards}
-@keyframes egg-fall{to{transform:translateY(110vh) rotate(340deg);opacity:.2}}
-.egg-barrel-roll{animation:egg-roll .9s ease-in-out}
-@keyframes egg-roll{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.egg-paper-plane{display:inline-block;animation:egg-paper .8s ease-out}
-@keyframes egg-paper{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(46px,-30px) rotate(35deg);opacity:0}}
+.egg-flyby{position:fixed;top:32%;left:0;z-index:1200;pointer-events:none;animation:egg-fly 3.2s cubic-bezier(.45,.05,.55,.95) forwards;will-change:transform}
+.egg-flyby-plane{display:block;transform:rotate(90deg);filter:drop-shadow(0 0 26px rgba(47,123,255,.85)) drop-shadow(0 14px 28px rgba(0,0,0,.55))}
+.egg-trail{position:absolute;right:78%;top:50%;width:46vw;height:10px;transform:translateY(-50%);border-radius:999px;background:repeating-linear-gradient(90deg,rgba(47,123,255,.95) 0 22px,transparent 22px 38px);opacity:.85;filter:drop-shadow(0 0 10px rgba(47,123,255,.8))}
+@keyframes egg-fly{0%{transform:translate(-320px,60px)}45%{transform:translate(42vw,-30px)}100%{transform:translate(calc(100vw + 340px),-110px)}}
+.egg-secret-backdrop{position:fixed;inset:0;z-index:1250;background:rgba(2,8,20,.62);display:grid;place-items:center;padding:20px;animation:egg-fade .25s ease-out}
+@keyframes egg-fade{from{opacity:0}to{opacity:1}}
+.egg-secret{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:30px 38px 34px;border-radius:24px;background:var(--surface);color:var(--ink);border:2px solid var(--accent);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 44px rgba(47,123,255,.45);animation:egg-pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes egg-pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.egg-secret h2{margin:0;font-size:30px}
+.egg-secret p{margin:0;color:var(--muted);font-size:16px}
+.egg-secret-cta{margin-top:8px;font-size:17px;padding:14px 26px}
+.egg-secret-close{position:absolute;top:8px;right:14px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer;line-height:1}
+.egg-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:1250;padding:12px 20px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--accent);box-shadow:0 14px 36px rgba(0,0,0,.45);font-weight:700;animation:egg-pop .3s ease-out}
+.egg-confetti{position:fixed;inset:0;z-index:1200;pointer-events:none;overflow:hidden;perspective:700px}
+.egg-pass{position:absolute;top:-110px;display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#ffffff,#dbe9ff);color:#0b1e3a;border:1px dashed rgba(11,30,58,.35);box-shadow:0 12px 26px rgba(0,0,0,.35);animation-name:egg-fall;animation-timing-function:linear;animation-fill-mode:forwards;will-change:transform,opacity}
+.egg-pass small{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:#2f7bff}
+.egg-pass strong{font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.egg-pass em{font-style:normal;font-size:10px;color:#5a6f8f}
+@keyframes egg-fall{
+  0%{transform:translate3d(0,0,0) rotate(0deg) rotateY(0deg);opacity:0}
+  8%{opacity:1}
+  25%{transform:translate3d(var(--sway),28vh,0) rotate(calc(var(--spin)*.3)) rotateY(38deg)}
+  50%{transform:translate3d(calc(var(--sway)*-.7),55vh,0) rotate(calc(var(--spin)*.55)) rotateY(-42deg) rotateX(18deg)}
+  75%{transform:translate3d(calc(var(--sway)*.55),82vh,0) rotate(calc(var(--spin)*.8)) rotateY(30deg)}
+  100%{transform:translate3d(calc(var(--sway)*-.3),112vh,0) rotate(var(--spin)) rotateY(-16deg);opacity:.25}
+}
+.egg-barrel-roll{animation:egg-roll 1.15s cubic-bezier(.3,.6,.4,1);filter:drop-shadow(0 0 12px rgba(47,123,255,.9))}
+@keyframes egg-roll{0%{transform:rotate(0) scale(1)}35%{transform:rotate(160deg) scale(1.45)}70%{transform:rotate(300deg) scale(1.3)}100%{transform:rotate(360deg) scale(1)}}
+.egg-paper-flight{position:fixed;z-index:1250;pointer-events:none;animation:egg-paper-fly 1.5s cubic-bezier(.3,.7,.4,1) forwards;will-change:transform,opacity}
+.egg-paper-flight svg{display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(47,123,255,.7))}
+@keyframes egg-paper-fly{
+  0%{transform:translate(0,0) rotate(0deg) scale(.55);opacity:0}
+  12%{opacity:1}
+  45%{transform:translate(34vw,-26vh) rotate(14deg) scale(1.05)}
+  100%{transform:translate(72vw,-52vh) rotate(-10deg) scale(.8);opacity:0}
+}
 .egg-overlay{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}
 .egg-overlay-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:380px;width:100%}
 .egg-overlay-card ul{list-style:none;padding:0;line-height:2.1}
 .egg-overlay-card kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit}
 .egg-game{position:relative;height:220px;margin:0 0 22px;border:1px dashed var(--line);border-radius:16px;overflow:hidden;touch-action:none;background:color-mix(in srgb,var(--surface) 60%,transparent)}
-.egg-game-plane{position:absolute;font-size:30px;color:var(--accent);transform:translate(-50%,-50%) rotate(45deg);transition:left .05s linear,top .05s linear}
+.egg-game-plane{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;transition:left .05s linear,top .05s linear;will-change:transform}
+.egg-game-plane svg{display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
 .egg-game-runway{position:absolute;right:4%;bottom:8%;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .egg-game-hint{position:absolute;left:0;right:0;bottom:6px;margin:0;font-size:13px;color:var(--muted)}
 .egg-footer-plane button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;padding:6px}
 .egg-footer-plane a{margin-left:8px}
 .egg-april-fools{text-align:center;padding:10px;background:var(--accent-soft);font-size:14px}
 @media (prefers-reduced-motion: reduce){
-  .egg-flyby,.egg-confetti,.egg-barrel-roll,.egg-paper-plane{animation:none !important}
+  .egg-flyby,.egg-pass,.egg-barrel-roll,.egg-paper-flight,.egg-secret,.egg-toast{animation:none !important}
 }
 .discovery-locate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 16px}
 .discovery-locate-button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--accent,#3f86ff);cursor:pointer;font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:6px 14px}

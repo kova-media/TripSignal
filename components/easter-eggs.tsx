@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
 /**
@@ -16,12 +16,42 @@ function inField(e: KeyboardEvent) {
   return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
 }
 
+export function PlaneMark({ size = 200 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#2f7bff" strokeWidth="5.5" strokeLinecap="round">
+        <path d="M28 25C16 33 11 44 11 56" />
+        <path d="M21 17C7 27 2 41 2 56" />
+        <path d="M72 25C84 33 89 44 89 56" />
+        <path d="M79 17C93 27 98 41 98 56" />
+      </g>
+      <path fill="#ffffff" d="M50 7c3.4 0 5.5 3 5.5 7.1v19.1l28.2 12.1c2.8 1.2 2.1 4.2-.8 4.2H55.5v19.1l9.2 9.4v5.1L50 77.8 35.3 84v-5.1l9.2-9.4V49.5H17.1c-2.9 0-3.6-3-.8-4.2l28.2-12.1V14.1C44.5 10 46.6 7 50 7Z" />
+    </svg>
+  );
+}
+
+type Pass = { id: number; left: number; width: number; delay: number; duration: number; sway: number; spin: number; route: string };
+const PASS_ROUTES = ['MCI \u2192 LAS','MCI \u2192 PHX','MCI \u2192 DEN','MCI \u2192 ORD','MCI \u2192 BNA','MCI \u2192 MCO','MCI \u2192 SEA','MCI \u2192 LAX'];
+function makePasses(): Pass[] {
+  return Array.from({ length: 24 }, (_, i) => ({
+    id: i,
+    left: Math.random() * 92,
+    width: 92 + Math.random() * 52,
+    delay: Math.random() * 0.9,
+    duration: 2.6 + Math.random() * 1.8,
+    sway: 30 + Math.random() * 90,
+    spin: (Math.random() * 2 - 1) * 160,
+    route: PASS_ROUTES[Math.floor(Math.random() * PASS_ROUTES.length)],
+  }));
+}
+
 export default function EasterEggs() {
   const pathname = usePathname();
   const router = useRouter();
   const [fly, setFly] = useState(false);
   const [secret, setSecret] = useState(false);
-  const [confetti, setConfetti] = useState<number[]>([]);
+  const [confetti, setConfetti] = useState<Pass[]>([]);
+  const [toast, setToast] = useState(false);
   const [overlay, setOverlay] = useState(false);
   const state = useRef({ konami: 0, typed: '', gAt: 0, logoClicks: [] as number[] });
   const reduced = useRef(false);
@@ -37,8 +67,8 @@ export default function EasterEggs() {
       if (s.konami === KONAMI.length) {
         s.konami = 0;
         if (!reduced.current) setFly(true);
-        setTimeout(() => setSecret(true), reduced.current ? 0 : 1600);
-        setTimeout(() => setFly(false), 2600);
+        setTimeout(() => setSecret(true), reduced.current ? 0 : 850);
+        setTimeout(() => setFly(false), 3400);
         return;
       }
       // Shortcuts
@@ -64,8 +94,8 @@ export default function EasterEggs() {
         if (s.typed === 'takeoff') {
           s.typed = '';
           if (!reduced.current) {
-            setConfetti(Array.from({ length: 36 }, (_, i) => i));
-            setTimeout(() => setConfetti([]), 3200);
+            setConfetti(makePasses());
+            setTimeout(() => setConfetti([]), 5200);
           }
           document.querySelector('#explore')?.scrollIntoView({ behavior: reduced.current ? 'auto' : 'smooth' });
         }
@@ -75,17 +105,24 @@ export default function EasterEggs() {
       const link = (e.target as HTMLElement).closest('.brand-link');
       if (!link) return;
       const now = Date.now();
-      const s = state.current;
-      s.logoClicks = [...s.logoClicks.filter((t) => now - t < 2000), now];
-      if (s.logoClicks.length >= 2) e.preventDefault();
-      if (s.logoClicks.length >= 5) {
-        s.logoClicks = [];
+      // Persist across navigations: the logo is a plain link, so each click
+      // reloads the page and an in-memory counter never reaches five.
+      let clicks: number[] = [];
+      try { clicks = JSON.parse(sessionStorage.getItem('ts-logo-clicks') || '[]'); } catch { clicks = []; }
+      clicks = [...clicks.filter((t) => now - t < 3000), now];
+      try { sessionStorage.setItem('ts-logo-clicks', JSON.stringify(clicks)); } catch { /* private mode */ }
+      if (clicks.length >= 2) e.preventDefault();
+      if (clicks.length >= 5) {
+        try { sessionStorage.removeItem('ts-logo-clicks'); } catch { /* noop */ }
         const symbol = link.querySelector('.brand-symbol') as HTMLElement | null;
         if (symbol && !reduced.current) {
           symbol.classList.remove('egg-barrel-roll');
           void symbol.offsetWidth;
           symbol.classList.add('egg-barrel-roll');
+          window.setTimeout(() => symbol.classList.remove('egg-barrel-roll'), 1400);
         }
+        setToast(true);
+        window.setTimeout(() => setToast(false), 2600);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -102,22 +139,43 @@ export default function EasterEggs() {
           ✈️ Today only: every fare is $1. (April Fools — real drops are on <a href="/deals">/deals</a>.)
         </div>
       )}
-      {fly && <div className="egg-flyby" aria-hidden="true">✈<span className="egg-trail" /></div>}
-      {secret && (
-        <div className="egg-secret" role="dialog" aria-label="Secret deal link">
-          <span>You found the signal.</span>
-          <a href="/anywhere">Anywhere under $100 →</a>
-          <button type="button" onClick={() => setSecret(false)} aria-label="Close">×</button>
+      {fly && (
+        <div className="egg-flyby" aria-hidden="true">
+          <span className="egg-trail" />
+          <span className="egg-flyby-plane"><PlaneMark size={220} /></span>
         </div>
       )}
+      {secret && (
+        <div className="egg-secret-backdrop" onClick={() => setSecret(false)}>
+          <div className="egg-secret" role="dialog" aria-label="Secret deal link" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="egg-secret-close" onClick={() => setSecret(false)} aria-label="Close">×</button>
+            <PlaneMark size={92} />
+            <h2>You found it.</h2>
+            <p>The secret route: anywhere under $100.</p>
+            <a className="button button-primary egg-secret-cta" href="/anywhere">Anywhere under $100 →</a>
+          </div>
+        </div>
+      )}
+      {toast && <div className="egg-toast" role="status">Barrel roll. Signal locked. ✈</div>}
       {confetti.length > 0 && (
         <div className="egg-confetti" aria-hidden="true">
-          {confetti.map((i) => (
-            <span key={i} style={{
-              left: `${(i * 97) % 100}%`,
-              animationDelay: `${(i % 12) * 0.09}s`,
-              transform: `rotate(${(i * 47) % 360}deg)`,
-            }}>🎫</span>
+          {confetti.map((pass) => (
+            <span
+              key={pass.id}
+              className="egg-pass"
+              style={{
+                left: `${pass.left}%`,
+                width: `${pass.width}px`,
+                animationDelay: `${pass.delay}s`,
+                animationDuration: `${pass.duration}s`,
+                ['--sway' as string]: `${pass.sway}px`,
+                ['--spin' as string]: `${pass.spin}deg`,
+              } as CSSProperties}
+            >
+              <small>BOARDING PASS</small>
+              <strong>{pass.route}</strong>
+              <em>TripSignal</em>
+            </span>
           ))}
         </div>
       )}
