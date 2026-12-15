@@ -1,9 +1,10 @@
 import { getDb, ensureSchema } from './db';
 
-// Airport sponsor slots (Dec 15, 2026): one exclusive sponsor per airport,
-// shown on the layover guide, airport hub, lounges and lounge-access pages
-// for that airport. Sold by inquiry first (no checkout yet); Damian creates
-// the sponsor record in /admin/sponsors after agreeing terms by email.
+// Airport sponsors (Dec 15, 2026): multiple sponsors per airport, shown
+// together on the layover guide, airport hub, lounges and lounge-access
+// pages for that airport, in signup order. Sold by inquiry first (no
+// checkout yet); Damian creates sponsor records in /admin/sponsors after
+// agreeing terms by email.
 
 export const SPONSOR_CATEGORIES = ['restaurant', 'lounge', 'bar', 'shop', 'service'] as const;
 export type SponsorCategory = (typeof SPONSOR_CATEGORIES)[number];
@@ -45,14 +46,13 @@ export type SponsorInquiry = {
 };
 
 /**
- * The sponsor to show for an airport right now: active, inside its date
- * window. Exclusivity is the product, so normally one row; if several are
- * active (overlap during a handover), rotate deterministically by day so
- * every visitor that day sees the same sponsor.
+ * All sponsors to show for an airport right now: active, inside their date
+ * windows, in signup order (first come, first shown). The slot component
+ * caps how many render at once.
  */
-export async function getActiveSponsor(code: string): Promise<Sponsor | null> {
+export async function getActiveSponsors(code: string): Promise<Sponsor[]> {
   const airport = code.trim().toUpperCase();
-  if (!/^[A-Z]{3}$/.test(airport)) return null;
+  if (!/^[A-Z]{3}$/.test(airport)) return [];
   try {
     await ensureSchema();
     const result = await getDb().query<Sponsor>(
@@ -62,39 +62,39 @@ export async function getActiveSponsor(code: string): Promise<Sponsor | null> {
          and s.status = 'active'
          and (s.starts_at is null or s.starts_at <= now())
          and (s.ends_at is null or s.ends_at >= now())
-       order by s.created_at asc`,
+       order by s.created_at asc, s.id asc`,
       [airport],
     );
-    if (!result.rows.length) return null;
-    const dayIndex = Math.floor(Date.now() / 86_400_000);
-    return result.rows[dayIndex % result.rows.length];
+    return result.rows;
   } catch {
     // A sponsor lookup must never take a content page down.
-    return null;
+    return [];
   }
 }
 
-/** Airport codes with an active sponsor right now (slot taken). */
-export async function getTakenSponsorAirports(): Promise<Set<string>> {
+/** Active sponsor count per airport code, for the /advertise availability list. */
+export async function getSponsorCountsByAirport(): Promise<Map<string, number>> {
   try {
     await ensureSchema();
-    const result = await getDb().query<{ airport_code: string }>(
-      `select distinct airport_code from sponsors
+    const result = await getDb().query<{ airport_code: string; n: number }>(
+      `select airport_code, count(*)::int as n from sponsors
        where status = 'active'
          and (starts_at is null or starts_at <= now())
-         and (ends_at is null or ends_at >= now())`,
+         and (ends_at is null or ends_at >= now())
+       group by airport_code`,
     );
-    return new Set(result.rows.map((row) => row.airport_code));
+    return new Map(result.rows.map((row) => [row.airport_code, row.n]));
   } catch {
-    return new Set();
+    return new Map();
   }
 }
 
+/** Total active sponsors site-wide; founding pricing covers the first 10. */
 export async function countActiveSponsors(): Promise<number> {
   try {
     await ensureSchema();
     const result = await getDb().query<{ n: number }>(
-      `select count(distinct airport_code)::int as n from sponsors
+      `select count(*)::int as n from sponsors
        where status = 'active'
          and (starts_at is null or starts_at <= now())
          and (ends_at is null or ends_at >= now())`,

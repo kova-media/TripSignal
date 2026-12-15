@@ -6,7 +6,7 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { pageMetadata } from '@/lib/seo';
 import { TRACKED_AIRPORTS } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
-import { getTakenSponsorAirports, countActiveSponsors } from '@/lib/sponsors';
+import { getSponsorCountsByAirport, countActiveSponsors } from '@/lib/sponsors';
 import { PhotoStrip, PhotoCreditLine } from '@/components/photo-strip';
 import AdvertiseForm, { type AdvertiseAirport } from './advertise-form';
 import styles from './advertise.module.css';
@@ -14,7 +14,7 @@ import styles from './advertise.module.css';
 export const metadata: Metadata = pageMetadata({
   title: 'Advertise at your airport',
   description:
-    'One exclusive sponsor per airport on TripSignal layover guides, airport pages and lounge pages. Founding rate $49/month, first month free.',
+    'Advertise your airport restaurant, lounge or shop on TripSignal layover guides, airport pages and lounge pages. Founding rate $49/month, first month free.',
   path: '/advertise',
 });
 
@@ -29,16 +29,16 @@ export default async function AdvertisePage({
 }) {
   const params = await searchParams;
   const requested = String(params.airport ?? '').trim().toUpperCase();
-  const [taken, activeCount] = await Promise.all([getTakenSponsorAirports(), countActiveSponsors()]);
+  const [counts, activeCount] = await Promise.all([getSponsorCountsByAirport(), countActiveSponsors()]);
   const airports: AdvertiseAirport[] = await Promise.all(
     TRACKED_AIRPORTS.map(async (code) => {
       const record = await findAirportByCode(code).catch(() => null);
-      return { code, city: record?.municipality || code, taken: taken.has(code) };
+      return { code, city: record?.municipality || code, sponsorCount: counts.get(code) ?? 0 };
     }),
   );
   airports.sort((a, b) => a.city.localeCompare(b.city));
   const foundingLeft = Math.max(0, FOUNDING_SLOTS - activeCount);
-  const initialAirport = airports.some((a) => a.code === requested && !a.taken) ? requested : '';
+  const initialAirport = airports.some((a) => a.code === requested) ? requested : '';
 
   return (
     <main>
@@ -47,12 +47,13 @@ export default async function AdvertisePage({
       <div className={styles.page}>
         <header className={styles.hero}>
           <p className={styles.kicker}>TripSignal · Airport sponsors</p>
-          <h1>Be the one place travelers see on their layover at your airport.</h1>
+          <h1>Be where travelers look on their layover at your airport.</h1>
           <p className={styles.lede}>
             TripSignal publishes layover guides, airport pages and lounge guides for{' '}
             {TRACKED_AIRPORTS.length} airports. The people reading them are in your terminal,
-            deciding where to eat, drink and sit for the next few hours. Each airport has exactly
-            one sponsor slot — when it is yours, no competitor at your airport can buy it.
+            deciding where to eat, drink and sit for the next few hours. Sponsors at each airport
+            are shown together at the top of those pages, in the order they signed up — early
+            sponsors keep the front positions.
           </p>
         </header>
 
@@ -69,10 +70,10 @@ export default async function AdvertisePage({
             </p>
           </div>
           <div className={styles.card}>
-            <h3>Exclusive, not an auction</h3>
+            <h3>Flat rate, not an auction</h3>
             <p>
-              One sponsor per airport, flat monthly rate. No bidding against the place across the
-              concourse, no per-click surprises. Clicks are counted and reported to you.
+              A flat monthly rate, with position set by signup order. No bidding against the place
+              across the concourse, no per-click surprises. Clicks are counted and reported to you.
             </p>
           </div>
           <div className={styles.card}>
@@ -85,7 +86,7 @@ export default async function AdvertisePage({
           </div>
         </div>
 
-        <h2>What your slot looks like</h2>
+        <h2>What your placement looks like</h2>
         <div className={styles.mock} aria-hidden="true">
           <span className={styles.tag}>Sponsored · Your airport</span>
           <h3>Your restaurant or lounge</h3>
@@ -102,13 +103,13 @@ export default async function AdvertisePage({
             <p className={styles.price}>$49<small>/month</small></p>
             <p>
               First month free. Rate locked for as long as you stay. For the first {FOUNDING_SLOTS}{' '}
-              airports claimed{foundingLeft > 0 ? ` — ${foundingLeft} founding slot${foundingLeft === 1 ? '' : 's'} left` : ' — founding slots are gone'}.
+              sponsors{foundingLeft > 0 ? ` — ${foundingLeft} founding spot${foundingLeft === 1 ? '' : 's'} left` : ' — founding spots are gone'}.
             </p>
           </div>
           <div className={styles.card}>
             <h3>Standard</h3>
             <p className={styles.price}>$99<small>/month</small></p>
-            <p>After the founding airports are claimed. Same exclusive slot, same placements, cancel anytime.</p>
+            <p>After the founding sponsors are in. Same placements, same pages, cancel anytime.</p>
           </div>
           <div className={styles.card}>
             <h3>Annual</h3>
@@ -119,21 +120,21 @@ export default async function AdvertisePage({
 
         <div className={styles.split}>
           <div>
-            <h2>Airport availability</h2>
+            <h2>Sponsors by airport</h2>
             <p>
-              {airports.filter((a) => !a.taken).length} of {airports.length} airports are open.
-              Taken slots stay taken until that sponsor leaves.
+              Every airport is open. Position goes by signup order, so the earlier you are in at
+              your airport, the further front you sit.
             </p>
             <ul className={styles.avail}>
               {airports.map((airport) => (
                 <li key={airport.code}>
-                  {airport.city} ({airport.code}) — {airport.taken ? 'taken' : 'available'}
+                  {airport.city} ({airport.code}) — {airport.sponsorCount === 0 ? 'no sponsors yet' : `${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'}`}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2>Claim your airport</h2>
+            <h2>Get your placement</h2>
             <AdvertiseForm airports={airports} initialAirport={initialAirport} />
           </div>
         </div>

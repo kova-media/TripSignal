@@ -63,7 +63,7 @@ export async function POST(request: Request) {
           from,
           to: [contactEmail],
           subject: `Your TripSignal sponsor inquiry for ${airportCode}`,
-          text: `Thanks — we got your inquiry about sponsoring the ${airportCode} slot on TripSignal for ${businessName}.\n\nOne sponsor per airport, founding rate $49/month with the first month free for the first 10 airports. We will reply to this email with next steps.\n\nTripSignal\ntripsignal.travel/advertise`,
+          text: `Thanks — we got your inquiry about advertising at ${airportCode} on TripSignal for ${businessName}.\n\nSponsors at each airport are shown together in signup order. Founding rate is $49/month with the first month free for the first 10 sponsors. We will reply to this email with next steps.\n\nTripSignal\ntripsignal.travel/advertise`,
         });
       } catch (emailError) {
         console.error('Sponsor inquiry email failed (inquiry saved):', emailError);

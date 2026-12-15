@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import styles from './advertise.module.css';
 
-export type AdvertiseAirport = { code: string; city: string; taken: boolean };
+export type AdvertiseAirport = { code: string; city: string; sponsorCount: number };
 
 export default function AdvertiseForm({
   airports,
@@ -47,8 +47,8 @@ export default function AdvertiseForm({
     return (
       <div className={styles.success} role="status">
         <strong>Inquiry sent.</strong>
-        <p>We will reply to your email with next steps. One sponsor per airport — if yours is
-        still open, it is held for you while we talk.</p>
+        <p>We will reply to your email with next steps. Your position at your airport is set
+        by signup order, so replying promptly keeps you in front.</p>
       </div>
     );
   }
@@ -64,8 +64,8 @@ export default function AdvertiseForm({
         <select name="airportCode" required defaultValue={initialAirport}>
           <option value="" disabled>Pick your airport</option>
           {airports.map((airport) => (
-            <option key={airport.code} value={airport.code} disabled={airport.taken}>
-              {airport.city} ({airport.code}){airport.taken ? ' — slot taken' : ' — available'}
+            <option key={airport.code} value={airport.code}>
+              {airport.city} ({airport.code}){airport.sponsorCount > 0 ? ` — ${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'} so far` : ' — no sponsors yet'}
             </option>
           ))}
         </select>
@@ -95,7 +95,7 @@ export default function AdvertiseForm({
       <input name="website" tabIndex={-1} autoComplete="off" className={styles.honeypot} aria-hidden="true" />
       {status === 'error' ? <p className={styles.error} role="alert">{error}</p> : null}
       <button type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : 'Claim your airport slot'}
+        {status === 'sending' ? 'Sending…' : 'Claim your placement'}
       </button>
       <p className={styles.fine}>No payment now. We reply by email, agree the listing, and your first month is free.</p>
     </form>

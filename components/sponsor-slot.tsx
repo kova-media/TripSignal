@@ -1,4 +1,4 @@
-import { getActiveSponsor } from '@/lib/sponsors';
+import { getActiveSponsors, type Sponsor } from '@/lib/sponsors';
 import styles from './sponsor-slot.module.css';
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -9,34 +9,10 @@ const CATEGORY_LABELS: Record<string, string> = {
   service: 'Service',
 };
 
-/**
- * The one exclusive sponsor slot for an airport. Renders the active
- * sponsor, or (on layover/hub pages only) a tasteful empty state that
- * sells the slot. Clicks go through /api/sponsor-click for counting.
- */
-export default async function SponsorSlot({
-  code,
-  showEmptyState = false,
-}: {
-  code: string;
-  showEmptyState?: boolean;
-}) {
-  const airport = code.trim().toUpperCase();
-  const sponsor = await getActiveSponsor(airport);
+/** Most sponsor cards shown at once; any overflow rotates in by day. */
+const MAX_SHOWN = 6;
 
-  if (!sponsor) {
-    if (!showEmptyState) return null;
-    return (
-      <aside className={styles.empty}>
-        Run a restaurant, lounge or shop at {airport}?{' '}
-        <a href={`/advertise?airport=${airport}`}>
-          Advertise here — reach travelers laying over at {airport}
-        </a>
-        . One sponsor per airport.
-      </aside>
-    );
-  }
-
+function SponsorCard({ sponsor, airport }: { sponsor: Sponsor; airport: string }) {
   const meta = [
     CATEGORY_LABELS[sponsor.category] ?? sponsor.category,
     sponsor.terminal,
@@ -46,7 +22,7 @@ export default async function SponsorSlot({
     .join(' · ');
 
   return (
-    <aside className={styles.slot} aria-label={`Sponsored: ${sponsor.business_name}`}>
+    <article className={styles.slot} aria-label={`Sponsored: ${sponsor.business_name}`}>
       <div
         className={styles.thumb}
         style={
@@ -78,6 +54,56 @@ export default async function SponsorSlot({
           ) : null}
         </div>
       </div>
-    </aside>
+    </article>
+  );
+}
+
+/**
+ * Sponsor placements for an airport: every active sponsor shown together
+ * in signup order, capped at MAX_SHOWN with daily rotation past that.
+ * With none active, layover/hub pages get a tasteful empty state that
+ * sells the placement. Clicks go through /api/sponsor-click for counting.
+ */
+export default async function SponsorSlot({
+  code,
+  showEmptyState = false,
+}: {
+  code: string;
+  showEmptyState?: boolean;
+}) {
+  const airport = code.trim().toUpperCase();
+  const sponsors = await getActiveSponsors(airport);
+
+  if (!sponsors.length) {
+    if (!showEmptyState) return null;
+    return (
+      <aside className={styles.empty}>
+        Run a restaurant, lounge or shop at {airport}?{' '}
+        <a href={`/advertise?airport=${airport}`}>
+          Advertise here — reach travelers laying over at {airport}
+        </a>
+        .
+      </aside>
+    );
+  }
+
+  let shown = sponsors;
+  if (sponsors.length > MAX_SHOWN) {
+    const start = Math.floor(Date.now() / 86_400_000) % sponsors.length;
+    shown = Array.from({ length: MAX_SHOWN }, (_, i) => sponsors[(start + i) % sponsors.length]);
+  }
+
+  return (
+    <section aria-label={`Sponsors at ${airport}`}>
+      <div className={`${styles.grid} ${shown.length === 1 ? styles.single : ''}`}>
+        {shown.map((sponsor) => (
+          <SponsorCard key={sponsor.id} sponsor={sponsor} airport={airport} />
+        ))}
+      </div>
+      <p className={styles.advertiseHere}>
+        Run a restaurant, lounge or shop at {airport}?{' '}
+        <a href={`/advertise?airport=${airport}`}>Advertise here</a>
+      </p>
+    </section>
   );
 }
