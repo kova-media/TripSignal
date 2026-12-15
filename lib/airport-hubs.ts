@@ -1,12 +1,13 @@
 import { getDb, ensureSchema } from '@/lib/db';
 import { LOUNGE_SEED_DATA } from '@/lib/lounge-seed-data';
+import { COVERED_AIRPORTS } from '@/lib/covered-airports';
 
-// Airport hub pages (/airports/[code]) exist for the airports TripSignal
-// tracks — the ones with verified lounge seed data. That seed file is the
-// source of truth for the tracked set; every fare shown on a hub page comes
-// from fare_observations, i.e. fares TripSignal actually checked.
-export const TRACKED_AIRPORTS: string[] = [...new Set(LOUNGE_SEED_DATA.map((entry) => entry.airport))]
-  .sort((a, b) => (a === 'MCI' ? -1 : b === 'MCI' ? 1 : a.localeCompare(b)));
+// Airport hub pages (/airports/[code]) exist for every covered airport
+// (lib/covered-airports.ts, ~104 large/medium hubs). Every fare shown on
+// a hub page comes from fare_observations, i.e. fares TripSignal
+// actually checked; airports with no observations show an honest empty
+// state, never an invented fare.
+export const TRACKED_AIRPORTS: string[] = COVERED_AIRPORTS;
 
 export function isTrackedAirport(code: string): boolean {
   return TRACKED_AIRPORTS.includes(code.trim().toUpperCase());

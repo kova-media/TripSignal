@@ -1,4 +1,5 @@
 import { LOUNGE_SEED_DATA, type LoungeSeedEntry } from '@/lib/lounge-seed-data';
+import { COVERED_AIRPORTS } from '@/lib/covered-airports';
 
 // Lounge access checker (Dec 14, 2026). Zero-credit by design: this reads
 // only the stored, verified seed records in lib/lounge-seed-data.ts.
@@ -108,10 +109,7 @@ export function loungeAccessMethod(id: LoungeAccessMethodId): LoungeAccessMethod
 // same order as the airport hub pages), with how many lounge records we
 // hold for each. Data-driven on purpose: do not hardcode the airport set
 // or any lounge/airport count anywhere downstream of this.
-export const LOUNGE_ACCESS_AIRPORTS: Array<{ code: string; loungeCount: number }> = [
-  ...new Set(LOUNGE_SEED_DATA.map((entry) => entry.airport)),
-]
-  .sort((a, b) => (a === 'MCI' ? -1 : b === 'MCI' ? 1 : a.localeCompare(b)))
+export const LOUNGE_ACCESS_AIRPORTS: Array<{ code: string; loungeCount: number }> = COVERED_AIRPORTS
   .map((code) => ({
     code,
     loungeCount: LOUNGE_SEED_DATA.filter((entry) => entry.airport === code).length,
