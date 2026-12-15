@@ -36,7 +36,7 @@ export default function HomeDestinations() {
               />
               <span>
                 <strong>{photo.city}</strong>
-                <small>{code} · cheap flights in</small>
+                <small>{code} · Cheap flights</small>
               </span>
             </a>
           );
