@@ -111,6 +111,8 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
 
       {isSmsConfigured() ? <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Notifications</p><h2 className={styles.sectionTitle}>Text me the signal</h2></div></div><SmsSettings initialPhone={phone?.phone ?? null} initialOptIn={phone?.sms_opt_in ?? false} /></section> : null}
 
+      <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Account</p><h2 className={styles.sectionTitle}>Sign out</h2></div></div><form className={styles.signOut} method="post" action="/api/auth/signout"><button type="submit">Sign out</button></form></section>
+
       <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Test</p><h2 className={styles.sectionTitle}>Send yourself a test alert</h2></div></div><p className={styles.billingText} style={{ marginBottom: 18 }}>Proves the email pipeline works without waiting for a real fare drop. If we&rsquo;ve already seen a fare for one of your watches, it uses the most recent one — otherwise it sends a sample fare so you can see what a signal looks like.</p><TestAlertButton /></section>
     </div></section>
     <SiteFooter />
