@@ -17,6 +17,7 @@ import { getFareTrends, type FareTrend } from '@/lib/fare-trends';
 import TrendBadge from '@/components/trend-badge';
 import { SEED_ROUTES, EXTRA_SEED_ROUTES } from '@/lib/seed-routes';
 import { CityHero } from '@/components/city-photo';
+import { CITY_PHOTOS } from '@/lib/city-photos';
 import '../../legal.css';
 import { pageMetadata } from '@/lib/seo';
 
@@ -233,9 +234,9 @@ export default async function DestinationPage({ params }: { params: Promise<Para
           {routeOrigins.length > 0 ? (
             <>
               <h2>Route price history into {code}</h2>
-              <div className="dest-route-links">
+              <div className="link-chips">
                 {routeOrigins.map((origin) => (
-                  <a className="text-link" href={`/routes/${origin}/${code}`} key={origin}>
+                  <a className="link-chip" href={`/routes/${origin}/${code}`} key={origin} aria-label={`Price history ${origin} to ${code}`}>
                     {origin} → {code}
                   </a>
                 ))}
@@ -244,12 +245,15 @@ export default async function DestinationPage({ params }: { params: Promise<Para
           ) : null}
 
           <h2>Other destinations</h2>
-          <div className="dest-route-links">
-            {otherDestinations.map((other) => (
-              <a className="text-link" href={`/destinations/${other}`} key={other}>
-                Cheap flights to {other}
-              </a>
-            ))}
+          <div className="link-chips">
+            {otherDestinations.map((other) => {
+              const otherCity = CITY_PHOTOS[other]?.city ?? other;
+              return (
+                <a className="link-chip" href={`/destinations/${other}`} key={other} aria-label={`Cheap flights to ${otherCity} (${other})`} title={`Cheap flights to ${otherCity} (${other})`}>
+                  {otherCity} <span>{other}</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </article>
@@ -264,7 +268,7 @@ export default async function DestinationPage({ params }: { params: Promise<Para
         .dest-price{text-align:right}
         .dest-price strong{font-size:19px}
         .dest-row-actions{grid-column:1/-1;display:flex;gap:16px}
-        .dest-route-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0 12px}
+        .dest-route-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0 12px}.link-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.link-chip{display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;text-decoration:none;color:inherit;background:var(--panel,transparent)}.link-chip span{opacity:.6;font-size:12px;letter-spacing:.04em}.link-chip:hover{border-color:var(--accent,#3f86ff)}
         .legal-body h2{font-size:22px;margin:28px 0 8px}
       ` }} />
     </main>
