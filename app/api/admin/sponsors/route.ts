@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getDb, ensureSchema } from '@/lib/db';
 import { requireAdmin, isAdminError, recordAdminAction } from '@/lib/admin';
 import { SPONSOR_CATEGORIES, SPONSOR_STATUSES } from '@/lib/sponsors';
+import { sponsorCapacity } from '@/lib/sponsor-capacity';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -47,6 +48,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Airport code and business name are required.' }, { status: 400 });
     }
     await ensureSchema();
+    if (f.status === 'active') {
+      const cap = sponsorCapacity(f.airportCode);
+      const active = await getDb().query<{ n: number }>(
+        `select count(*)::int as n from sponsors where airport_code=$1 and status='active'`, [f.airportCode]);
+      if ((active.rows[0]?.n ?? 0) >= cap) {
+        return NextResponse.json({ error: `${f.airportCode} is full (${cap} sponsor spots). Waitlist or pause one first.` }, { status: 409 });
+      }
+    }
     const result = await getDb().query<{ id: string }>(
       `insert into sponsors (airport_code, business_name, category, tagline, description, terminal, hours,
          image_url, link_url, coupon_text, contact_email, status, starts_at, ends_at, monthly_price_cents)
@@ -83,6 +92,15 @@ export async function PATCH(request: Request) {
     const f = sponsorFields(body);
     if (!/^[A-Z]{3}$/.test(f.airportCode) || !f.businessName) {
       return NextResponse.json({ error: 'Airport code and business name are required.' }, { status: 400 });
+    }
+    if (f.status === 'active') {
+      const cap = sponsorCapacity(f.airportCode);
+      const active = await db.query<{ n: number }>(
+        `select count(*)::int as n from sponsors where airport_code=$1 and status='active' and id<>$2`,
+        [f.airportCode, body.id]);
+      if ((active.rows[0]?.n ?? 0) >= cap) {
+        return NextResponse.json({ error: `${f.airportCode} is full (${cap} sponsor spots). Waitlist or pause one first.` }, { status: 409 });
+      }
     }
     await db.query(
       `update sponsors set airport_code=$2, business_name=$3, category=$4, tagline=$5, description=$6,

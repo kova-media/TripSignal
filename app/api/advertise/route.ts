@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { getDb, ensureSchema } from '@/lib/db';
-import { SPONSOR_CATEGORIES } from '@/lib/sponsors';
+import { SPONSOR_CATEGORIES, getSponsorCountsByAirport } from '@/lib/sponsors';
+import { sponsorCapacity } from '@/lib/sponsor-capacity';
 import { TRACKED_AIRPORTS } from '@/lib/airport-hubs';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
@@ -41,6 +42,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Enter a valid contact email.' }, { status: 400 });
     }
 
+    const counts = await getSponsorCountsByAirport();
+    const capacity = sponsorCapacity(airportCode);
+    const waitlisted = capacity === 0 || (counts.get(airportCode) ?? 0) >= capacity;
     await ensureSchema();
     await getDb().query(
       `insert into sponsor_inquiries (business_name, airport_code, category, contact_email, contact_name, message)
@@ -60,14 +64,14 @@ export async function POST(request: Request) {
           from,
           to: [recipient],
           replyTo: contactEmail,
-          subject: `Sponsor inquiry: ${businessName} at ${airportCode}`,
+          subject: `Sponsor inquiry${waitlisted ? ' (WAITLIST, airport full)' : ''}: ${businessName} at ${airportCode}`,
           text: `New airport sponsor inquiry.\n\nBusiness: ${businessName}\nAirport: ${airportCode}\nCategory: ${category}\nContact: ${contactName} <${contactEmail}>\n\n${message}\n\nManage it at https://tripsignal.travel/admin/sponsors`,
         });
         await resend.emails.send({
           from,
           to: [contactEmail],
           subject: `Your TripSignal sponsor inquiry for ${airportCode}`,
-          text: `Thanks — we got your inquiry about advertising at ${airportCode} on TripSignal for ${businessName}.\n\nSponsors at each airport are shown together in signup order. Founding rate is $49/month with the first month free for the first 10 sponsors. We will reply to this email with next steps.\n\nTripSignal\ntripsignal.travel/advertise`,
+          text: `Thanks — we got your inquiry about advertising at ${airportCode} on TripSignal for ${businessName}.\n\n${waitlisted ? `${airportCode} is full right now, so you are on the waitlist. We will reply when a spot opens.` : 'Sponsors at each airport are shown together in signup order. Price is $49/month. We will reply to this email with next steps.'}\n\nTripSignal\ntripsignal.travel/advertise`,
         });
       } catch (emailError) {
         console.error('Sponsor inquiry email failed (inquiry saved):', emailError);

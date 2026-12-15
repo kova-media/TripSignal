@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Sponsor, SponsorInquiry } from '@/lib/sponsors';
+import { sponsorCapacity, sponsorTierLabel } from '@/lib/sponsor-capacity';
 
 const inputStyle: React.CSSProperties = {
   font: 'inherit', padding: '9px 11px', borderRadius: 8,
@@ -168,6 +169,7 @@ export default function AdminSponsorsClient({
         <div key={sponsor.id} style={{ border: '1px solid rgba(140,150,170,.3)', borderRadius: 12, padding: 14, margin: '10px 0' }}>
           <strong>{sponsor.business_name}</strong> · {sponsor.airport_code} · {sponsor.category} ·{' '}
           {sponsor.status} · {sponsor.monthly_price_cents != null ? `$${(sponsor.monthly_price_cents / 100).toFixed(0)}/mo` : 'no price'} ·{' '}
+          {sponsors.filter((x) => x.airport_code === sponsor.airport_code && x.status === 'active').length}/{sponsorCapacity(sponsor.airport_code)} spots ({sponsorTierLabel(sponsor.airport_code)}) ·{' '}
           {sponsor.clicks} clicks
           <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
             <button type="button" className="button button-secondary" onClick={() => setEditingId(editingId === sponsor.id ? null : sponsor.id)}>
@@ -183,6 +185,7 @@ export default function AdminSponsorsClient({
         </div>
       ))}
 
+      <p style={{ opacity: 0.8 }}>Capacity by airport size: large hub 12, medium 6, small 3, smallest 2, uncovered 0. Flat $49/mo. Activating past capacity is blocked.</p>
       <h2 style={{ marginTop: 34 }}>New sponsor</h2>
       <SponsorForm onDone={refresh} />
     </div>

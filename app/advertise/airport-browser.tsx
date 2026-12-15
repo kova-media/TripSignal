@@ -43,9 +43,9 @@ export default function AirportBrowser({ airports }: { airports: AdvertiseAirpor
                   {airport.city} <strong>{airport.code}</strong>
                 </span>
                 <span className={styles.chipCount}>
-                  {airport.sponsorCount === 0
-                    ? 'No sponsors yet'
-                    : `${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'}`}
+                  {airport.spotsLeft > 0
+                    ? `${airport.sponsorCount}/${airport.capacity} sponsors · ${airport.spotsLeft} spot${airport.spotsLeft === 1 ? '' : 's'} left`
+                    : `${airport.sponsorCount}/${airport.capacity} sponsors · Full, waitlist`}
                 </span>
               </a>
             </li>

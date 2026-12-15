@@ -1,4 +1,5 @@
 import { getActiveSponsors, type Sponsor } from '@/lib/sponsors';
+import { sponsorCapacity } from '@/lib/sponsor-capacity';
 import styles from './sponsor-slot.module.css';
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -9,8 +10,6 @@ const CATEGORY_LABELS: Record<string, string> = {
   service: 'Service',
 };
 
-/** Most sponsor cards shown at once; any overflow rotates in by day. */
-const MAX_SHOWN = 6;
 
 function SponsorCard({ sponsor, airport }: { sponsor: Sponsor; airport: string }) {
   const meta = [
@@ -74,23 +73,26 @@ export default async function SponsorSlot({
   const airport = code.trim().toUpperCase();
   const sponsors = await getActiveSponsors(airport);
 
+  const capacity = sponsorCapacity(airport);
   if (!sponsors.length) {
-    if (!showEmptyState) return null;
+    if (!showEmptyState || capacity === 0) return null;
     return (
       <aside className={styles.empty}>
         Run a restaurant, lounge or shop at {airport}?{' '}
         <a href={`/advertise?airport=${airport}`}>
-          Advertise here — reach travelers laying over at {airport}
+          Advertise here for $49/month — reach travelers laying over at {airport}
         </a>
         .
       </aside>
     );
   }
 
+  // Grid respects the airport-size cap; legacy overflow rotates by day.
+  const cap = Math.max(1, capacity);
   let shown = sponsors;
-  if (sponsors.length > MAX_SHOWN) {
+  if (sponsors.length > cap) {
     const start = Math.floor(Date.now() / 86_400_000) % sponsors.length;
-    shown = Array.from({ length: MAX_SHOWN }, (_, i) => sponsors[(start + i) % sponsors.length]);
+    shown = Array.from({ length: cap }, (_, i) => sponsors[(start + i) % sponsors.length]);
   }
 
   return (
@@ -100,10 +102,12 @@ export default async function SponsorSlot({
           <SponsorCard key={sponsor.id} sponsor={sponsor} airport={airport} />
         ))}
       </div>
-      <p className={styles.advertiseHere}>
-        Run a restaurant, lounge or shop at {airport}?{' '}
-        <a href={`/advertise?airport=${airport}`}>Advertise here</a>
-      </p>
+      {sponsors.length < capacity ? (
+        <p className={styles.advertiseHere}>
+          Run a restaurant, lounge or shop at {airport}?{' '}
+          <a href={`/advertise?airport=${airport}`}>Advertise here, {capacity - sponsors.length} spot{capacity - sponsors.length === 1 ? '' : 's'} left</a>
+        </p>
+      ) : null}
     </section>
   );
 }

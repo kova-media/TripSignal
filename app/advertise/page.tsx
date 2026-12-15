@@ -6,7 +6,8 @@ import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { pageMetadata } from '@/lib/seo';
 import { TRACKED_AIRPORTS } from '@/lib/airport-hubs';
 import { findAirportByCode } from '@/lib/airports';
-import { getSponsorCountsByAirport, countActiveSponsors } from '@/lib/sponsors';
+import { getSponsorCountsByAirport } from '@/lib/sponsors';
+import { sponsorCapacity } from '@/lib/sponsor-capacity';
 import { getCityPhoto, cityPhotoUrl } from '@/lib/city-photos';
 import AdvertiseForm, { type AdvertiseAirport } from './advertise-form';
 import AirportBrowser from './airport-browser';
@@ -16,13 +17,11 @@ import slotStyles from '@/components/sponsor-slot.module.css';
 export const metadata: Metadata = pageMetadata({
   title: 'Advertise at your airport',
   description:
-    'Advertise your airport restaurant, lounge or shop on TripSignal layover guides, airport pages and lounge pages. Founding rate $49/month, first month free.',
+    'Advertise your airport restaurant, lounge or shop on TripSignal layover guides, airport pages and lounge pages. $49/month.',
   path: '/advertise',
 });
 
 export const dynamic = 'force-dynamic';
-
-const FOUNDING_SLOTS = 10;
 
 export default async function AdvertisePage({
   searchParams,
@@ -31,15 +30,16 @@ export default async function AdvertisePage({
 }) {
   const params = await searchParams;
   const requested = String(params.airport ?? '').trim().toUpperCase();
-  const [counts, activeCount] = await Promise.all([getSponsorCountsByAirport(), countActiveSponsors()]);
+  const counts = await getSponsorCountsByAirport();
   const airports: AdvertiseAirport[] = await Promise.all(
     TRACKED_AIRPORTS.map(async (code) => {
       const record = await findAirportByCode(code).catch(() => null);
-      return { code, city: record?.municipality || code, sponsorCount: counts.get(code) ?? 0 };
+      const sponsorCount = counts.get(code) ?? 0;
+      const capacity = sponsorCapacity(code);
+      return { code, city: record?.municipality || code, sponsorCount, capacity, spotsLeft: Math.max(0, capacity - sponsorCount) };
     }),
   );
   airports.sort((a, b) => a.city.localeCompare(b.city));
-  const foundingLeft = Math.max(0, FOUNDING_SLOTS - activeCount);
   const initialAirport = airports.some((a) => a.code === requested) ? requested : '';
   const previewPhoto = getCityPhoto('ATL');
 
@@ -54,8 +54,7 @@ export default async function AdvertisePage({
             <h1>Show travelers a stop worth making</h1>
             <p className={styles.lede}>Reach travelers on layovers at your terminal.</p>
             <p className={styles.heroPrice}>
-              <strong>$49/month. First month free.</strong> Founding rate, first {FOUNDING_SLOTS} sponsors
-              {foundingLeft > 0 ? `, ${foundingLeft} left` : ' (gone)'}. Then $99/month.
+              <strong>$49/month.</strong> Cancel anytime.
             </p>
             <a className={styles.heroCta} href="#get-placement">
               Get your placement
@@ -100,32 +99,22 @@ export default async function AdvertisePage({
           <li>Photo, terminal, hours, offer, link to your site or menu.</li>
           <li>Labeled Sponsored. Clicks counted and reported.</li>
           <li>Sponsors show in signup order. Early in, front spot.</li>
+          <li>Spots are capped by airport size: 12 at large hubs, 6 at medium, 2 to 3 at small.</li>
         </ul>
 
         <h2>Pricing</h2>
         <div className={styles.grid}>
           <div className={`${styles.card} ${styles.featured}`}>
-            <h3>Founding</h3>
+            <h3>Sponsor placement</h3>
             <p className={styles.price}>$49<small>/month</small></p>
-            <p>First month free. Rate locked while you stay.</p>
-          </div>
-          <div className={styles.card}>
-            <h3>Standard</h3>
-            <p className={styles.price}>$99<small>/month</small></p>
-            <p>After the founding spots. Cancel anytime.</p>
-          </div>
-          <div className={styles.card}>
-            <h3>Annual</h3>
-            <p className={styles.price}>2 months free</p>
-            <p>Pay 10 months, get 12.</p>
+            <p>One flat price. Cancel anytime. Spots capped by airport size, full airports waitlist.</p>
           </div>
         </div>
-        <p>We are growing, not huge. That is why the founding rate is cheap.</p>
 
         <div className={styles.split}>
           <div>
             <h2>Sponsors by airport</h2>
-            <p>Every airport is open. Tap an airport to see its layover page, where the ads run.</p>
+            <p>Tap an airport to see its layover page, where the ads run. Full airports take waitlist inquiries.</p>
             <AirportBrowser airports={airports} />
           </div>
           <div id="get-placement">

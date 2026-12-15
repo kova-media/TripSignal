@@ -89,7 +89,7 @@ export async function getSponsorCountsByAirport(): Promise<Map<string, number>> 
   }
 }
 
-/** Total active sponsors site-wide; founding pricing covers the first 10. */
+/** Total active sponsors site-wide. */
 export async function countActiveSponsors(): Promise<number> {
   try {
     await ensureSchema();

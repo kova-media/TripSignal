@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import styles from './advertise.module.css';
 
-export type AdvertiseAirport = { code: string; city: string; sponsorCount: number };
+export type AdvertiseAirport = { code: string; city: string; sponsorCount: number; capacity: number; spotsLeft: number };
 
 export default function AdvertiseForm({
   airports,
@@ -17,6 +17,7 @@ export default function AdvertiseForm({
   const [airportCode, setAirportCode] = useState(initialAirport);
   const [airportQuery, setAirportQuery] = useState('');
   const aq = airportQuery.trim().toLowerCase();
+  const selected = airports.find((a) => a.code === airportCode);
   const shownAirports = airports.filter(
     (a) => !aq || a.code === airportCode || a.city.toLowerCase().includes(aq) || a.code.toLowerCase().includes(aq),
   );
@@ -53,8 +54,9 @@ export default function AdvertiseForm({
     return (
       <div className={styles.success} role="status">
         <strong>Inquiry sent.</strong>
-        <p>We will reply to your email with next steps. Your position at your airport is set
-        by signup order, so replying promptly keeps you in front.</p>
+        <p>{selected && selected.spotsLeft === 0
+          ? 'Your airport is full right now, so this puts you on the waitlist. We will reply when a spot opens.'
+          : 'We will reply to your email with next steps. Your position at your airport is set by signup order, so replying promptly keeps you in front.'}</p>
       </div>
     );
   }
@@ -78,7 +80,7 @@ export default function AdvertiseForm({
           <option value="" disabled>Pick your airport</option>
           {shownAirports.map((airport) => (
             <option key={airport.code} value={airport.code}>
-              {airport.city} ({airport.code}){airport.sponsorCount > 0 ? ` — ${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'} so far` : ' — no sponsors yet'}
+              {airport.city} ({airport.code}) — {airport.spotsLeft > 0 ? `${airport.sponsorCount}/${airport.capacity} sponsors, ${airport.spotsLeft} spot${airport.spotsLeft === 1 ? '' : 's'} left` : 'FULL, waitlist'}
             </option>
           ))}
         </select>
@@ -118,7 +120,7 @@ export default function AdvertiseForm({
       <button type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Claim your placement'}
       </button>
-      <p className={styles.fine}>No payment now. We reply by email, agree the listing, and your first month is free.</p>
+      <p className={styles.fine}>{selected && selected.spotsLeft === 0 ? 'This airport is full. Sending this joins the waitlist, no payment.' : 'No payment now. We reply by email and agree the listing. $49/month.'}</p>
     </form>
   );
 }
