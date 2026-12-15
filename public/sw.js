@@ -1,10 +1,10 @@
 /* TripSignal service worker (Dec 15, 2026).
    App-shell precache + offline fallback + web push.
    Never caches /api, auth, admin, account or profile responses. */
-const VERSION = 'tripsignal-v1';
+const VERSION = 'tripsignal-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
-const PRECACHE = ['/', '/offline', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/manifest.webmanifest'];
+const PRECACHE = ['/', '/offline', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/manifest.webmanifest', '/admin-manifest.webmanifest', '/admin-icon-192.png', '/admin-icon-512.png', '/admin-apple-touch-icon.png'];
 const NEVER_CACHE = ['/api/', '/admin', '/account', '/profile', '/signin', '/signup', '/reset'];
 
 self.addEventListener('install', (event) => {
@@ -29,7 +29,14 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (NEVER_CACHE.some((prefix) => url.pathname === prefix || url.pathname.startsWith(prefix))) return;
+  if (NEVER_CACHE.some((prefix) => url.pathname === prefix || url.pathname.startsWith(prefix))) {
+    // Network-only: private admin/account data is never cached. Offline
+    // navigations (e.g. installed admin app) get the offline page.
+    if (request.mode === 'navigate') {
+      event.respondWith(fetch(request).catch(() => caches.match('/offline')));
+    }
+    return;
+  }
 
   if (request.mode === 'navigate') {
     event.respondWith(
