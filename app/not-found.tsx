@@ -1,5 +1,6 @@
 import Brand from '@/components/brand';
 import SiteFooter from '@/components/site-footer';
+import LostPlaneGame from '@/components/lost-plane-game';
 
 export default function NotFound() {
   return (
@@ -13,6 +14,7 @@ export default function NotFound() {
           <p className="notfound-eyebrow">404</p>
           <h1>This page didn&rsquo;t take off.</h1>
           <p>The page you&rsquo;re looking for doesn&rsquo;t exist or was moved. Let&rsquo;s get you back to watching fares.</p>
+          <LostPlaneGame />
           <div className="notfound-actions">
             <a className="button button-primary" href="/">Back to home</a>
             <a className="text-link" href="/alerts">Create a fare alert</a>

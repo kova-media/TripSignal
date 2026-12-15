@@ -185,3 +185,40 @@
   .install-app { display: none !important; }
   body { overscroll-behavior-y: none; }
 }
+
+/* Pro logo pill (matches TripSignal_PRO badge) */
+.brand-pro-pill {
+  display: inline-flex; align-items: center; margin-left: 8px;
+  padding: 2px 9px; border: 1.5px solid #0066ff; border-radius: 999px;
+  color: inherit; font-size: 10.5px; font-weight: 800; letter-spacing: .14em;
+  line-height: 1.5; vertical-align: middle;
+  box-shadow: 0 0 10px rgba(0,102,255,.45);
+}
+
+/* Easter eggs */
+.egg-flyby{position:fixed;top:18%;left:-80px;z-index:1200;font-size:44px;color:var(--accent);animation:egg-fly 2.4s ease-in-out forwards;pointer-events:none}
+.egg-trail{display:block;width:120px;height:3px;margin-top:-8px;background:repeating-linear-gradient(90deg,var(--accent) 0 10px,transparent 10px 18px);opacity:.7}
+@keyframes egg-fly{to{transform:translateX(calc(100vw + 160px)) translateY(-60px) rotate(8deg)}}
+.egg-secret{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:1200;display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--accent);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.egg-secret button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
+.egg-confetti{position:fixed;inset:0;z-index:1200;pointer-events:none;overflow:hidden}
+.egg-confetti span{position:absolute;top:-40px;font-size:22px;animation:egg-fall 2.8s ease-in forwards}
+@keyframes egg-fall{to{transform:translateY(110vh) rotate(340deg);opacity:.2}}
+.egg-barrel-roll{animation:egg-roll .9s ease-in-out}
+@keyframes egg-roll{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.egg-paper-plane{display:inline-block;animation:egg-paper .8s ease-out}
+@keyframes egg-paper{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(46px,-30px) rotate(35deg);opacity:0}}
+.egg-overlay{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}
+.egg-overlay-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:380px;width:100%}
+.egg-overlay-card ul{list-style:none;padding:0;line-height:2.1}
+.egg-overlay-card kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit}
+.egg-game{position:relative;height:220px;margin:0 0 22px;border:1px dashed var(--line);border-radius:16px;overflow:hidden;touch-action:none;background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.egg-game-plane{position:absolute;font-size:30px;color:var(--accent);transform:translate(-50%,-50%) rotate(45deg);transition:left .05s linear,top .05s linear}
+.egg-game-runway{position:absolute;right:4%;bottom:8%;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.egg-game-hint{position:absolute;left:0;right:0;bottom:6px;margin:0;font-size:13px;color:var(--muted)}
+.egg-footer-plane button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;padding:6px}
+.egg-footer-plane a{margin-left:8px}
+.egg-april-fools{text-align:center;padding:10px;background:var(--accent-soft);font-size:14px}
+@media (prefers-reduced-motion: reduce){
+  .egg-flyby,.egg-confetti,.egg-barrel-roll,.egg-paper-plane{animation:none !important}
+}

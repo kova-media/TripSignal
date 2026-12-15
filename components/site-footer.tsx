@@ -1,4 +1,5 @@
 import Brand from '@/components/brand';
+import FooterPlane from '@/components/footer-plane';
 
 /**
  * The one shared footer. Every public and signed-in page renders this exact
@@ -98,7 +99,7 @@ export default function SiteFooter({ className = '' }: { className?: string }) {
         </nav>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 TripSignal</span>
+        <span>© 2026 TripSignal</span> <FooterPlane />
       </div>
     </footer>
   );

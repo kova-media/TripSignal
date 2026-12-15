@@ -22,6 +22,7 @@ import './pwa.css';
 import './mobile-app.css';
 import PwaRegister from '@/components/pwa-register';
 import MobileNav from '@/components/mobile-nav';
+import EasterEggs from '@/components/easter-eggs';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
@@ -85,7 +86,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: driveScript }}
         />
       </head>
-      <body><script dangerouslySetInnerHTML={{ __html: themeScript }} />{children}<MobileNav /><Analytics /><PwaRegister /></body>
+      <body><script dangerouslySetInnerHTML={{ __html: themeScript }} />{children}<MobileNav /><EasterEggs /><Analytics /><PwaRegister /></body>
     </html>
   );
 }

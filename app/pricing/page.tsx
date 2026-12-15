@@ -37,7 +37,7 @@ export default function PricingPage() {
             </p>
           </section>
           <section>
-            <h2>TripSignal Pro — $19.99 a year</h2>
+            <h2>TripSignal Pro <span className="brand-pro-pill">PRO</span> — $19.99 a year</h2>
             <p>
               Unlimited watches, checked on the schedule you choose — daily or weekly
               instead of monthly. Same alerts, same email, no booking fees: TripSignal

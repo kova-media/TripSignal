@@ -29,7 +29,7 @@ export default function ShareDeal({ text }: { text: string }) {
 
   return (
     <button type="button" className="text-link deal-share" onClick={share}>
-      {copied ? 'Copied' : 'Share'}
+      {copied ? <><span className="egg-paper-plane" aria-hidden="true">✈</span> Copied</> : 'Share'}
     </button>
   );
 }
