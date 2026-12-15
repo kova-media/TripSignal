@@ -189,13 +189,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/blog`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-15',
       changeFrequency: 'weekly',
       priority: 0.6,
     },
     {
       url: `${base}/blog/why-flight-prices-change`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-15',
       changeFrequency: 'monthly',
       priority: 0.6,
     },
@@ -214,6 +214,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${base}/blog/cheapest-flight-different-airport`,
       lastModified: CONTENT_LASTMOD,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/blog/cheapest-month-to-fly-to-las-vegas`,
+      lastModified: '2026-12-15',
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/blog/flight-price-dropped-after-booking`,
+      lastModified: '2026-12-15',
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/blog/what-to-do-on-a-long-layover`,
+      lastModified: '2026-12-15',
       changeFrequency: 'monthly',
       priority: 0.6,
     },

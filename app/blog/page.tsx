@@ -15,6 +15,24 @@ export const metadata: Metadata = pageMetadata({
 
 const posts = [
   {
+    href: '/blog/cheapest-month-to-fly-to-las-vegas',
+    title: 'Cheapest month to fly to Las Vegas',
+    description: 'It depends where you fly from. What our own fare checks show so far, with sample sizes, and where to see the live data.',
+    date: 'December 15, 2026',
+  },
+  {
+    href: '/blog/flight-price-dropped-after-booking',
+    title: 'Flight price dropped after booking? Do this',
+    description: 'Sometimes the difference is yours to claim as credit. Sometimes it is gone. How to tell, fast.',
+    date: 'December 15, 2026',
+  },
+  {
+    href: '/blog/what-to-do-on-a-long-layover',
+    title: 'What to do on a long layover',
+    description: 'A long layover is either a free city visit or an expensive mistake. The arithmetic that decides which.',
+    date: 'December 15, 2026',
+  },
+  {
     href: '/blog/cheapest-flight-different-airport',
     title: 'The cheapest flight might leave from a different airport',
     description: 'If you only ever check your closest airport, you may be paying more than you need to. Here is how to check nearby airports without fooling yourself.',
@@ -29,13 +47,13 @@ const posts = [
   {
     href: '/blog/why-flight-prices-change',
     title: 'Why flight prices change every day',
-    description: 'The same seat can cost three different prices in a week. Here\u2019s what\u2019s moving it \u2014 and what you can actually do about it.',
+    description: 'The same seat can cost three different prices in a week. Here\u2019s what\u2019s moving it, and what you can actually do about it.',
     date: 'November 30, 2026',
   },
   {
     href: '/blog/when-your-fare-alert-fires',
     title: 'What to do when your fare alert fires',
-    description: 'Your alert just fired and the fare is under your target. Here\u2019s how to turn that email into a booked ticket \u2014 fast.',
+    description: 'Your alert just fired and the fare is under your target. Here\u2019s how to turn that email into a booked ticket, fast.',
     date: 'November 30, 2026',
   },
 ];
@@ -61,7 +79,7 @@ export default function BlogPage() {
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Blog</h1>
-          <p>Notes on flight prices, fare alerts, and booking smarter. No hype \u2014 just what works.</p>
+          <p>Notes on flight prices, fare alerts, and booking smarter. No hype, just what works.</p>
         </header>
         <div className="legal-body">
           {posts.map((post) => (

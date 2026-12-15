@@ -220,6 +220,7 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
                 {isTrackedAirport(d) ? <a className="text-link" href={`/destinations/${d}`}>Cheap flights into {d}</a> : null}
                 <a className="text-link" href="/guides/when-to-book">When to book</a>
                 <a className="text-link" href="/rebooking">Already booked? Watch for a drop</a>
+                {d === 'LAS' ? <a className="text-link" href="/blog/cheapest-month-to-fly-to-las-vegas">Cheapest month to fly to Las Vegas</a> : null}
                 {[...SEED_ROUTES, ...EXTRA_SEED_ROUTES].some((route) => route.origin === d && route.destination === o) ? <a className="text-link" href={`/routes/${d}/${o}`}>Reverse route {d} → {o}</a> : null}
                 <a className="text-link" href="/routes">All routes</a>
               </div>
