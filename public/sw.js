@@ -1,10 +1,10 @@
 /* TripSignal service worker (Dec 15, 2026).
    App-shell precache + offline fallback + web push.
    Never caches /api, auth, admin, account or profile responses. */
-const VERSION = 'tripsignal-v2';
+const VERSION = 'tripsignal-v3';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
-const PRECACHE = ['/', '/offline', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/manifest.webmanifest', '/admin-manifest.webmanifest', '/admin-icon-192.png', '/admin-icon-512.png', '/admin-apple-touch-icon.png'];
+const PRECACHE = ['/', '/offline', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/manifest.webmanifest', '/admin-manifest-v2.webmanifest', '/admin-icon-192.png', '/admin-icon-512.png', '/admin-apple-touch-icon.png'];
 const NEVER_CACHE = ['/api/', '/admin', '/account', '/profile', '/signin', '/signup', '/reset'];
 
 self.addEventListener('install', (event) => {

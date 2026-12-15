@@ -98,7 +98,7 @@ export default async function AdminUserBillingPage({ params }: { params: Promise
       </div></section>
     </main>;
   } catch (error) {
-    if (isAdminError(error)) redirect('/signin?next=/admin');
+    if (isAdminError(error)) redirect('/admin/signin?next=/admin');
     throw error;
   }
 }

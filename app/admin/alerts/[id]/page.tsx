@@ -113,7 +113,7 @@ export default async function AdminAlertPage({ params }: { params: Promise<{ id:
       </div></section>
     </main>;
   } catch (error) {
-    if (isAdminError(error)) redirect('/signin?next=/admin');
+    if (isAdminError(error)) redirect('/admin/signin?next=/admin');
     throw error;
   }
 }

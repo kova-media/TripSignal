@@ -20,5 +20,5 @@ export default async function AdminAlertsPage() {
       {alerts.rows.map((alert) => <Link href={`/admin/alerts/${alert.id}`} className={styles.tableRowLink} key={alert.id}><div className={styles.tableRow}><div><strong>{formatCriteria(alert.criteria)}</strong><small>{alert.email}{alert.pending_verification ? ' · pending verification' : ''}{alert.active ? '' : ' · paused'} · {alert.runs} runs · {alert.signals} signals</small></div><span>{alert.frequency}</span><span>{formatDate(alert.last_checked_at)}</span><span><AdminAlertActions id={alert.id} active={alert.active} /></span></div></Link>)}
       {!alerts.rows.length && <div className={styles.empty}>No alerts yet.</div>}</div></section>
     </div></section></main>;
-  } catch (error) { if (isAdminError(error)) redirect('/signin?next=/admin/alerts'); throw error; }
+  } catch (error) { if (isAdminError(error)) redirect('/admin/signin?next=/admin/alerts'); throw error; }
 }

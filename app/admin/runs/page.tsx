@@ -23,5 +23,5 @@ export default async function AdminRunsPage() {
       {runs.rows.map((run) => <Link href={`/admin/alerts/${run.alert_id}`} className={styles.tableRowLink} key={run.id}><div className={styles.tableRow}><div><strong>{run.email}</strong><small>{run.alert_id}</small></div><span className={run.status === 'error' ? styles.error : run.status === 'success' ? styles.success : ''}>{run.status}</span><span>{formatDate(run.started_at)}</span><span>{run.status === 'error' ? (run.error_message || 'Unknown error') : `${run.offers_found} offers${run.email_sent ? ' · email sent' : ''}`}</span></div></Link>)}
       {!runs.rows.length && <div className={styles.empty}>No search runs recorded yet.</div>}</div></section>
     </div></section></main>;
-  } catch (error) { if (isAdminError(error)) redirect('/signin?next=/admin/runs'); throw error; }
+  } catch (error) { if (isAdminError(error)) redirect('/admin/signin?next=/admin/runs'); throw error; }
 }

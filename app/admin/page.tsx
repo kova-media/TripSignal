@@ -124,5 +124,5 @@ export default async function AdminPage() {
 
       <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Audit log</p><h2>Admin actions</h2></div></div><div className={styles.table}>{recentAudit.rows.map((entry) => <div className={styles.auditRow} key={entry.id}><span>{formatDate(entry.created_at)}</span><strong>{entry.action}</strong><span>{entry.target_type ? `${entry.target_type} ${entry.target_id || ''}` : ''}</span><span>{entry.admin_email}</span></div>)}{!recentAudit.rows.length && <div className={styles.empty}>No admin actions recorded yet.</div>}</div></section>
     </div></section></main>;
-  } catch (error) { if (isAdminError(error)) redirect('/signin?next=/admin'); throw error; }
+  } catch (error) { if (isAdminError(error)) redirect('/admin/signin?next=/admin'); throw error; }
 }
