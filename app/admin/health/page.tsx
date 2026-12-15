@@ -6,6 +6,7 @@ import { getDb, ensureSchema } from '@/lib/db';
 import { requireAdmin, isAdminError, isProUser } from '@/lib/admin';
 import { fallbackUsage } from '@/lib/flights/fallback-shared';
 import { travelpayoutsConfigured } from '@/lib/flights/travelpayouts';
+import { formatTimeCT } from '@/lib/format-date';
 import styles from '../admin.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -94,7 +95,7 @@ export default async function AdminHealthPage() {
           <div className={styles.metric}><span>Checks</span><strong>{checks.length}</strong><small>Live diagnostics</small></div>
           <div className={styles.metric}><span>Errors</span><strong>{errorChecks.length}</strong><small>Require action</small></div>
           <div className={styles.metric}><span>Warnings</span><strong>{warningChecks.length}</strong><small>Worth reviewing</small></div>
-          <div className={styles.metric}><span>Checked</span><strong>{new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', timeZoneName: 'short' })}</strong><small>Central time</small></div>
+          <div className={styles.metric}><span>Checked</span><strong>{formatTimeCT(new Date())}</strong><small>Central time</small></div>
         </section>
 
         <section className={styles.section}>

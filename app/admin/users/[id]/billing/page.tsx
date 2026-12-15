@@ -3,14 +3,10 @@ import Link from 'next/link';
 import SiteHeader from '@/components/site-header';
 import { getDb, ensureSchema } from '@/lib/db';
 import { requireAdmin, isAdminError } from '@/lib/admin';
+import { formatDateTimeCT as formatDate, formatDateCT } from '@/lib/format-date';
 import styles from '../../../admin.module.css';
 
 export const dynamic = 'force-dynamic';
-
-function formatDate(value: string | Date | null) {
-  if (!value) return 'Never';
-  return new Date(value).toLocaleString();
-}
 
 function stripeDashboardUrl(type: 'customers' | 'subscriptions', id: string) {
   return `https://dashboard.stripe.com/${type}/${encodeURIComponent(id)}`;
@@ -66,7 +62,7 @@ export default async function AdminUserBillingPage({ params }: { params: Promise
           <div className={styles.metric}><span>Billing state</span><strong>{pendingWebhook ? 'Pending webhook' : stateMatches ? 'In sync' : 'Mismatch'}</strong><small>{pendingWebhook ? 'Pro granted, waiting for Stripe webhook' : stripeConfigured ? 'Stripe configured' : 'Stripe key missing'}</small></div>
           <div className={styles.metric}><span>Customer</span><strong>{user.stripe_customer_id ? 'Linked' : 'Missing'}</strong><small>Stripe customer</small></div>
           <div className={styles.metric}><span>Subscription</span><strong>{user.stripe_subscription_id ? 'Linked' : 'Missing'}</strong><small>{user.subscription_status === 'lifetime' ? 'Lifetime access' : periodEnded ? 'Period ended' : 'Period current'}</small></div>
-          <div className={styles.metric}><span>Period ends</span><strong>{user.subscription_current_period_end ? new Date(user.subscription_current_period_end).toLocaleDateString() : 'None'}</strong><small>{formatDate(user.subscription_current_period_end)}</small></div>
+          <div className={styles.metric}><span>Period ends</span><strong>{user.subscription_current_period_end ? formatDateCT(user.subscription_current_period_end) : 'None'}</strong><small>{formatDate(user.subscription_current_period_end)}</small></div>
         </section>
 
         <section className={styles.section}>

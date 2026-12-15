@@ -4,14 +4,11 @@ import SiteHeader from '@/components/site-header';
 import { getDb, ensureSchema } from '@/lib/db';
 import { requireAdmin, isAdminError } from '@/lib/admin';
 import AdminAlertActions from '../../admin-alert-actions';
+import { formatDateTimeCT as formatDate, formatDateCT } from '@/lib/format-date';
 import styles from '../../admin.module.css';
 
 export const dynamic = 'force-dynamic';
 
-function formatDate(value: string | Date | null) {
-  if (!value) return 'Never';
-  return new Date(value).toLocaleString('en-US', { timeZone: 'America/Chicago', timeZoneName: 'short' });
-}
 
 function formatOffer(offer: Record<string, unknown>) {
   const segments = Array.isArray(offer.segments) ? (offer.segments as Array<Record<string, unknown>>) : [];
@@ -75,8 +72,8 @@ export default async function AdminAlertPage({ params }: { params: Promise<{ id:
           <div className={styles.metric}><span>Status</span><strong>{alert.active ? 'Active' : 'Paused'}</strong><small>{alert.frequency} checks</small></div>
           <div className={styles.metric}><span>Search runs</span><strong>{runCountResult.rows[0]?.count ?? 0}</strong><small>{successfulRuns.length} successful · {errors.length} errors in last {runsResult.rows.length}</small></div>
           <div className={styles.metric}><span>Signals</span><strong>{signalCountResult.rows[0]?.count ?? 0}</strong><small>Fare notifications</small></div>
-          <div className={styles.metric}><span>Last checked</span><strong>{alert.last_checked_at ? new Date(alert.last_checked_at).toLocaleDateString('en-US', { timeZone: 'America/Chicago' }) : 'Never'}</strong><small>{formatDate(alert.last_checked_at)}</small></div>
-          <div className={styles.metric}><span>Created</span><strong>{new Date(alert.created_at).toLocaleDateString('en-US', { timeZone: 'America/Chicago' })}</strong><small>{formatDate(alert.created_at)}</small></div>
+          <div className={styles.metric}><span>Last checked</span><strong>{alert.last_checked_at ? formatDateCT(alert.last_checked_at) : 'Never'}</strong><small>{formatDate(alert.last_checked_at)}</small></div>
+          <div className={styles.metric}><span>Created</span><strong>{formatDateCT(alert.created_at)}</strong><small>{formatDate(alert.created_at)}</small></div>
         </section>
 
         <section className={styles.section}>

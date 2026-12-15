@@ -6,6 +6,7 @@ import BillingButton from './billing-button';
 import { getCurrentUser } from '@/lib/auth';
 import { getDb, ensureSchema } from '@/lib/db';
 import { isActiveWatch, isValidWatch } from '@/lib/watch';
+import { formatDateCT } from '@/lib/format-date';
 import styles from './account.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -102,7 +103,7 @@ export default async function AccountPage({ searchParams }: { searchParams?: Pro
                   <article className={styles.alert} key={alert.id}>
                     <div className={styles.alertMain}>
                       <p className={styles.route}>{summarizeCriteria(alert.criteria)}</p>
-                      <div className={styles.meta}><span>{alert.frequency}</span><span>·</span><span>Created {new Date(alert.created_at).toLocaleDateString()}</span></div>
+                      <div className={styles.meta}><span>{alert.frequency}</span><span>·</span><span>Created {formatDateCT(alert.created_at)}</span></div>
                     </div>
                     <div className={styles.alertRight}>
                       <span className={`${styles.status} ${!alert.active ? styles.paused : ''}`}><i className={styles.dot} />{alert.active ? 'Watching' : 'Paused'}</span>
