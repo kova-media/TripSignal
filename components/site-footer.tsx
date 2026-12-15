@@ -17,6 +17,7 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
     heading: 'Product',
     links: [
       { href: '/deals', label: 'Deals' },
+      { href: '/deal-map', label: 'Deal Map' },
       { href: '/rebooking', label: 'Rebooking' },
       { href: '/routes', label: 'Routes' },
       { href: '/cheapest-month', label: 'Cheapest month' },

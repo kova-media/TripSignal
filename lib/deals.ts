@@ -90,7 +90,7 @@ function dealsSql() {
   where p.price > l.price and p.price > 0
     and (((p.price - l.price) / nullif(p.price, 0)) * 100 >= 3 or (p.price - l.price) >= 25)
   order by "dropPercent" desc
-  limit 10
+  limit $4
 `;
 }
 
@@ -99,7 +99,7 @@ const DEALS_SQL = dealsSql();
 export async function getDeals(filters?: { origin?: string; cabin?: string }): Promise<Deal[]> {
   await ensureSchema();
   const [result, lowest] = await Promise.all([
-    getDb().query<Deal>(DEALS_SQL, [filters?.origin ?? null, filters?.cabin ?? null, 7]),
+    getDb().query<Deal>(DEALS_SQL, [filters?.origin ?? null, filters?.cabin ?? null, 7, 10]),
     getLowest30dByRoute(),
   ]);
   return withLowest30d(result.rows, lowest);
@@ -110,7 +110,7 @@ export async function getDeals(filters?: { origin?: string; cabin?: string }): P
 export async function getRecentDeals(filters?: { origin?: string; cabin?: string }): Promise<Deal[]> {
   await ensureSchema();
   const [result, lowest] = await Promise.all([
-    getDb().query<Deal>(DEALS_SQL, [filters?.origin ?? null, filters?.cabin ?? null, 30]),
+    getDb().query<Deal>(DEALS_SQL, [filters?.origin ?? null, filters?.cabin ?? null, 30, 10]),
     getLowest30dByRoute(),
   ]);
   return withLowest30d(result.rows, lowest);
@@ -127,4 +127,16 @@ export async function getDealOrigins(): Promise<string[]> {
   ]);
   const origins = new Set<string>([...deals.map((deal) => deal.origin), ...recent.rows.map((row) => row.origin)]);
   return [...origins].sort();
+}
+
+// Deal Map: more pins than the deals list, same honest drop rule.
+export async function getDealMapDeals(origin?: string): Promise<{ deals: Deal[]; windowDays: 7 | 30 }> {
+  await ensureSchema();
+  const [week, lowest] = await Promise.all([
+    getDb().query<Deal>(DEALS_SQL, [origin ?? null, null, 7, 60]),
+    getLowest30dByRoute(),
+  ]);
+  if (week.rows.length) return { deals: withLowest30d(week.rows, lowest), windowDays: 7 };
+  const month = await getDb().query<Deal>(DEALS_SQL, [origin ?? null, null, 30, 60]);
+  return { deals: withLowest30d(month.rows, lowest), windowDays: 30 };
 }

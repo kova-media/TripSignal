@@ -51,6 +51,7 @@ export default function Home() {
       <section className="pricing-preview shell" aria-label="TripSignal pricing"><div className="pricing-preview-card"><div className="pricing-tier"><span>Free</span><strong>$0</strong><small>1 new watch each month</small><a className="button button-light" href="#explore">Start watching</a></div><div className="pricing-tier pricing-tier-pro"><span>TripSignal Pro</span><strong>$19.99</strong><small>per year · unlimited watches</small><ProUpgrade /></div></div><p style={{ textAlign: 'center', marginTop: 16 }}><a href="/pricing">See full pricing</a></p></section>
       <section className="sample-section shell" aria-label="Sample alert"><div className="sample-head"><h2>This is the whole email.</h2><p>One email, the moment a fare drops under your target. No noise, no spam.</p></div><SampleAlert /></section>
       <Testimonials />
+      <section className="home-cta shell"><div><h2>See where fares just dropped.</h2><p>Pins pulse where TripSignal spotted a real fare drop. Tap one, see the price and when we saw it.</p></div><a className="button button-primary" href="/deal-map">Open the Deal Map</a></section>
       <section className="home-cta shell"><div><h2>Set a watch and get on with your life.</h2><p>Already booked? <a href="/rebooking">Watch your booked flight for a price drop</a>.</p></div><a className="button button-primary" href="#explore">Start watching</a></section>
             <SiteFooter />
       <JsonLd data={tripSignalWebApplicationJsonLd()} />
