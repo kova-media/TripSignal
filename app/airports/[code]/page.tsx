@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import CollapsibleChips from '@/components/collapsible-chips';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import { isTrackedAirport, getCheapestDestinations, getCheapestInto, getLoungeCount, type HubFare } from '@/lib/airport-hubs';
@@ -248,13 +249,7 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
           {routeLinks.length > 0 ? (
             <>
               <h2>Route price history</h2>
-              <div className="hub-route-links">
-                {routeLinks.map((route) => (
-                  <a className="text-link" href={`/routes/${route.origin}/${route.destination}`} key={`${route.origin}-${route.destination}`}>
-                    {route.origin} → {route.destination}
-                  </a>
-                ))}
-              </div>
+              <CollapsibleChips noun="routes" items={routeLinks.map((route) => ({ href: `/routes/${route.origin}/${route.destination}`, label: `${route.origin} → ${route.destination}` }))} />
             </>
           ) : null}
         </div>

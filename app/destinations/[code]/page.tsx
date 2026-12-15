@@ -17,6 +17,7 @@ import { getFareTrends, type FareTrend } from '@/lib/fare-trends';
 import TrendBadge from '@/components/trend-badge';
 import { SEED_ROUTES, EXTRA_SEED_ROUTES } from '@/lib/seed-routes';
 import { CityHero } from '@/components/city-photo';
+import CollapsibleChips from '@/components/collapsible-chips';
 import { CITY_PHOTOS } from '@/lib/city-photos';
 import '../../legal.css';
 import { pageMetadata } from '@/lib/seo';
@@ -112,7 +113,18 @@ export default async function DestinationPage({ params }: { params: Promise<Para
       ...originCodes,
     ]),
   ].sort();
-  const otherDestinations = DESTINATION_CODES.filter((other) => other !== code);
+  const POPULAR = ['LAS','MCO','MIA','LAX','JFK','DEN','ORD','ATL','DFW','PHX','SEA','SFO','BNA','CUN','BOS','EWR','IAH','CLT','MSP','DTW'];
+  const otherDestinations = DESTINATION_CODES.filter((other) => other !== code)
+    .sort((a, b) => {
+      const pa = POPULAR.indexOf(a), pb = POPULAR.indexOf(b);
+      if (pa !== -1 || pb !== -1) return (pa === -1 ? 99 : pa) - (pb === -1 ? 99 : pb);
+      return a.localeCompare(b);
+    });
+  const otherCities = new Map<string, string>();
+  await Promise.all(otherDestinations.map(async (other) => {
+    const rec = await findAirportByCode(other).catch(() => null);
+    if (rec?.municipality) otherCities.set(other, rec.municipality);
+  }));
   const hasFareData = deals.length > 0 || cheapestInto.length > 0;
 
   return (
@@ -234,27 +246,18 @@ export default async function DestinationPage({ params }: { params: Promise<Para
           {routeOrigins.length > 0 ? (
             <>
               <h2>Route price history into {code}</h2>
-              <div className="link-chips">
-                {routeOrigins.map((origin) => (
-                  <a className="link-chip" href={`/routes/${origin}/${code}`} key={origin} aria-label={`Price history ${origin} to ${code}`}>
-                    {origin} → {code}
-                  </a>
-                ))}
-              </div>
+              <CollapsibleChips noun="routes" items={routeOrigins.map((origin) => ({ href: `/routes/${origin}/${code}`, label: `${origin} → ${code}`, ariaLabel: `Price history ${origin} to ${code}` }))} />
             </>
           ) : null}
 
           <h2>Other destinations</h2>
-          <div className="link-chips">
-            {otherDestinations.map((other) => {
-              const otherCity = CITY_PHOTOS[other]?.city ?? other;
-              return (
-                <a className="link-chip" href={`/destinations/${other}`} key={other} aria-label={`Cheap flights to ${otherCity} (${other})`} title={`Cheap flights to ${otherCity} (${other})`}>
-                  {otherCity} <span>{other}</span>
-                </a>
-              );
+          <CollapsibleChips
+            noun="destinations"
+            items={otherDestinations.map((other) => {
+              const otherCity = CITY_PHOTOS[other]?.city ?? otherCities.get(other) ?? other;
+              return { href: `/destinations/${other}`, label: otherCity, code: other, ariaLabel: `Cheap flights to ${otherCity} (${other})` };
             })}
-          </div>
+          />
         </div>
       </article>
       <SiteFooter />
