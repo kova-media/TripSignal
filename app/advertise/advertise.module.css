@@ -59,3 +59,26 @@
 .preview { margin: -6px 0 0; font-size: 14px; }
 .preview a { color: #5b8def; font-weight: 700; text-decoration: none; }
 .preview a:hover, .preview a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.previewCard { text-decoration: none; color: inherit; }
+.airportSearch {
+  width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; margin: 6px 0 16px;
+  border-radius: 10px; border: 1px solid rgba(140,150,170,.45); background: transparent; color: inherit;
+}
+.chipGrid {
+  list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;
+}
+.chipGrid li[hidden] { display: none; }
+.airportChip {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; height: 100%; box-sizing: border-box;
+  border: 1px solid rgba(140,150,170,.3); border-radius: 12px; color: inherit; text-decoration: none;
+}
+.airportChip:hover, .airportChip:focus-visible { border-color: rgba(91,141,239,.8); }
+.chipCity { font-weight: 600; }
+.chipCity strong { color: #5b8def; }
+.chipCount { font-size: 13px; opacity: .7; }
+.showAllBtn {
+  margin-top: 16px; background: transparent; color: #5b8def; border: 1px solid rgba(91,141,239,.6);
+  font: inherit; font-weight: 700; padding: 11px 18px; border-radius: 10px; cursor: pointer;
+}
+.showAllBtn:hover, .showAllBtn:focus-visible { background: rgba(47,111,255,.12); }

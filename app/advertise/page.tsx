@@ -9,6 +9,7 @@ import { findAirportByCode } from '@/lib/airports';
 import { getSponsorCountsByAirport, countActiveSponsors } from '@/lib/sponsors';
 import { getCityPhoto, cityPhotoUrl } from '@/lib/city-photos';
 import AdvertiseForm, { type AdvertiseAirport } from './advertise-form';
+import AirportBrowser from './airport-browser';
 import styles from './advertise.module.css';
 import slotStyles from '@/components/sponsor-slot.module.css';
 
@@ -61,7 +62,7 @@ export default async function AdvertisePage({
             </a>
           </div>
           <figure className={styles.previewWrap}>
-            <article className={`${slotStyles.slot} ${styles.previewCard}`} aria-label="Preview of a sponsored placement">
+            <a href="/layovers/ATL" className={`${slotStyles.slot} ${styles.previewCard}`} aria-label="Preview of a sponsored placement. See the Atlanta layover page">
               <div
                 className={`${slotStyles.thumb} ${styles.previewThumb}`}
                 style={
@@ -84,7 +85,7 @@ export default async function AdvertisePage({
                   <span className={slotStyles.cta}>Visit your business</span>
                 </div>
               </div>
-            </article>
+            </a>
             <figcaption className={styles.previewCaption}>
               Preview. This card sits at the top of your airport&rsquo;s layover, airport and lounge pages.
               {previewPhoto ? ` Photo: ${previewPhoto.photographer} via Pexels.` : ''}
@@ -125,16 +126,7 @@ export default async function AdvertisePage({
           <div>
             <h2>Sponsors by airport</h2>
             <p>Every airport is open. Tap an airport to see its layover page, where the ads run.</p>
-            <ul className={styles.avail}>
-              {airports.map((airport) => (
-                <li key={airport.code}>
-                  <a href={`/layovers/${airport.code}`} className={styles.availLink}>
-                    <span>{airport.city} ({airport.code}): {airport.sponsorCount === 0 ? 'no sponsors yet' : `${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'}`}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <AirportBrowser airports={airports} />
           </div>
           <div id="get-placement">
             <h2>Get your placement</h2>

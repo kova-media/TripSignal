@@ -23,8 +23,8 @@ export async function POST(request: Request) {
     const airportCode = clean(body.airportCode, 3).toUpperCase();
     const category = clean(body.category, 20).toLowerCase();
     const contactEmail = clean(body.contactEmail, 254);
-    const contactName = clean(body.contactName, 100) || null;
-    const message = clean(body.message, 2000) || null;
+    const contactName = clean(body.contactName, 100);
+    const message = clean(body.message, 2000);
 
     if (!businessName) return NextResponse.json({ error: 'Tell us the business name.' }, { status: 400 });
     if (!TRACKED_AIRPORTS.includes(airportCode)) {
@@ -32,6 +32,10 @@ export async function POST(request: Request) {
     }
     if (!(SPONSOR_CATEGORIES as readonly string[]).includes(category)) {
       return NextResponse.json({ error: 'Pick a category.' }, { status: 400 });
+    }
+    if (!contactName) return NextResponse.json({ error: 'Tell us your name.' }, { status: 400 });
+    if (!message) {
+      return NextResponse.json({ error: 'Tell us about your placement: terminal, hours, or the offer you want to run.' }, { status: 400 });
     }
     if (!/^\S+@\S+\.\S+$/.test(contactEmail)) {
       return NextResponse.json({ error: 'Enter a valid contact email.' }, { status: 400 });
@@ -57,7 +61,7 @@ export async function POST(request: Request) {
           to: [recipient],
           replyTo: contactEmail,
           subject: `Sponsor inquiry: ${businessName} at ${airportCode}`,
-          text: `New airport sponsor inquiry.\n\nBusiness: ${businessName}\nAirport: ${airportCode}\nCategory: ${category}\nContact: ${contactName ? `${contactName} <${contactEmail}>` : contactEmail}\n\n${message ?? '(no message)'}\n\nManage it at https://tripsignal.travel/admin/sponsors`,
+          text: `New airport sponsor inquiry.\n\nBusiness: ${businessName}\nAirport: ${airportCode}\nCategory: ${category}\nContact: ${contactName} <${contactEmail}>\n\n${message}\n\nManage it at https://tripsignal.travel/admin/sponsors`,
         });
         await resend.emails.send({
           from,

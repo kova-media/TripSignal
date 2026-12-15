@@ -57,7 +57,7 @@ export function PhotoStrip({
     <>
       <div className="photo-strip" aria-label="Destination photos">
         {photos.map(({ code, photo }) => {
-          const href = hrefFor?.(code) ?? null;
+          const href = hrefFor?.(code) ?? `/destinations/${code}`;
           const sub = subFor?.(code) ?? code;
           const inner = (
             <>

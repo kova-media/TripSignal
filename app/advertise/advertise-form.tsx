@@ -15,6 +15,11 @@ export default function AdvertiseForm({
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [error, setError] = useState('');
   const [airportCode, setAirportCode] = useState(initialAirport);
+  const [airportQuery, setAirportQuery] = useState('');
+  const aq = airportQuery.trim().toLowerCase();
+  const shownAirports = airports.filter(
+    (a) => !aq || a.code === airportCode || a.city.toLowerCase().includes(aq) || a.code.toLowerCase().includes(aq),
+  );
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,9 +67,16 @@ export default function AdvertiseForm({
       </label>
       <label>
         Airport
+        <input
+          type="search"
+          value={airportQuery}
+          onChange={(e) => setAirportQuery(e.target.value)}
+          placeholder="Search by city or code"
+          aria-label="Search airports"
+        />
         <select name="airportCode" required value={airportCode} onChange={(e) => setAirportCode(e.target.value)}>
           <option value="" disabled>Pick your airport</option>
-          {airports.map((airport) => (
+          {shownAirports.map((airport) => (
             <option key={airport.code} value={airport.code}>
               {airport.city} ({airport.code}){airport.sponsorCount > 0 ? ` — ${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'} so far` : ' — no sponsors yet'}
             </option>
@@ -80,7 +92,8 @@ export default function AdvertiseForm({
       ) : null}
       <label>
         Category
-        <select name="category" required defaultValue="restaurant">
+        <select name="category" required defaultValue="">
+          <option value="" disabled>Pick a category</option>
           <option value="restaurant">Restaurant</option>
           <option value="lounge">Lounge</option>
           <option value="bar">Bar</option>
@@ -90,7 +103,7 @@ export default function AdvertiseForm({
       </label>
       <label>
         Your name
-        <input name="contactName" maxLength={100} autoComplete="name" />
+        <input name="contactName" required maxLength={100} autoComplete="name" />
       </label>
       <label>
         Contact email
@@ -98,7 +111,7 @@ export default function AdvertiseForm({
       </label>
       <label>
         Anything we should know? (terminal, hours, offer you want to run)
-        <textarea name="message" rows={4} maxLength={2000} />
+        <textarea name="message" required rows={4} maxLength={2000} />
       </label>
       <input name="website" tabIndex={-1} autoComplete="off" className={styles.honeypot} aria-hidden="true" />
       {status === 'error' ? <p className={styles.error} role="alert">{error}</p> : null}
