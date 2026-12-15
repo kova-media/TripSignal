@@ -282,6 +282,52 @@ export async function ensureSchema() {
       create index if not exists push_subscriptions_user_idx on push_subscriptions (user_id);
       create index if not exists push_subscriptions_email_idx on push_subscriptions (lower(email));
 
+      create table if not exists sponsors (
+        id uuid primary key default gen_random_uuid(),
+        airport_code text not null,
+        business_name text not null,
+        category text not null default 'restaurant',
+        tagline text,
+        description text,
+        terminal text,
+        hours text,
+        image_url text,
+        link_url text,
+        coupon_text text,
+        contact_email text,
+        status text not null default 'pending',
+        starts_at timestamptz,
+        ends_at timestamptz,
+        monthly_price_cents integer,
+        created_at timestamptz not null default now()
+      );
+
+      create index if not exists sponsors_airport_idx on sponsors (airport_code, status);
+
+      create table if not exists sponsor_inquiries (
+        id uuid primary key default gen_random_uuid(),
+        business_name text not null,
+        airport_code text not null,
+        category text not null default 'restaurant',
+        contact_email text not null,
+        contact_name text,
+        message text,
+        handled boolean not null default false,
+        created_at timestamptz not null default now()
+      );
+
+      create index if not exists sponsor_inquiries_created_idx on sponsor_inquiries (handled, created_at desc);
+
+      create table if not exists sponsor_clicks (
+        id uuid primary key default gen_random_uuid(),
+        sponsor_id uuid not null references sponsors(id) on delete cascade,
+        referrer text,
+        user_agent text,
+        clicked_at timestamptz not null default now()
+      );
+
+      create index if not exists sponsor_clicks_sponsor_idx on sponsor_clicks (sponsor_id, clicked_at desc);
+
       create index if not exists rebooking_watches_due_idx on rebooking_watches (active, departure_date);
       create index if not exists rebooking_watches_user_idx on rebooking_watches (user_id, created_at desc);
     `).then(() => undefined);

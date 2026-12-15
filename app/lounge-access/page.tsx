@@ -21,6 +21,7 @@ import { CityHero } from '@/components/city-photo';
 import { getCityPhoto } from '@/lib/city-photos';
 import { findAirportByCode } from '@/lib/airports';
 import { pageMetadata } from '@/lib/seo';
+import SponsorSlot from '@/components/sponsor-slot';
 
 export const metadata: Metadata = pageMetadata({
   title: "Lounge access checker",
@@ -137,6 +138,7 @@ export default async function LoungeAccessPage({
 
           {result && (
             <section aria-live="polite">
+              <SponsorSlot code={result.airport} />
               <h2 className="la-heading">
                 {result.matches.length === 0
                   ? `No lounge in our ${result.airport} records lists ${result.method.label}.`

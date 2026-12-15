@@ -1,0 +1,103 @@
+'use client';
+
+import { useState } from 'react';
+import styles from './advertise.module.css';
+
+export type AdvertiseAirport = { code: string; city: string; taken: boolean };
+
+export default function AdvertiseForm({
+  airports,
+  initialAirport,
+}: {
+  airports: AdvertiseAirport[];
+  initialAirport: string;
+}) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [error, setError] = useState('');
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus('sending');
+    setError('');
+    const data = new FormData(event.currentTarget);
+    try {
+      const response = await fetch('/api/advertise', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          businessName: data.get('businessName'),
+          airportCode: data.get('airportCode'),
+          category: data.get('category'),
+          contactName: data.get('contactName'),
+          contactEmail: data.get('contactEmail'),
+          message: data.get('message'),
+          website: data.get('website'),
+        }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Something went wrong. Try again.');
+      setStatus('done');
+    } catch (err) {
+      setStatus('error');
+      setError(err instanceof Error ? err.message : 'Something went wrong. Try again.');
+    }
+  }
+
+  if (status === 'done') {
+    return (
+      <div className={styles.success} role="status">
+        <strong>Inquiry sent.</strong>
+        <p>We will reply to your email with next steps. One sponsor per airport — if yours is
+        still open, it is held for you while we talk.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form className={styles.form} onSubmit={onSubmit}>
+      <label>
+        Business name
+        <input name="businessName" required maxLength={120} placeholder="e.g. Boulevard Brewing Co. Taproom" />
+      </label>
+      <label>
+        Airport
+        <select name="airportCode" required defaultValue={initialAirport}>
+          <option value="" disabled>Pick your airport</option>
+          {airports.map((airport) => (
+            <option key={airport.code} value={airport.code} disabled={airport.taken}>
+              {airport.city} ({airport.code}){airport.taken ? ' — slot taken' : ' — available'}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Category
+        <select name="category" required defaultValue="restaurant">
+          <option value="restaurant">Restaurant</option>
+          <option value="lounge">Lounge</option>
+          <option value="bar">Bar</option>
+          <option value="shop">Shop</option>
+          <option value="service">Service</option>
+        </select>
+      </label>
+      <label>
+        Your name
+        <input name="contactName" maxLength={100} autoComplete="name" />
+      </label>
+      <label>
+        Contact email
+        <input name="contactEmail" type="email" required maxLength={254} autoComplete="email" />
+      </label>
+      <label>
+        Anything we should know? (terminal, hours, offer you want to run)
+        <textarea name="message" rows={4} maxLength={2000} />
+      </label>
+      <input name="website" tabIndex={-1} autoComplete="off" className={styles.honeypot} aria-hidden="true" />
+      {status === 'error' ? <p className={styles.error} role="alert">{error}</p> : null}
+      <button type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Sending…' : 'Claim your airport slot'}
+      </button>
+      <p className={styles.fine}>No payment now. We reply by email, agree the listing, and your first month is free.</p>
+    </form>
+  );
+}

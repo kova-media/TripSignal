@@ -13,6 +13,7 @@ function displayAirport(record: { municipality: string; name: string }) {
   return record.municipality || record.name;
 }
 import styles from './lounges.module.css';
+import SponsorSlot from '@/components/sponsor-slot';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -103,6 +104,7 @@ export default async function LoungesPage({ searchParams }: { searchParams: Prom
         {airport ? (
           <>
             <div className={styles.heading}><div><span>Airport</span><strong>{airportLabel ? `${airportLabel} (${airport})` : airport}</strong></div><small>Data is shown only when it has a current source.</small>{liveLookup && <small>Live lookup · Priority Pass lounges — saved for next time.</small>}{isTrackedAirport(airport) && <small><a href={`/airports/${airport}`}>Cheap flights from {airport}</a> · <a href={`/destinations/${airport}`}>Cheap flights into {airport}</a> · <a href={`/lounge-access?airport=${airport}`}>Lounge access checker</a></small>}</div>
+            <SponsorSlot code={airport} />
             {lounges.length > 0 ? lounges.map((lounge) => (
               <article className={styles.lounge} key={lounge.id}>
                 <div className={styles.loungeTop}><div><h2>{lounge.name}</h2>{lounge.terminal && <span>{lounge.terminal}</span>}</div>{lounge.airside != null && <b>{lounge.airside ? 'Airside' : 'Landside'}</b>}</div>

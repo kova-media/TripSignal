@@ -11,6 +11,7 @@ import { getFareTrends, type FareTrend } from '@/lib/fare-trends';
 import TrendBadge from '@/components/trend-badge';
 import { SEED_ROUTES, EXTRA_SEED_ROUTES, SEED_ORIGINS } from '@/lib/seed-routes';
 import { CityHero } from '@/components/city-photo';
+import SponsorSlot from '@/components/sponsor-slot';
 import '../../legal.css';
 import { pageMetadata } from '@/lib/seo';
 
@@ -113,6 +114,7 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
           </p>
         </header>
         <CityHero code={code} label={`${city} (${code})`} />
+        <SponsorSlot code={code} showEmptyState />
         <div className="legal-body">
           <div className="hub-actions">
             <a className="button button-primary" href={`/alerts?origin=${code}`}>Watch fares from {code}</a>

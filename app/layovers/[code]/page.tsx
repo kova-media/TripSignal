@@ -7,12 +7,14 @@ import JsonLd from '@/components/json-ld';
 import { getLayoverGuide, LAYOVER_GUIDES, LAYOVER_GUIDES_CHECKED } from '@/lib/layovers';
 import { seedLoungeCount } from '@/lib/airport-hubs';
 import { CityHero } from '@/components/city-photo';
+import SponsorSlot from '@/components/sponsor-slot';
 import '../../legal.css';
 import { pageMetadata } from '@/lib/seo';
 
 type Params = { code: string };
 
-export const revalidate = 86400;
+// Hourly so a newly activated airport sponsor appears the same day.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return LAYOVER_GUIDES.map((guide) => ({ code: guide.code }));
@@ -57,6 +59,7 @@ export default async function LayoverGuidePage({ params }: { params: Promise<Par
           </p>
         </header>
         <CityHero code={guide.code} label={`${guide.city} (${guide.code})`} />
+        <SponsorSlot code={guide.code} showEmptyState />
         <div className="legal-body">
           <h2>Getting into {guide.city}</h2>
           {guide.gettingIn.map((paragraph) => (

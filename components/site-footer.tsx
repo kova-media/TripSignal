@@ -58,6 +58,7 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
       { href: '/privacy', label: 'Privacy' },
       { href: '/refunds', label: 'Refunds' },
       { href: '/contact', label: 'Contact' },
+      { href: '/advertise', label: 'Advertise' },
       { href: '/credits', label: 'Credits' },
     ],
   },
