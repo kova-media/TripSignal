@@ -47,88 +47,63 @@ export default async function AdvertisePage({
       <div className={styles.page}>
         <header className={styles.hero}>
           <p className={styles.kicker}>TripSignal · Airport sponsors</p>
-          <h1>Be where travelers look on their layover at your airport.</h1>
-          <p className={styles.lede}>
-            TripSignal publishes layover guides, airport pages and lounge guides for{' '}
-            {TRACKED_AIRPORTS.length} airports. The people reading them are in your terminal,
-            deciding where to eat, drink and sit for the next few hours. Sponsors at each airport
-            are shown together at the top of those pages, in the order they signed up — early
-            sponsors keep the front positions.
+          <h1>Show travelers a stop worth making</h1>
+          <p className={styles.lede}>Reach travelers on layovers at your terminal.</p>
+          <p>
+            <strong>$49/month. First month free.</strong> Founding rate, first {FOUNDING_SLOTS} sponsors
+            {foundingLeft > 0 ? `, ${foundingLeft} left` : ' (gone)'}. Then $99/month.
           </p>
         </header>
 
         <PhotoStrip codes={['ATL', 'DEN', 'LAS', 'ORD', 'DFW']} />
         <PhotoCreditLine codes={['ATL', 'DEN', 'LAS', 'ORD', 'DFW']} />
 
-        <div className={styles.grid}>
-          <div className={styles.card}>
-            <h3>Where you appear</h3>
-            <p>
-              Top of your airport&rsquo;s layover guide and airport page, plus its lounge guide
-              and lounge-access results. Photo, terminal, hours, your offer, and a tracked link
-              to your site or menu.
-            </p>
-          </div>
-          <div className={styles.card}>
-            <h3>Flat rate, not an auction</h3>
-            <p>
-              A flat monthly rate, with position set by signup order. No bidding against the place
-              across the concourse, no per-click surprises. Clicks are counted and reported to you.
-            </p>
-          </div>
-          <div className={styles.card}>
-            <h3>Honest about size</h3>
-            <p>
-              TripSignal is growing, not huge — that is exactly why the founding rate exists.
-              Early sponsors lock the low rate while traffic builds, instead of paying airport
-              signage prices for a fraction of the intent.
-            </p>
-          </div>
-        </div>
+        <h2>How it works</h2>
+        <ul>
+          <li>Travelers read our layover and lounge guides for {TRACKED_AIRPORTS.length} airports.</li>
+          <li>Your ad sits at the top of your airport&rsquo;s pages.</li>
+          <li>Photo, terminal, hours, offer, link to your site or menu.</li>
+          <li>Labeled Sponsored. Clicks counted and reported.</li>
+          <li>Sponsors show in signup order. Early in, front spot.</li>
+        </ul>
 
-        <h2>What your placement looks like</h2>
+        <h2>What it looks like</h2>
         <div className={styles.mock} aria-hidden="true">
           <span className={styles.tag}>Sponsored · Your airport</span>
           <h3>Your restaurant or lounge</h3>
-          <p>Your tagline, terminal and hours, right where a layover traveler is choosing.</p>
+          <p>Your tagline, terminal and hours.</p>
           <span className={styles.chip}>Show this for 10% off</span>
           <span className={styles.mockBtn}>Visit your business</span>
         </div>
-        <p>Clearly labeled Sponsored, always. Travelers trust the guides because the ads do not pretend to be listings.</p>
 
         <h2>Pricing</h2>
         <div className={styles.grid}>
           <div className={`${styles.card} ${styles.featured}`}>
-            <h3>Founding sponsor</h3>
+            <h3>Founding</h3>
             <p className={styles.price}>$49<small>/month</small></p>
-            <p>
-              First month free. Rate locked for as long as you stay. For the first {FOUNDING_SLOTS}{' '}
-              sponsors{foundingLeft > 0 ? ` — ${foundingLeft} founding spot${foundingLeft === 1 ? '' : 's'} left` : ' — founding spots are gone'}.
-            </p>
+            <p>First month free. Rate locked while you stay.</p>
           </div>
           <div className={styles.card}>
             <h3>Standard</h3>
             <p className={styles.price}>$99<small>/month</small></p>
-            <p>After the founding sponsors are in. Same placements, same pages, cancel anytime.</p>
+            <p>After the founding spots. Cancel anytime.</p>
           </div>
           <div className={styles.card}>
             <h3>Annual</h3>
             <p className={styles.price}>2 months free</p>
-            <p>Pay for ten months, get twelve, at whichever rate you locked. One invoice, no monthly admin.</p>
+            <p>Pay 10 months, get 12.</p>
           </div>
         </div>
+        <p>We are growing, not huge. That is why the founding rate is cheap.</p>
 
         <div className={styles.split}>
           <div>
             <h2>Sponsors by airport</h2>
-            <p>
-              Every airport is open. Position goes by signup order, so the earlier you are in at
-              your airport, the further front you sit.
-            </p>
+            <p>Every airport is open.</p>
             <ul className={styles.avail}>
               {airports.map((airport) => (
                 <li key={airport.code}>
-                  {airport.city} ({airport.code}) — {airport.sponsorCount === 0 ? 'no sponsors yet' : `${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'}`}
+                  {airport.city} ({airport.code}): {airport.sponsorCount === 0 ? 'no sponsors yet' : `${airport.sponsorCount} sponsor${airport.sponsorCount === 1 ? '' : 's'}`}
                 </li>
               ))}
             </ul>
