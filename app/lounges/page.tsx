@@ -14,6 +14,7 @@ function displayAirport(record: { municipality: string; name: string }) {
 }
 import styles from './lounges.module.css';
 import SponsorSlot from '@/components/sponsor-slot';
+import AirportInput from '@/components/airport-input';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -98,7 +99,7 @@ export default async function LoungesPage({ searchParams }: { searchParams: Prom
 
         <form className={styles.search} action="/lounges">
           <label htmlFor="airport">Airport</label>
-          <div><input id="airport" name="airport" defaultValue={rawQuery} placeholder="Atlanta, Kansas City, or ATL" autoComplete="off" /><button type="submit">View lounges</button></div>
+          <div><AirportInput name="airport" value={airport ?? ''} placeholder="Atlanta, Kansas City, or ATL" ariaLabel="Airport" /><button type="submit">View lounges</button></div>
         </form>
 
         {airport ? (

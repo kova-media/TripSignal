@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import AirportInput from '@/components/airport-input';
 
 export type CalculatorAirport = {
   code: string;
@@ -149,23 +150,11 @@ export default function FlightTimeForm({ airports, defaultDate }: { airports: Ca
       <form className="dates-form" onSubmit={(event) => event.preventDefault()}>
         <label>
           <span>From</span>
-          <select value={originCode} onChange={(event) => setOriginCode(event.target.value)}>
-            {airports.map((airport) => (
-              <option key={airport.code} value={airport.code}>
-                {airport.city} ({airport.code})
-              </option>
-            ))}
-          </select>
+<AirportInput value={originCode} onChange={setOriginCode} options={airports} placeholder="Kansas City or MCI" required ariaLabel="From airport" />
         </label>
         <label>
           <span>To</span>
-          <select value={destinationCode} onChange={(event) => setDestinationCode(event.target.value)}>
-            {airports.map((airport) => (
-              <option key={airport.code} value={airport.code}>
-                {airport.city} ({airport.code})
-              </option>
-            ))}
-          </select>
+<AirportInput value={destinationCode} onChange={setDestinationCode} options={airports} placeholder="Las Vegas or LAS" required ariaLabel="To airport" />
         </label>
         <label>
           <span>Departure date</span>

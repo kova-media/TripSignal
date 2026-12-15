@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import SiteHeader from '@/components/site-header';
+import AirportInput from '@/components/airport-input';
 
 type Cabin = 'economy' | 'premium_economy' | 'business' | 'first';
 const cabins: Array<[Cabin, string]> = [['economy','Economy'],['premium_economy','Premium economy'],['business','Business'],['first','First class']];
@@ -34,8 +35,8 @@ export default function EditAlert({ id }: { id: string }) {
       <div className="builder-intro"><h1>Edit your alert.<br /><em>Change the rules anytime.</em></h1><p>Update the route, dates, cabin, fare target, or any other search criteria.</p></div>
       <form className="builder-grid" onSubmit={save}><div className="builder-form">
         <section className="form-section"><div className="form-heading"><div><h2>Trip</h2><p>Change the route or destination.</p></div></div>
-          <label><span>Origin airport</span><input value={criteria.origin || ''} onChange={e=>update('origin',e.target.value.toUpperCase())} maxLength={3} required /><small>Use the three-letter airport code.</small></label>
-          {criteria.destinationMode === 'region' ? <label><span>Region</span><select value={criteria.destination || 'Europe'} onChange={e=>update('destination',e.target.value)}>{regions.map(r=><option key={r}>{r}</option>)}</select></label> : criteria.destinationMode === 'country' ? <label><span>Destination country</span><input value={criteria.destination || ''} onChange={e=>update('destination',e.target.value.toUpperCase())} maxLength={2} required /><small>Use the two-letter country code, such as HU for Hungary.</small></label> : <label><span>Destination airport</span><input value={criteria.destination || ''} onChange={e=>update('destination',e.target.value.toUpperCase())} maxLength={3} required /><small>Use the three-letter airport code.</small></label>}
+          <label><span>Origin airport</span><AirportInput value={criteria.origin || ''} onChange={(code)=>update('origin',code)} placeholder="Kansas City or MCI" required ariaLabel="Origin airport" /><small>Search by city or airport code.</small></label>
+          {criteria.destinationMode === 'region' ? <label><span>Region</span><select value={criteria.destination || 'Europe'} onChange={e=>update('destination',e.target.value)}>{regions.map(r=><option key={r}>{r}</option>)}</select></label> : criteria.destinationMode === 'country' ? <label><span>Destination country</span><input value={criteria.destination || ''} onChange={e=>update('destination',e.target.value.toUpperCase())} maxLength={2} required /><small>Use the two-letter country code, such as HU for Hungary.</small></label> : <label><span>Destination airport</span><AirportInput value={criteria.destination || ''} onChange={(code)=>update('destination',code)} placeholder="Barcelona or BCN" required ariaLabel="Destination airport" /><small>Search by city or airport code.</small></label>}
           <fieldset><legend>Flight type</legend><div className="select-row"><button type="button" className={`option ${!oneWay?'active':''}`} onClick={()=>update('tripType','round-trip')}>Round trip</button><button type="button" className={`option ${oneWay?'active':''}`} onClick={()=>update('tripType','one-way')}>One way</button></div></fieldset>
         </section>
         <section className="form-section"><div className="form-heading"><div><h2>Fare</h2><p>Change what counts as a qualifying fare.</p></div></div>

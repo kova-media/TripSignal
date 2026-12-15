@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Sponsor, SponsorInquiry } from '@/lib/sponsors';
 import { sponsorCapacity, sponsorTierLabel } from '@/lib/sponsor-capacity';
+import AirportInput from '@/components/airport-input';
 
 const inputStyle: React.CSSProperties = {
   font: 'inherit', padding: '9px 11px', borderRadius: 8,
@@ -44,8 +45,8 @@ function SponsorForm({ sponsor, onDone }: { sponsor?: Sponsor; onDone: () => voi
 
   return (
     <form style={formStyle} onSubmit={submit}>
-      <label style={labelStyle}>Airport code
-        <input style={inputStyle} name="airportCode" required maxLength={3} defaultValue={sponsor?.airport_code ?? ''} placeholder="MCI" />
+      <label style={labelStyle}>Airport
+        <AirportInput name="airportCode" value={sponsor?.airport_code ?? ''} placeholder="Kansas City or MCI" required ariaLabel="Airport" />
       </label>
       <label style={labelStyle}>Business name
         <input style={inputStyle} name="businessName" required maxLength={120} defaultValue={sponsor?.business_name ?? ''} />

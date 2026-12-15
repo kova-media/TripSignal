@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import AirportInput from '@/components/airport-input';
 
 export default function RebookingForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -49,12 +50,12 @@ export default function RebookingForm() {
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-field-row">
         <label>
-          Flying from (airport code)
-          <input name="origin" type="text" autoComplete="off" maxLength={3} placeholder="MCI" required style={{ textTransform: 'uppercase' }} />
+          Flying from
+          <AirportInput name="origin" placeholder="Kansas City or MCI" required ariaLabel="Flying from" />
         </label>
         <label>
-          Flying to (airport code)
-          <input name="destination" type="text" autoComplete="off" maxLength={3} placeholder="LAS" required style={{ textTransform: 'uppercase' }} />
+          Flying to
+          <AirportInput name="destination" placeholder="Las Vegas or LAS" required ariaLabel="Flying to" />
         </label>
       </div>
 

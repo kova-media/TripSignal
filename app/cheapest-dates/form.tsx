@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import AirportInput from '@/components/airport-input';
 
 type SampledDate = {
   date: string;
@@ -104,11 +105,11 @@ export default function CheapestDatesForm({ initialOrigin, initialDestination, i
       <form onSubmit={submit} className="dates-form">
         <label>
           <span>From</span>
-          <input value={origin} onChange={(event) => setOrigin(event.target.value.toUpperCase())} maxLength={3} autoComplete="off" placeholder="MCI" required />
+          <AirportInput value={origin} onChange={setOrigin} placeholder="Kansas City or MCI" required ariaLabel="From airport" />
         </label>
         <label>
           <span>To</span>
-          <input value={destination} onChange={(event) => setDestination(event.target.value.toUpperCase())} maxLength={3} autoComplete="off" placeholder="LAS" required />
+          <AirportInput value={destination} onChange={setDestination} placeholder="Barcelona or BCN" required ariaLabel="To airport" />
         </label>
         <label>
           <span>Month</span>

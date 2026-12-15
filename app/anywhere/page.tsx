@@ -7,6 +7,7 @@ import SiteFooter from '@/components/site-footer';
 import DestinationWeather from '@/components/destination-weather';
 import { CardThumb, PhotoCreditLine, PhotoStrip } from '@/components/photo-strip';
 import { getCityPhoto } from '@/lib/city-photos';
+import AirportInput from '@/components/airport-input';
 import '../design-polish.css';
 
 const REGIONS = [
@@ -96,13 +97,7 @@ export default function AnywherePage() {
         <form onSubmit={submit} className="anywhere-form">
           <label>
             <span>Home airport</span>
-            <input
-              value={origin}
-              onChange={(event) => setOrigin(event.target.value.toUpperCase())}
-              maxLength={3}
-              autoComplete="off"
-              required
-            />
+<AirportInput value={origin} onChange={setOrigin} placeholder="Kansas City or MCI" required ariaLabel="Home airport" />
           </label>
           <label>
             <span>Region</span>

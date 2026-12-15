@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import AirportInput from '@/components/airport-input';
 import JsonLd from '@/components/json-ld';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import {
@@ -72,8 +73,8 @@ export default async function GoodPriceCheckerPage({
 
   let error = '';
   if (submitted) {
-    if (!origin) error = 'Enter the origin as a 3-letter airport code, like MCI.';
-    else if (!destination) error = 'Enter the destination as a 3-letter airport code, like LAS.';
+    if (!origin) error = 'Pick the origin airport, like Kansas City (MCI).';
+    else if (!destination) error = 'Pick the destination airport, like Las Vegas (LAS).';
     else if (origin === destination) error = 'Origin and destination are the same airport — pick two different codes.';
     else if (price === null) error = 'Enter the price you found as a dollar amount, like 189.';
   }
@@ -109,12 +110,12 @@ export default async function GoodPriceCheckerPage({
           <PhotoStrip codes={[destination ?? '', 'LAS', 'MIA', 'DEN', 'JFK']} hrefFor={(code) => `/destinations/${code}`} />
           <form className="gp-form" action="/good-price-checker" method="get">
             <label>
-              <span>From (airport code)</span>
-              <input name="origin" defaultValue={rawOrigin.toUpperCase()} placeholder="MCI" maxLength={3} autoComplete="off" />
+              <span>From</span>
+              <AirportInput name="origin" value={rawOrigin.toUpperCase()} placeholder="Kansas City or MCI" ariaLabel="From airport" />
             </label>
             <label>
-              <span>To (airport code)</span>
-              <input name="destination" defaultValue={rawDestination.toUpperCase()} placeholder="LAS" maxLength={3} autoComplete="off" />
+              <span>To</span>
+              <AirportInput name="destination" value={rawDestination.toUpperCase()} placeholder="Las Vegas or LAS" ariaLabel="To airport" />
             </label>
             <label>
               <span>Price you found (round trip, $)</span>
