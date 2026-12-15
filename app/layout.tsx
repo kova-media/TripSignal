@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
 import './brand.css';
@@ -30,7 +31,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
     ? new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
     : undefined;
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: 'TripSignal | Flight Price Alerts & Fare Monitoring', template: '%s | TripSignal' },
   description: 'TripSignal monitors flight fares and alerts you when prices match your target. Set route, dates, cabin and price once; we keep checking.',
@@ -43,6 +44,25 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg', shortcut: '/favicon.svg', apple: '/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: 'TripSignal', statusBarStyle: 'black-translucent' },
 };
+
+// Admin pages must carry ONLY the admin manifest in the initial HTML.
+// Nested admin-layout metadata loses to the root manifest, and iOS reads
+// start_url from that first manifest, so decide here by pathname
+// (x-pathname set in middleware.ts).
+export async function generateMetadata(): Promise<Metadata> {
+  const pathname = (await headers()).get('x-pathname') ?? '';
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return {
+      ...baseMetadata,
+      applicationName: 'TripSignal Admin',
+      manifest: '/admin-manifest-v3.webmanifest',
+      icons: { icon: '/admin-icon-192.png', shortcut: '/admin-icon-192.png', apple: '/admin-apple-touch-icon.png' },
+      appleWebApp: { capable: true, title: 'TripSignal Admin', statusBarStyle: 'black-translucent' },
+      robots: { index: false, follow: false },
+    };
+  }
+  return baseMetadata;
+}
 
 const structuredData = {
   '@context': 'https://schema.org',
