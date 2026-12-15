@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import Brand from '@/components/brand';
+import AuthBack from '@/components/auth-back';
 import SiteFooter from '@/components/site-footer';
 
 export default function ResetPage() {
@@ -33,7 +34,7 @@ export default function ResetPage() {
   return (
     <main className="auth-page">
       <header className="nav shell">
-        <a className="brand-link" href="/" aria-label="TripSignal home"><Brand /></a>
+        <AuthBack /><a className="brand-link" href="/" aria-label="TripSignal home"><Brand /></a>
       </header>
 
       <section className="auth-card shell">

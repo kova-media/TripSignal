@@ -30,6 +30,7 @@ export default function PrivacyPage() {
             <li>Alert and service history, such as when a watch was checked and when a qualifying signal was sent.</li>
             <li>Subscription and billing information needed to manage paid access. Payment card details are handled by the payment provider rather than stored directly by TripSignal.</li>
             <li>Technical information needed to operate and secure the service, such as session information and limited request or device information.</li>
+            <li>Approximate location (city, region and country) derived from your IP address, stored when you sign up, sign in or create a watch, for operations and analytics. TripSignal does not store precise GPS location; the optional "Use my location" airport finder runs in your browser and your coordinates are not sent to or stored by TripSignal.</li>
           </ul>
 
           <h2>2. How we use information</h2>

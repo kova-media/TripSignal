@@ -222,3 +222,13 @@
 @media (prefers-reduced-motion: reduce){
   .egg-flyby,.egg-confetti,.egg-barrel-roll,.egg-paper-plane{animation:none !important}
 }
+.discovery-locate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 16px}
+.discovery-locate-button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--accent,#3f86ff);cursor:pointer;font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:6px 14px}
+.discovery-locate-button:disabled{opacity:.6;cursor:wait}
+.discovery-locate-choices{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.discovery-locate-choices button{background:var(--surface,transparent);border:1px solid var(--line);border-radius:999px;color:inherit;cursor:pointer;font:inherit;font-size:12px;min-height:32px;padding:4px 10px}
+.discovery-locate-choices button.active{border-color:var(--accent,#3f86ff);color:var(--accent,#3f86ff);font-weight:700}
+.discovery-locate-error{color:var(--muted);font-size:12px}
+.auth-page>.nav{display:flex;align-items:center;gap:14px}
+.auth-back{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink);cursor:pointer;font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 16px 8px 12px}
+.auth-back:active{opacity:.7}

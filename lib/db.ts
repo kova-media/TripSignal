@@ -55,6 +55,13 @@ export async function ensureSchema() {
       alter table users add column if not exists phone text;
       alter table users add column if not exists sms_opt_in boolean not null default false;
       alter table users add column if not exists pending_referral_code text;
+      alter table users add column if not exists signup_city text;
+      alter table users add column if not exists signup_region text;
+      alter table users add column if not exists signup_country text;
+      alter table users add column if not exists last_city text;
+      alter table users add column if not exists last_region text;
+      alter table users add column if not exists last_country text;
+      alter table users add column if not exists last_seen_at timestamptz;
       create unique index if not exists users_referral_code_idx on users (referral_code) where referral_code is not null;
 
       update users

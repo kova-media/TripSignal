@@ -5,6 +5,7 @@ import { runAlertSearch, summarizeAlert } from '@/lib/alerts';
 import { sendAlertCreatedEmail, sendMagicLinkEmail } from '@/lib/email';
 import { REGION_NAMES } from '@/lib/flights/provider';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { recordUserLocation } from '@/lib/location';
 
 // The first fare check runs after the response (see below) and a region
 // search can take minutes, so give this route the full Hobby window.
@@ -149,6 +150,7 @@ export async function POST(request: Request) {
       throw error;
     } finally { client.release(); }
 
+    if (!isAnonymous && userId) await recordUserLocation(userId);
     if (isAnonymous) {
       return NextResponse.json({ alertId, active: false, pendingVerification: true, accountCreated: true, signInEmailSent, offers: [], confirmationSent: false });
     }

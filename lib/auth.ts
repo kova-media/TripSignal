@@ -2,6 +2,7 @@ import { createHash, randomBytes, scrypt as nodeScrypt, timingSafeEqual } from '
 import { promisify } from 'node:util';
 import { cookies } from 'next/headers';
 import { getDb, ensureSchema } from '@/lib/db';
+import { recordUserLocation } from '@/lib/location';
 
 const scrypt = promisify(nodeScrypt);
 const SESSION_COOKIE = 'tripsignal_session';
@@ -101,6 +102,7 @@ export async function signIn(email: string, password: string) {
   );
   const user = result.rows[0];
   if (!user?.password_hash || !(await verifyPassword(password, user.password_hash))) return null;
+  await recordUserLocation(user.id);
   return createSession(user.id, user.email);
 }
 
@@ -119,6 +121,9 @@ export async function createMagicLink(email: string, name?: string): Promise<Mag
   );
   const userId = userResult.rows[0]?.id;
   if (!userId) throw new Error('Could not create account.');
+  // Capture coarse signup location only for a brand-new account;
+  // requesting a link for an existing email must not move their record.
+  if (isNewUser) await recordUserLocation(userId, { signup: true });
 
   // Only sweep expired tokens. A fresh link must NOT invalidate tokens
   // issued earlier — the user may have several live links (e.g. requested
@@ -156,6 +161,7 @@ export async function consumeMagicLink(token: string) {
   if (!row) return null;
 
   await db.query('delete from auth_tokens where token_hash = $1', [tokenHash]);
+  await recordUserLocation(row.user_id, { signup: true });
   const user = await createSession(row.user_id, row.email);
   return { ...user, hasPassword: Boolean(row.password_hash) };
 }

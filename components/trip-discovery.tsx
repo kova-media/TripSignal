@@ -151,6 +151,38 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
   const [tripLength, setTripLength] = useState('1–3 weeks');
   const [dateRange, setDateRange] = useState('Next 9 months');
   const [frequency, setFrequency] = useState<Frequency>('Monthly');
+  const [nearby, setNearby] = useState<Array<{ code: string; city: string; miles: number; lat: number; lon: number }>>([]);
+  const [locating, setLocating] = useState(false);
+  const [locateError, setLocateError] = useState('');
+
+  // Nearest airport, client-side only: coordinates from the browser
+  // geolocation prompt are compared against a bundled airport list in
+  // this tab and never sent anywhere.
+  function useMyLocation() {
+    setLocateError('');
+    if (!navigator.geolocation) { setLocateError('Location is not available in this browser.'); return; }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(async (position) => {
+      try {
+        const { NEAREST_AIRPORTS } = await import('@/lib/nearest-airports');
+        const { latitude, longitude } = position.coords;
+        const rad = (deg: number) => (deg * Math.PI) / 180;
+        const scored = NEAREST_AIRPORTS.map(([code, city, lat, lon]) => {
+          const dLat = rad(lat - latitude); const dLon = rad(lon - longitude);
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(latitude)) * Math.cos(rad(lat)) * Math.sin(dLon / 2) ** 2;
+          return { code, city, lat, lon, miles: 3959 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) };
+        }).sort((a, b) => a.miles - b.miles).slice(0, 3);
+        setNearby(scored);
+        const best = scored[0];
+        if (best) {
+          setOrigin(best.code);
+          setOriginSearch(`${best.city} (${best.code})`);
+          setOriginCoordinate([best.lon, best.lat]);
+        }
+      } catch { setLocateError('Could not work out your nearest airport.'); }
+      finally { setLocating(false); }
+    }, () => { setLocating(false); setLocateError('Location permission denied. Search for your airport instead.'); }, { timeout: 10000, maximumAge: 600000 });
+  }
   const [email, setEmail] = useState('');
 
   useEffect(() => {
@@ -263,6 +295,11 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
       <div className="discovery-layout">
         <div className="discovery-controls">
           <AirportSearch label="From" value={originSearch} code={origin} onSelect={(airport) => { setOrigin(airport.iata_code); setOriginSearch(`${airport.municipality || airport.name} (${airport.iata_code})`); setOriginCoordinate(airport.latitude != null && airport.longitude != null ? [airport.longitude, airport.latitude] : undefined); }} placeholder="Search city or airport" />
+          <div className="discovery-locate">
+            <button type="button" className="discovery-locate-button" onClick={useMyLocation} disabled={locating}>{locating ? 'Finding your airport…' : '◎ Use my location'}</button>
+            {nearby.length > 1 && <span className="discovery-locate-choices">Nearby: {nearby.map((item) => <button type="button" key={item.code} className={origin === item.code ? 'active' : ''} onClick={() => { setOrigin(item.code); setOriginSearch(`${item.city} (${item.code})`); setOriginCoordinate([item.lon, item.lat]); }}>{item.code} · {Math.round(item.miles)} mi</button>)}</span>}
+            {locateError && <small className="discovery-locate-error">{locateError}</small>}
+          </div>
           <div className="discovery-field"><label>Where</label><div className="discovery-options"><button type="button" className={destinationMode === 'region' ? 'active' : ''} onClick={() => setDestinationMode('region')}>Region</button><button type="button" className={destinationMode === 'airport' ? 'active' : ''} onClick={() => setDestinationMode('airport')}>Specific airport</button></div></div>
           {!hideDestinationSearch && (destinationMode === 'region' ? <div className="discovery-field"><label htmlFor="discovery-region">Region</label><select id="discovery-region" value={region} onChange={(event) => setRegion(event.target.value)}>{regions.map((item) => <option key={item} value={item}>{item}</option>)}</select></div> : <AirportSearch label="To" value={destinationSearch} code={destinationAirport} onSelect={(airport) => { setDestinationAirport(airport.iata_code); setDestinationSearch(`${airport.municipality || airport.name} (${airport.iata_code})`); setDestinationCoordinate(airport.latitude != null && airport.longitude != null ? [airport.longitude, airport.latitude] : undefined); }} placeholder="Search city or airport" />)}
           <div className="discovery-field"><label htmlFor="discovery-budget">Budget</label><div className="input-prefix"><b>$</b><input id="discovery-budget" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value.replace(/[^0-9]/g, ''))} /></div></div>
