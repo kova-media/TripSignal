@@ -346,6 +346,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     {
+      url: `${base}/install`,
+      lastModified: CONTENT_LASTMOD,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
       url: `${base}/embed`,
       lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',

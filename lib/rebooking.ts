@@ -3,6 +3,7 @@ import type { CabinClass, FlightSearchCriteria } from './flights/types';
 import { getFlightProvider } from './flights/provider';
 import { getDb } from './db';
 import { sendRebookingDropEmail } from './email';
+import { sendPushToUser } from './push';
 
 // Rebooking watches: the user already bought a ticket and tells TripSignal
 // the route, dates, cabin and price paid. Once a day (piggybacked on the
@@ -188,6 +189,12 @@ export async function runRebookingChecks() {
             },
             cheapest.price,
           );
+          await sendPushToUser({ email: watch.email }, {
+            title: `${watch.origin} → ${watch.destination} dropped to $${Math.round(cheapest.price).toLocaleString()}`,
+            body: `You paid $${Math.round(watch.pricePaid).toLocaleString()}. Rebooking could save you money.`,
+            url: '/rebooking',
+            tag: `rebooking-${watch.id}`,
+          }).catch(() => 0);
           alertedPrice = cheapest.price;
           summary.emailed += 1;
         }

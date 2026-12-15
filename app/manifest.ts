@@ -4,18 +4,19 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'TripSignal',
     short_name: 'TripSignal',
-    description: 'Travel intelligence, on your terms.',
+    description: 'Stop checking flight prices — get alerted when a fare drops under your target.',
+    id: '/',
     start_url: '/',
+    scope: '/',
     display: 'standalone',
-    background_color: '#0E1112',
-    theme_color: '#0E1112',
+    orientation: 'portrait',
+    background_color: '#0B0F14',
+    theme_color: '#0B0F14',
+    categories: ['travel'],
     icons: [
-      {
-        src: '/tripsignal-icon-blue.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
-        purpose: 'any',
-      },
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
 }

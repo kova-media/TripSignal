@@ -1,0 +1,31 @@
+/* Install banner (Dec 15, 2026) */
+.install-app {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 14px 16px;
+  border: 1px solid var(--border, rgba(127, 140, 160, 0.35));
+  border-radius: 16px;
+  background: var(--surface, rgba(127, 140, 160, 0.08));
+}
+.install-app img { border-radius: 12px; flex: none; }
+.install-app-copy { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.install-app-copy span { opacity: 0.8; font-size: 0.92rem; }
+.install-app-button { flex: none; }
+.install-app-dismiss {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px;
+  opacity: 0.7;
+}
+.install-app-note { opacity: 0.85; }
+@media (max-width: 560px) {
+  .install-app { margin: 16px; }
+}

@@ -23,6 +23,7 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
       { href: '/weekend-getaways', label: 'Weekend getaways' },
       { href: '/anywhere', label: 'Anywhere' },
       { href: '/pricing', label: 'Pricing' },
+      { href: '/install', label: 'Install the app' },
     ],
   },
   {

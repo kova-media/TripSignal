@@ -261,6 +261,20 @@ export async function ensureSchema() {
         deleted_at timestamptz
       );
 
+      create table if not exists push_subscriptions (
+        id uuid primary key default gen_random_uuid(),
+        endpoint text not null unique,
+        p256dh text not null,
+        auth text not null,
+        user_id uuid references users(id) on delete cascade,
+        email text,
+        user_agent text,
+        created_at timestamptz not null default now()
+      );
+
+      create index if not exists push_subscriptions_user_idx on push_subscriptions (user_id);
+      create index if not exists push_subscriptions_email_idx on push_subscriptions (lower(email));
+
       create index if not exists rebooking_watches_due_idx on rebooking_watches (active, departure_date);
       create index if not exists rebooking_watches_user_idx on rebooking_watches (user_id, created_at desc);
     `).then(() => undefined);

@@ -18,6 +18,8 @@ import './design-system.css';
 import './layout-width.css';
 import './footer.css';
 import './photos.css';
+import './pwa.css';
+import PwaRegister from '@/components/pwa-register';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
@@ -35,7 +37,8 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: 'TripSignal', title: 'TripSignal | Flight Price Alerts & Fare Monitoring', description: 'Set your route, dates and target price. TripSignal keeps watching flight fares and alerts you when a fare matches.', locale: 'en_US', url: siteUrl?.toString(), images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'TripSignal — flight price alerts and fare monitoring' }] },
   twitter: { card: 'summary_large_image', title: 'TripSignal | Flight Price Alerts & Fare Monitoring', description: 'Track flight prices and get alerted when fares match your criteria.', images: ['/og-image.png'] },
   manifest: '/manifest.webmanifest', themeColor: '#0B0F14',
-  icons: { icon: '/favicon.svg', shortcut: '/favicon.svg', apple: '/tripsignal-icon-blue.svg' },
+  icons: { icon: '/favicon.svg', shortcut: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  appleWebApp: { capable: true, title: 'TripSignal', statusBarStyle: 'black-translucent' },
 };
 
 const structuredData = {
@@ -80,7 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: driveScript }}
         />
       </head>
-      <body><script dangerouslySetInnerHTML={{ __html: themeScript }} />{children}<Analytics /></body>
+      <body><script dangerouslySetInnerHTML={{ __html: themeScript }} />{children}<Analytics /><PwaRegister /></body>
     </html>
   );
 }

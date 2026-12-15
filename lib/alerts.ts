@@ -4,6 +4,7 @@ import { getFlightProvider } from './flights/provider';
 import { getDb } from './db';
 import { sendFareSignalEmail, sendMonthlyDigestEmail } from './email';
 import { isSmsConfigured, sendSmsAlert } from './sms';
+import { sendPushToUser } from './push';
 
 // Returns true when there was nothing to send or the SMS went out, false
 // when the Twilio send failed (so the caller can flag it for retry).
@@ -120,6 +121,16 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     const ids = qualifying.map((offer) => offer.id); const existing = await db.query<{ offer_id: string }>('select offer_id from signals where alert_id = $1 and offer_id = any($2::text[])', [alertId, ids]); const sentIds = new Set(existing.rows.map((row) => row.offer_id)); const newOffers = qualifying.filter((offer) => !sentIds.has(offer.id));
     if (newOffers.length === 0) { await markChecked(qualifying.length, false); return { offers: qualifying, emailed: false }; }
     await sendFareSignalEmail(email, newOffers, criteria as Parameters<typeof sendFareSignalEmail>[2]);
+    const cheapestOffer = newOffers[0];
+    if (cheapestOffer) {
+      const routePath = criteria.destinationMode === 'airport' ? `/routes/${criteria.origin}/${criteria.destination.toUpperCase()}` : '/deals';
+      await sendPushToUser({ email }, {
+        title: `$${Math.round(cheapestOffer.price).toLocaleString()} ${cheapestOffer.origin} → ${cheapestOffer.destination}`,
+        body: 'Under your target. Tap to see the fare.',
+        url: routePath,
+        tag: `fare-${alertId}`,
+      }).catch(() => 0);
+    }
     const smsFailed = !(await sendSmsSignal(alertId, newOffers[0]));
     for (const offer of newOffers) await db.query('insert into signals (alert_id, offer_id, offer, sms_failed) values ($1, $2, $3::jsonb, $4) on conflict (alert_id, offer_id) do nothing', [alertId, offer.id, JSON.stringify(offer), smsFailed]);
     await markChecked(newOffers.length, true);

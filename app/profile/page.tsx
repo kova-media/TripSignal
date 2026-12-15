@@ -6,6 +6,8 @@ import AlertActions from '../account/alert-actions';
 import BillingButton from '../account/billing-button';
 import ReferralPanel from '@/components/referral-panel';
 import SmsSettings from '@/components/sms-settings';
+import PushSettings from '@/components/push-settings';
+import InstallApp from '@/components/install-app';
 import TestAlertButton from '@/components/test-alert-button';
 import RebookingActions from './rebooking-actions';
 import { getCurrentUser } from '@/lib/auth';
@@ -103,6 +105,8 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
       <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Appearance</p><h2 className={styles.sectionTitle}>Choose your view</h2></div></div><div className={styles.appearanceRow}><div><h3 className={styles.billingTitle}>Daylight or Redeye</h3><p className={styles.billingText}>Choose the appearance used across TripSignal.</p></div><ThemeToggle /></div></section>
 
       <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Referrals</p><h2 className={styles.sectionTitle}>Invite friends, earn watches</h2></div></div><ReferralPanel /></section>
+
+      <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Notifications</p><h2 className={styles.sectionTitle}>Push alerts on this device</h2></div></div><PushSettings /><InstallApp /></section>
 
       {isSmsConfigured() ? <section className={styles.section}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Notifications</p><h2 className={styles.sectionTitle}>Text me the signal</h2></div></div><SmsSettings initialPhone={phone?.phone ?? null} initialOptIn={phone?.sms_opt_in ?? false} /></section> : null}
 
