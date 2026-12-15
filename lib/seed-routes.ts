@@ -1,5 +1,7 @@
 import type { FlightSearchCriteria } from './flights/types';
 import { getFlightProvider } from './flights/provider';
+import { cachedSeedFare } from './flights/travelpayouts';
+import type { FlightOffer } from './flights/types';
 import { getDb } from './db';
 
 // Seed routes — the public Deals page's fare drops come from these, not
@@ -132,10 +134,21 @@ export async function runSeedChecks(): Promise<SeedCheckSummary> {
         departureEnd,
         passengers: 1,
       };
-      const offers = await provider.search(criteria);
-      const lowest = offers
-        .filter((offer) => Number.isFinite(offer.price) && offer.price > 0)
-        .sort((a, b) => a.price - b.price)[0];
+      let lowest: FlightOffer | undefined;
+      try {
+        const offers = await provider.search(criteria);
+        lowest = offers
+          .filter((offer) => Number.isFinite(offer.price) && offer.price > 0)
+          .sort((a, b) => a.price - b.price)[0];
+      } catch (error) {
+        console.warn(`TripSignal seed search failed for ${route.origin}-${route.destination}, trying cached fare:`, error instanceof Error ? error.message : error);
+      }
+      // Travelpayouts cached prices (Dec 15, 2026): seed baselines only,
+      // never alerts. Inert until TRAVELPAYOUTS_API_TOKEN is set; the
+      // offer's source labels it cached wherever it surfaces.
+      if (!lowest) {
+        lowest = (await cachedSeedFare(route.origin, route.destination, today.slice(0, 7))) ?? undefined;
+      }
       if (!lowest) {
         summary.errors += 1;
         summary.failures.push(`${route.origin}-${route.destination}: no fares returned`);

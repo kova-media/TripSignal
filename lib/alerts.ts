@@ -1,6 +1,8 @@
 import type { PoolClient } from 'pg';
 import type { FlightOffer, FlightSearchCriteria } from './flights/types';
 import { getFlightProvider } from './flights/provider';
+import { getChainedFlightProvider } from './flights/fallback';
+import { recentFallbackDiagnostics, summarizeFallbackDiagnostics } from './flights/fallback-shared';
 import { recentScrapingAntDiagnostics, summarizeScrapingAntDiagnostics } from './flights/scrapingant';
 import { getDb } from './db';
 import { sendFareSignalEmail, sendMonthlyDigestEmail } from './email';
@@ -100,7 +102,7 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
   };
   const runStartedAt = Date.now();
   try {
-    const provider = getFlightProvider();
+    const provider = getChainedFlightProvider();
     // Nov 14, 2026 (free mitigation for Google rate-limiting): an airport
     // alert used to sample 4 departure dates across its window (salts 0-3),
     // 3 return dates each — 12 requests per alert. Then earliest+latest
@@ -143,7 +145,8 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     // verification / captcha / no-flight-data per exit pool) so the admin
     // health page shows what actually happened (Dec 15, 2026).
     const attempts = summarizeScrapingAntDiagnostics(recentScrapingAntDiagnostics(runStartedAt));
-    const detail = attempts ? `${message} [scrapingant: ${attempts}]` : message;
+    const fallbackAttempts = summarizeFallbackDiagnostics(recentFallbackDiagnostics(runStartedAt));
+    const detail = `${message}${attempts ? ` [scrapingant: ${attempts}]` : ''}${fallbackAttempts ? ` [fallback: ${fallbackAttempts}]` : ''}`;
     if (runId) await db.query('update alert_runs set status = $1, finished_at = now(), error_message = $2 where id = $3', ['error', detail.slice(0, 2000), runId]).catch(() => undefined); throw error; }
 }
 export async function runDueAlerts() { const db = getDb();

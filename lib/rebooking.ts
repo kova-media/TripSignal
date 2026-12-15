@@ -1,6 +1,6 @@
 import type { PoolClient } from 'pg';
 import type { CabinClass, FlightSearchCriteria } from './flights/types';
-import { getFlightProvider } from './flights/provider';
+import { getChainedFlightProvider } from './flights/fallback';
 import { getDb } from './db';
 import { sendRebookingDropEmail } from './email';
 import { sendPushToUser } from './push';
@@ -125,7 +125,7 @@ export async function runRebookingChecks() {
      order by last_checked_at asc nulls first, created_at asc`,
   );
 
-  const provider = getFlightProvider();
+  const provider = getChainedFlightProvider();
   // Soft time budget: this runs after runDueAlerts inside the same cron
   // function (300s Hobby limit, alerts budget ~200s). Stop starting new
   // watches after ~60s; skipped watches stay due for tomorrow.

@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { createQuery, getFlights, Passengers } from 'fast-flights-ts';
 import { requireAdmin, isAdminError } from '@/lib/admin';
 import { ScrapingAntIntegration, recentScrapingAntDiagnostics } from '@/lib/flights/scrapingant';
+import { fallbackUsage } from '@/lib/flights/fallback-shared';
+import { travelpayoutsConfigured } from '@/lib/flights/travelpayouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -62,6 +64,11 @@ export async function GET() {
     const report: Record<string, unknown> = {
       route: `MCI-LAS ${departure} to ${ret}`,
       scrapingAntKeySet: Boolean(apiKey),
+      // Free-fallback layer (Dec 15, 2026): configured flags and this
+      // month's usage vs cap. No live fallback call here — the
+      // diagnostic must not burn free quota.
+      fallbacks: await fallbackUsage(),
+      travelpayoutsCachedConfigured: travelpayoutsConfigured(),
     };
     if (apiKey) {
       report.datacenter = await rawScrapingAnt(apiKey, url, { browser: 'false' });

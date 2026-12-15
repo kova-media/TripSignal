@@ -4,6 +4,8 @@ import SiteHeader from '@/components/site-header';
 import RunButton from './run-button';
 import { getDb, ensureSchema } from '@/lib/db';
 import { requireAdmin, isAdminError, isProUser } from '@/lib/admin';
+import { fallbackUsage } from '@/lib/flights/fallback-shared';
+import { travelpayoutsConfigured } from '@/lib/flights/travelpayouts';
 import styles from '../admin.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -33,6 +35,26 @@ export default async function AdminHealthPage() {
     for (const [name, configured, purpose] of envChecks) {
       checks.push({ name, status: configured ? 'ok' : 'error', detail: configured ? `${purpose} configured.` : `${purpose} is not configured.` });
     }
+
+    // Free-fallback search layer (Dec 15, 2026): SerpApi then HasData
+    // rescue alert searches when the scraper is blocked. Unconfigured
+    // is a warning, not an error — keys are pending support unblocks.
+    for (const usage of await fallbackUsage().catch(() => [])) {
+      checks.push({
+        name: usage.provider === 'serpapi' ? 'SerpApi fallback' : 'HasData fallback',
+        status: usage.configured ? 'ok' : 'warning',
+        detail: usage.configured
+          ? `Configured · ${usage.used} of ${usage.cap} free searches used in ${usage.month}.`
+          : `Not configured yet · cap ${usage.cap} free searches/month once the key is set.`,
+      });
+    }
+    checks.push({
+      name: 'Travelpayouts cached',
+      status: travelpayoutsConfigured() ? 'ok' : 'warning',
+      detail: travelpayoutsConfigured()
+        ? 'Configured · cached Aviasales prices back seed routes only, never alerts.'
+        : 'Not configured yet · seed routes have no cached-price backup until the token is set.',
+    });
 
     if (checks[0]?.status === 'ok') {
       const [runs, due, stuck, signals, users, alerts] = await Promise.all([
