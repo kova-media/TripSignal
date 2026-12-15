@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import AdminAppChrome from './admin-app-chrome';
 
+// Admin must render per-request so root generateMetadata sees x-pathname
+// and emits the admin manifest; a prerendered admin page bakes in the
+// root manifest and iOS captures start_url "/".
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: { absolute: 'TripSignal Admin' },
   applicationName: 'TripSignal Admin',
