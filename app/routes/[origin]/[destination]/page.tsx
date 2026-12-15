@@ -45,31 +45,51 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const fromName = from?.municipality ?? o;
   const toName = to?.municipality ?? d;
   let latest: number | null = null;
+  let latestSeen: string | null = null;
   let observations90d = 0;
+  let count30d = 0;
+  let low30d: number | null = null;
+  let avg30d: number | null = null;
   try {
     const stats = await getRouteStats(o, d);
     latest = stats.latest?.price ?? null;
+    latestSeen = stats.latest ? seenDate(stats.latest.observedAt) : null;
     observations90d = stats.history.length;
+    count30d = stats.count30d;
+    low30d = stats.low30d;
+    avg30d = stats.avg30d;
   } catch {
     latest = null;
     observations90d = 0;
   }
-  // Latest fare is already loaded above, so the title can carry it at
-  // no extra database cost; long city names fall back to airport codes
-  // so the title stays within search-result length.
-  const fareTitle = latest ? `Cheap flights ${o} → ${d} from ${priceLabel(latest)}` : null;
-  const cityTitle = `${fromName} to ${toName} flights (${o}→${d})`;
+  // CTR template (Dec 15, 2026): fare first, then the two hooks this
+  // page can actually deliver, price history and a drop alert. City
+  // names when they fit, airport codes when they do not, so the title
+  // stays within search-result length with the brand suffix added.
+  const cityFareTitle = latest ? `${fromName} to ${toName} flights from ${priceLabel(latest)}` : null;
+  const codeFareTitle = latest ? `Cheap flights ${o} to ${d} from ${priceLabel(latest)}: price history` : null;
+  const fareTitle = cityFareTitle && cityFareTitle.length <= 47 ? cityFareTitle : codeFareTitle;
+  const cityTitle = `${fromName} to ${toName} flights (${o} to ${d})`;
+  // Meta description carries the observed low and average where the
+  // checks exist, plus the alert hook. Thin routes say how many
+  // checks the numbers rest on instead of implying a deep history.
+  let description: string;
+  if (latest && low30d !== null && avg30d !== null && count30d >= 3) {
+    description = `${fromName} to ${toName} latest fare ${priceLabel(latest)}${latestSeen ? ` (seen ${latestSeen})` : ''}. 30-day low ${priceLabel(low30d)}, average ${priceLabel(avg30d)} across ${count30d} checks. See the price history and get alerted on a drop.`;
+  } else if (latest) {
+    description = `${fromName} to ${toName} latest fare ${priceLabel(latest)}${latestSeen ? ` (seen ${latestSeen})` : ''}, from ${count30d} check${count30d === 1 ? '' : 's'} in 30 days. See the price history so far and get alerted when it drops.`;
+  } else {
+    description = `Flight price history for ${fromName} to ${toName}: latest fare, 30-day low and average from fares TripSignal checked. Set an alert and get emailed on a drop.`;
+  }
   return pageMetadata({
     // Thin history stays out of the index until the route has real data
     // behind it; the page itself keeps working for people either way.
     robots: observations90d >= ROUTE_INDEX_MIN_OBSERVATIONS_90D
       ? undefined
       : { index: false, follow: true },
-    title: fareTitle ?? (cityTitle.length <= 47 ? cityTitle : `Cheap flights ${o} → ${d}`),
+    title: fareTitle ?? (cityTitle.length <= 47 ? cityTitle : `Cheap flights ${o} to ${d}: price history`),
     path: `/routes/${o}/${d}`,
-    description: latest
-      ? `Latest fare ${fromName} to ${toName} is ${priceLabel(latest)} — see the 30-day low, average and full price history, all from fares TripSignal actually checked.`
-      : `Flight price history for ${fromName} to ${toName}: latest fare, 30-day low and average, from fares TripSignal actually checked.`,
+    description,
   });
 }
 
