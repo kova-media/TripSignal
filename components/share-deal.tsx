@@ -1,7 +1,27 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { PlaneMark } from './easter-eggs';
+
+// Origami paper plane, nose pointing right. Folded-paper facets with
+// shaded undersides and fold lines — deliberately not the brand mark.
+function PaperPlane({ size = 104 }: { size?: number }) {
+  return (
+    <svg width={size} height={size * 0.75} viewBox="0 0 120 90" fill="none" aria-hidden="true">
+      {/* top wing */}
+      <polygon points="116,8 4,46 50,56" fill="#ffffff" />
+      {/* inner fold */}
+      <polygon points="116,8 50,56 62,62" fill="#cfe2ff" />
+      {/* lower wing */}
+      <polygon points="116,8 62,62 42,86" fill="#9db9e8" />
+      {/* keel */}
+      <polygon points="50,56 62,62 42,86" fill="#6f93cf" />
+      {/* fold lines */}
+      <path d="M116 8 50 56M116 8 62 62M50 56 42 86M4 46 50 56" stroke="rgba(30,60,110,.4)" strokeWidth="1.6" strokeLinejoin="round" />
+      {/* outline */}
+      <path d="M116 8 4 46 50 56 42 86 62 62Z" stroke="rgba(30,60,110,.55)" strokeWidth="2" strokeLinejoin="round" fill="none" />
+    </svg>
+  );
+}
 
 // Share a deal card. Uses the native share sheet where the browser has
 // one (phones), otherwise copies the deal text + link to the clipboard.
@@ -17,7 +37,7 @@ export default function ShareDeal({ text }: { text: string }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const r = btnRef.current?.getBoundingClientRect();
     setFlight({ x: r ? r.left : window.innerWidth / 2, y: r ? r.top : window.innerHeight / 2, key: Date.now() });
-    window.setTimeout(() => setFlight(null), 1600);
+    window.setTimeout(() => setFlight(null), 2050);
   }
 
   async function share() {
@@ -53,9 +73,8 @@ export default function ShareDeal({ text }: { text: string }) {
           style={{ left: `${flight.x}px`, top: `${flight.y - 60}px` }}
           aria-hidden="true"
         >
-          <span style={{ display: 'block', transform: 'rotate(90deg)' }}>
-            <PlaneMark size={110} />
-          </span>
+          <span className="egg-paper-trail" aria-hidden="true" />
+          <PaperPlane size={104} />
         </span>
       )}
     </>

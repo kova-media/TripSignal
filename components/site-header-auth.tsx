@@ -1,20 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import SiteHeader from '@/components/site-header';
 
+// SiteHeader now resolves session/plan itself; this wrapper remains only
+// so existing imports keep working.
 export default function SiteHeaderAuth() {
-  const [authenticated, setAuthenticated] = useState(false);
-  const [pro, setPro] = useState(false);
-
-  useEffect(() => {
-    fetch('/api/auth/me', { cache: 'no-store' })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (data && data.authenticated) { setAuthenticated(true); setPro(Boolean(data.isPro)); }
-      })
-      .catch(() => {});
-  }, []);
-
-  return <SiteHeader authenticated={authenticated} pro={pro} />;
+  return <SiteHeader />;
 }
