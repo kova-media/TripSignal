@@ -131,7 +131,7 @@ export async function runRebookingChecks() {
   // watches after ~60s; skipped watches stay due for tomorrow.
   const runStartedAt = Date.now();
   const RUN_BUDGET_MS = 60_000;
-  const interWatchGapMs = provider.name === 'flightpowers' ? 1000 : 5000;
+  const interWatchGapMs = () => provider.name === 'flightpowers' ? 1000 : 8000 + Math.random() * 7000;
   const client = await db.connect();
   try {
     for (let index = 0; index < result.rows.length; index += 1) {
@@ -220,7 +220,7 @@ export async function runRebookingChecks() {
         await unlockWatch(client, row.id);
       }
       if (index < result.rows.length - 1) {
-        await new Promise((resolve) => setTimeout(resolve, interWatchGapMs));
+        await new Promise((resolve) => setTimeout(resolve, interWatchGapMs()));
       }
     }
   } finally {

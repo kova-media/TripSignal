@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createQuery, getFlights, Passengers } from 'fast-flights-ts';
 import { requireAdmin, isAdminError } from '@/lib/admin';
-import { ScrapingAntIntegration } from '@/lib/flights/scrapingant';
+import { ScrapingAntIntegration, recentScrapingAntDiagnostics } from '@/lib/flights/scrapingant';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -91,9 +91,13 @@ export async function GET() {
         report.viaScrapingAnt = {
           offers: results.length,
           cheapest: results.length ? Math.min(...results.map((r) => r.price)) : null,
+          attempts: recentScrapingAntDiagnostics(Date.now() - 120000).at(-1)?.attempts ?? [],
         };
       } catch (error) {
-        report.viaScrapingAnt = { error: error instanceof Error ? error.message : String(error) };
+        report.viaScrapingAnt = {
+          error: error instanceof Error ? error.message : String(error),
+          attempts: recentScrapingAntDiagnostics(Date.now() - 120000).at(-1)?.attempts ?? [],
+        };
       }
     }
     try {

@@ -1,6 +1,7 @@
 import type { PoolClient } from 'pg';
 import type { FlightOffer, FlightSearchCriteria } from './flights/types';
 import { getFlightProvider } from './flights/provider';
+import { recentScrapingAntDiagnostics, summarizeScrapingAntDiagnostics } from './flights/scrapingant';
 import { getDb } from './db';
 import { sendFareSignalEmail, sendMonthlyDigestEmail } from './email';
 import { isSmsConfigured, sendSmsAlert } from './sms';
@@ -97,6 +98,7 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     await db.query('update alerts set last_checked_at = now() where id = $1', [alertId]);
     if (runId) await db.query('update alert_runs set status = $1, finished_at = now(), offers_found = $2, email_sent = $3 where id = $4', ['success', offersFound, emailSent, runId]);
   };
+  const runStartedAt = Date.now();
   try {
     const provider = getFlightProvider();
     // Nov 14, 2026 (free mitigation for Google rate-limiting): an airport
@@ -117,9 +119,9 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     const tripType = criteria.tripType === 'one-way' ? 'one-way' : 'round-trip';
     if (lowest) await db.query('insert into fare_observations (alert_id, price, offer, origin, destination_mode, destination, trip_type, cabin, departure_date, return_date, destination_airport) values ($1, $2, $3::jsonb, $4, $5, $6, $7, $8, $9, $10, $11)', [alertId, lowest.price, JSON.stringify(lowest), criteria.origin, criteria.destinationMode, criteria.destination.toUpperCase(), tripType, criteria.cabin, lowest.departureDate, tripType === 'one-way' ? null : lowest.returnDate, lowest.destination]);
     const qualifying = results.filter((offer) => offer.price < criteria.maxPrice).sort((a, b) => a.price - b.price).filter((offer, index, array) => index === array.findIndex((candidate) => candidate.id === offer.id)).slice(0, 10);
-    if (qualifying.length === 0) { await markChecked(0, false); return { offers: [], emailed: false }; }
+    if (qualifying.length === 0) { await markChecked(results.length, false); return { offers: [], emailed: false }; }
     const ids = qualifying.map((offer) => offer.id); const existing = await db.query<{ offer_id: string }>('select offer_id from signals where alert_id = $1 and offer_id = any($2::text[])', [alertId, ids]); const sentIds = new Set(existing.rows.map((row) => row.offer_id)); const newOffers = qualifying.filter((offer) => !sentIds.has(offer.id));
-    if (newOffers.length === 0) { await markChecked(qualifying.length, false); return { offers: qualifying, emailed: false }; }
+    if (newOffers.length === 0) { await markChecked(results.length, false); return { offers: qualifying, emailed: false }; }
     await sendFareSignalEmail(email, newOffers, criteria as Parameters<typeof sendFareSignalEmail>[2]);
     const cheapestOffer = newOffers[0];
     if (cheapestOffer) {
@@ -133,9 +135,16 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     }
     const smsFailed = !(await sendSmsSignal(alertId, newOffers[0]));
     for (const offer of newOffers) await db.query('insert into signals (alert_id, offer_id, offer, sms_failed) values ($1, $2, $3::jsonb, $4) on conflict (alert_id, offer_id) do nothing', [alertId, offer.id, JSON.stringify(offer), smsFailed]);
-    await markChecked(newOffers.length, true);
+    await markChecked(results.length, true);
     return { offers: newOffers, emailed: true };
-  } catch (error) { const message = error instanceof Error ? error.message : 'Alert search failed.'; if (runId) await db.query('update alert_runs set status = $1, finished_at = now(), error_message = $2 where id = $3', ['error', message.slice(0, 2000), runId]).catch(() => undefined); throw error; }
+  } catch (error) { const message = error instanceof Error ? error.message : 'Alert search failed.';
+    // The provider's generic "rate-limited" message hides the real cause.
+    // Attach the ScrapingAnt attempt outcomes from this run (consent /
+    // verification / captcha / no-flight-data per exit pool) so the admin
+    // health page shows what actually happened (Dec 15, 2026).
+    const attempts = summarizeScrapingAntDiagnostics(recentScrapingAntDiagnostics(runStartedAt));
+    const detail = attempts ? `${message} [scrapingant: ${attempts}]` : message;
+    if (runId) await db.query('update alert_runs set status = $1, finished_at = now(), error_message = $2 where id = $3', ['error', detail.slice(0, 2000), runId]).catch(() => undefined); throw error; }
 }
 export async function runDueAlerts() { const db = getDb();
   // Stale-run cleanup (Nov 19, 2026): a run killed mid-flight (function
@@ -156,7 +165,7 @@ export async function runDueAlerts() { const db = getDb();
   const RUN_BUDGET_MS = 200_000;
   // Gap between alerts: 5s for the scraper (Google rate-limits bursts),
   // 1s for FlightPowers (1,000 requests/hour allowance, fast calls).
-  const interAlertGapMs = getFlightProvider().name === 'flightpowers' ? 1000 : 5000;
-  try { for (let index = 0; index < result.rows.length; index += 1) { const alert = result.rows[index]!; if (index > 0 && Date.now() - runStartedAt > RUN_BUDGET_MS) { summary.skipped = result.rows.length - index; console.warn(`TripSignal alert worker stopped after ${Math.round((Date.now() - runStartedAt) / 1000)}s with ${summary.skipped} alert(s) still due; they will be checked next run.`); break; } if (!(await tryAlertLock(client, alert.id))) continue; summary.checked += 1; try { const run = await runAlertSearch(alert.id, alert.email, alert.criteria); summary.signals += run.offers.length; if (run.emailed) summary.emails += 1; } catch (error) { summary.errors += 1; if (error instanceof Error && error.message.toLowerCase().includes('rate-limit')) summary.rateLimitedErrors += 1; console.error(`TripSignal alert ${alert.id} failed:`, error); } finally { await unlockAlert(client, alert.id); } if (index < result.rows.length - 1) await new Promise((resolve) => setTimeout(resolve, interAlertGapMs)); } } finally { client.release(); } try { summary.digests = await runMonthlyDigests(); } catch (error) { summary.errors += 1; console.error('TripSignal monthly digest run failed:', error); } return summary; }
+  const interAlertGapMs = () => getFlightProvider().name === 'flightpowers' ? 1000 : 8000 + Math.random() * 7000;
+  try { for (let index = 0; index < result.rows.length; index += 1) { const alert = result.rows[index]!; if (index > 0 && Date.now() - runStartedAt > RUN_BUDGET_MS) { summary.skipped = result.rows.length - index; console.warn(`TripSignal alert worker stopped after ${Math.round((Date.now() - runStartedAt) / 1000)}s with ${summary.skipped} alert(s) still due; they will be checked next run.`); break; } if (!(await tryAlertLock(client, alert.id))) continue; summary.checked += 1; try { const run = await runAlertSearch(alert.id, alert.email, alert.criteria); summary.signals += run.offers.length; if (run.emailed) summary.emails += 1; } catch (error) { summary.errors += 1; if (error instanceof Error && error.message.toLowerCase().includes('rate-limit')) summary.rateLimitedErrors += 1; console.error(`TripSignal alert ${alert.id} failed:`, error); } finally { await unlockAlert(client, alert.id); } if (index < result.rows.length - 1) await new Promise((resolve) => setTimeout(resolve, interAlertGapMs())); } } finally { client.release(); } try { summary.digests = await runMonthlyDigests(); } catch (error) { summary.errors += 1; console.error('TripSignal monthly digest run failed:', error); } return summary; }
 
 export async function runMonthlyDigests() { const db = getDb(); const result = await db.query<{ id: string; email: string; criteria: AlertCriteria }>(`select id, email, criteria from alerts where active = true and pending_verification = false and deleted_at is null and created_at <= now() - interval '30 days' and last_checked_at is not null and (last_monthly_digest_at is null or last_monthly_digest_at <= now() - interval '30 days') order by created_at asc`); let sent = 0; const client = await db.connect(); try { for (const alert of result.rows) { if (!(await tryAlertLock(client, alert.id))) continue; try { const recentSignal = await db.query<{ id: string }>('select id from signals where alert_id = $1 and sent_at >= now() - interval \'30 days\' limit 1', [alert.id]); if (recentSignal.rows.length > 0) { await db.query('update alerts set last_monthly_digest_at = now() where id = $1', [alert.id]); continue; } const lowest = await db.query<{ price: string | null }>('select min(price) as price from fare_observations where alert_id = $1 and observed_at >= now() - interval \'30 days\'', [alert.id]); const lowestPrice = lowest.rows[0]?.price == null ? null : Number(lowest.rows[0].price); await sendMonthlyDigestEmail(alert.email, summarizeAlert(alert.criteria), lowestPrice, alert.criteria.maxPrice); await db.query('update alerts set last_monthly_digest_at = now() where id = $1', [alert.id]); sent += 1; } catch (error) { console.error(`TripSignal monthly digest for alert ${alert.id} failed:`, error); } finally { await unlockAlert(client, alert.id); } } } finally { client.release(); } return sent; }

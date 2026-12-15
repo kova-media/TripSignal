@@ -110,8 +110,9 @@ export async function runSeedChecks(): Promise<SeedCheckSummary> {
   ];
 
   for (const route of routes) {
-    // A 1s gap between routes, matching the alert worker's FlightPowers gap.
-    if (summary.checked > 0) await sleep(1000);
+    // Jittered 4-8s gap between routes (Dec 15, 2026): a 1s metronome
+    // burst is what draws Google's verification pages on shared exits.
+    if (summary.checked > 0) await sleep(4000 + Math.random() * 4000);
     summary.checked += 1;
     try {
       const criteria: FlightSearchCriteria = {
