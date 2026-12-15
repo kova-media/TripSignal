@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { US_STATE_PATHS } from '@/lib/us-map-paths';
 
 export type MapPin = {
   key: string; x: number; y: number; code: string; city: string;
@@ -7,46 +8,79 @@ export type MapPin = {
   observed: string; dates: string | null; watchHref: string | null; routeHref: string;
 };
 
-// Simplified US outline (lon/lat pairs), projected equirectangularly.
-const OUTLINE: [number, number][] = [
-  [-124.7,48.4],[-123,48.9],[-117,49],[-104,49],[-97.2,49],[-95.2,49.4],[-92,48.7],[-89.6,47.9],[-84.6,46.9],[-84.3,45.9],[-82.4,43.3],[-79,43.3],[-76.8,43.6],[-73.3,45],[-71.5,45],[-69,47.5],[-67,47],[-67,45.2],[-68.8,44.3],[-70.2,43.6],[-70.8,42.9],[-71.3,41.7],[-72,40.6],[-73.9,40.5],[-74,39.4],[-75.1,38.4],[-75.9,37.2],[-75.7,35.2],[-76.7,34.6],[-77.4,34],[-78.6,33.8],[-79.1,32.8],[-80.8,32.2],[-81.1,30.4],[-80.7,28.5],[-80,26.8],[-80.1,25.2],[-81.1,25.9],[-81.7,26.9],[-82.6,28],[-82.8,29.9],[-84,30.1],[-85.4,29.7],[-87.4,30.4],[-88.9,30.2],[-89.6,30.4],[-90.5,29.2],[-91.5,29.5],[-93.8,29.7],[-95.3,28.9],[-96.5,28.4],[-97.2,26.9],[-97.5,25.9],[-99.1,26.4],[-100.5,28.2],[-101.4,29.8],[-104.7,29.3],[-106.4,31.8],[-108.2,31.8],[-111,31.3],[-114.8,32.6],[-117.1,32.5],[-117.2,33.4],[-118.4,33.7],[-120.6,34.6],[-120.9,35.3],[-122.4,37],[-122.5,38.3],[-123.8,39.7],[-124.2,41],[-124.1,43.3],[-123.9,45.6],[-123.9,47],[-124.7,48.4],
-];
-export function project(lon: number, lat: number): [number, number] {
-  // CONUS frame; AK/HI/CUN clamped into inset corners by caller coords.
-  const x = ((lon + 125) / 58) * 1000;
-  const y = ((50 - lat) / 26) * 560;
-  return [Math.max(14, Math.min(986, x)), Math.max(14, Math.min(546, y))];
-}
-const path = OUTLINE.map(([lon, lat], i) => { const [x, y] = project(lon, lat); return `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; }).join(' ') + ' Z';
-
 export default function DealMap({ pins }: { pins: MapPin[] }) {
   const [sel, setSel] = useState<MapPin | null>(pins[0] ?? null);
   return (
     <div className="dealmap-wrap">
-      <svg viewBox="0 0 1000 560" role="img" aria-label="Map of the United States with pins where fares dropped" className="dealmap-svg">
-        <path d={path} className="dealmap-land" />
-        {pins.map((pin) => (
-          <g key={pin.key} transform={`translate(${pin.x},${pin.y})`} className="dealmap-pin" onClick={() => setSel(pin)} role="button" aria-label={`${pin.city} ${pin.code} $${Math.round(pin.price)}`} tabIndex={0}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(pin); } }}>
-            <circle r="22" fill="transparent" />
-            <circle r="9" className="dealmap-pulse" />
-            <circle r="6" className={sel?.key === pin.key ? 'dealmap-dot is-sel' : 'dealmap-dot'} />
-            <text y="-14" textAnchor="middle" className="dealmap-code">{pin.code}</text>
-          </g>
-        ))}
-      </svg>
+      <div className="dealmap-stage">
+        <svg viewBox="0 0 1000 600" role="img" aria-label="Map of the United States with pins where fares dropped" className="dealmap-svg">
+          <defs>
+            <radialGradient id="dm-glow" cx="50%" cy="42%" r="65%">
+              <stop offset="0%" stopColor="#2f6fff" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#2f6fff" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="dm-land" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#22314d" />
+              <stop offset="100%" stopColor="#16233a" />
+            </linearGradient>
+            <filter id="dm-pin-glow" x="-120%" y="-120%" width="340%" height="340%">
+              <feGaussianBlur stdDeviation="5" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <rect width="1000" height="600" fill="url(#dm-glow)" />
+          {Object.entries(US_STATE_PATHS).map(([code, d]) => (
+            <path key={code} d={d} className="dealmap-state" fill="url(#dm-land)" />
+          ))}
+          <text x="70" y="585" className="dealmap-inset-label">ALASKA</text>
+          <text x="262" y="585" className="dealmap-inset-label">HAWAII</text>
+          <text x="862" y="585" className="dealmap-inset-label">CANCÚN</text>
+          {pins.map((pin, i) => {
+            const active = sel?.key === pin.key;
+            const label = `$${Math.round(pin.price)}`;
+            const w = label.length * 9.5 + 18;
+            const flip = pin.x > 860;
+            return (
+              <g key={pin.key} transform={`translate(${pin.x},${pin.y})`} className="dealmap-pin"
+                onClick={() => setSel(pin)} role="button" tabIndex={0}
+                aria-label={`${pin.city} ${pin.code} ${label}, down ${pin.drop}%`}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(pin); } }}>
+                <circle r="26" fill="transparent" />
+                <circle r="10" className="dealmap-pulse" style={{ animationDelay: `${(i % 5) * 0.45}s` }} />
+                <circle r={active ? 8 : 6.5} className={active ? 'dealmap-dot is-sel' : 'dealmap-dot'} filter="url(#dm-pin-glow)" />
+                <g transform={`translate(${flip ? -w - 12 : 12},-15)`} className={active ? 'dealmap-tag is-sel' : 'dealmap-tag'}>
+                  <rect width={w} height="30" rx="15" />
+                  <text x={w / 2} y="20" textAnchor="middle">{label}</text>
+                </g>
+                <text y="26" textAnchor="middle" className="dealmap-code">{pin.code}</text>
+              </g>
+            );
+          })}
+        </svg>
+        <div className="dealmap-legend" aria-hidden="true">
+          <span><i className="dealmap-legend-dot" /> Fare drop spotted</span>
+          <span>Price shown is what we saw, with the date below</span>
+        </div>
+      </div>
       {sel ? (
         <div className="dealmap-card" aria-live="polite">
-          <strong>{sel.origin} → {sel.city} ({sel.code})</strong>
-          <span className="dealmap-price">${Math.round(sel.price).toLocaleString()}</span>
-          <span>was ${Math.round(sel.previous).toLocaleString()} · down {sel.drop}%{sel.dates ? ` · fly ${sel.dates}` : ''}</span>
-          <small>Spotted {sel.observed}. Fares move, this is what we saw, not a live quote.</small>
-          <span className="dealmap-actions">
-            {sel.watchHref ? <a className="button button-primary" href={sel.watchHref}>Watch this fare</a> : null}
-            <a className="button button-light" href={sel.routeHref}>Route history</a>
-          </span>
+          <div className="dealmap-card-main">
+            <p className="dealmap-card-route">{sel.origin} → {sel.city} <span>({sel.code})</span></p>
+            <p className="dealmap-card-meta">
+              Was ${Math.round(sel.previous).toLocaleString()} · <strong>down {sel.drop}%</strong>
+              {sel.dates ? <> · fly {sel.dates}</> : null}
+            </p>
+            <p className="dealmap-card-note">Spotted {sel.observed}. Fares move, this is what we saw, not a live quote.</p>
+          </div>
+          <div className="dealmap-card-side">
+            <span className="dealmap-price">${Math.round(sel.price).toLocaleString()}</span>
+            <span className="dealmap-actions">
+              {sel.watchHref ? <a className="button button-primary" href={sel.watchHref}>Watch this fare</a> : null}
+              <a className="button button-light" href={sel.routeHref}>Route history</a>
+            </span>
+          </div>
         </div>
-      ) : <p className="dealmap-card">No drops spotted for this origin yet. Pick another origin, or set a watch and we will tell you when one lands.</p>}
+      ) : <p className="dealmap-card dealmap-card-empty">No drops spotted for this origin yet. Pick another origin, or set a watch and we will tell you when one lands.</p>}
     </div>
   );
 }

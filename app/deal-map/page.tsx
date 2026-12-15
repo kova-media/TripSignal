@@ -7,6 +7,7 @@ import { findAirportByCode } from '@/lib/airports';
 import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { pageMetadata } from '@/lib/seo';
 import { formatDateCT } from '@/lib/format-date';
+import { projectDealMap } from '@/lib/deal-map-projection';
 import '../legal.css';
 import '../design-polish.css';
 import './deal-map.css';
@@ -18,15 +19,6 @@ export const metadata: Metadata = pageMetadata({
 });
 export const revalidate = 3600;
 
-function project(lon: number, lat: number): [number, number] {
-  // Alaska, Hawaii and Cancún get inset corners instead of stretching the map.
-  if (lat > 51) return [70 + Math.max(0, Math.min(120, (lon + 170) * 2)), 470]; // AK
-  if (lat < 23 && lon < -140) return [240 + (lon + 161) * 8, 505]; // HI
-  if (lat < 23) return [690, 520]; // CUN area
-  const x = ((lon + 125) / 58) * 1000;
-  const y = ((50 - lat) / 26) * 560;
-  return [Math.max(16, Math.min(984, x)), Math.max(16, Math.min(544, y))];
-}
 const short = (v: string | null) => v ? new Date(`${v}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : null;
 
 export default async function DealMapPage({ searchParams }: { searchParams?: Promise<{ origin?: string }> }) {
@@ -43,7 +35,7 @@ export default async function DealMapPage({ searchParams }: { searchParams?: Pro
       if (seen.has(code)) continue; seen.add(code);
       const ap = await findAirportByCode(code);
       if (!ap) continue;
-      const [x, y] = project(ap.longitude, ap.latitude);
+      const [x, y] = projectDealMap(ap.longitude, ap.latitude);
       const dep = short(d.departureDate); const ret = short(d.returnDate);
       pins.push({
         key: `${d.origin}-${code}`, x, y, code, city: (ap.municipality || code).replace(/\b\w/g, (c) => c.toUpperCase()), origin: d.origin,
@@ -61,7 +53,7 @@ export default async function DealMapPage({ searchParams }: { searchParams?: Pro
       <main className="shell legal-page dealmap-page">
         <p className="section-kicker">Deal Map</p>
         <h1>Where fares just dropped</h1>
-        <p>Every pin is a real drop TripSignal spotted from {origin} in the last {windowDays} days. Tap a pin for the price and the date we saw it. Fares move fast, so treat pins as sightings, not live quotes.</p>
+        <p className="dealmap-lede">Every pin is a real drop TripSignal spotted from {origin} in the last {windowDays} days. Tap a pin for the price and the date we saw it. Fares move fast, so treat pins as sightings, not live quotes.</p>
         <nav className="dealmap-origins" aria-label="Choose origin airport">
           {picker.map((code) => <a key={code} href={`/deal-map?origin=${code}`} className={code === origin ? 'is-active' : ''} aria-current={code === origin ? 'page' : undefined}>{code}</a>)}
         </nav>

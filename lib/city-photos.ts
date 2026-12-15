@@ -25,12 +25,11 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
   },
   ATL: {
     city: 'Atlanta',
-    image:
-      'https://images.pexels.com/photos/35420341/pexels-photo-35420341/free-photo-of-atlanta-skyline-from-jackson-street-bridge.jpeg',
-    source: 'https://www.pexels.com/photo/atlanta-skyline-from-jackson-street-bridge-35420341/',
-    photographer: 'Connor Scott McManus',
-    alt: 'Atlanta skyline from the Jackson Street Bridge',
-    focal: '50% 50%',
+    image: 'https://images.pexels.com/photos/31127395/pexels-photo-31127395.jpeg',
+    source: 'https://www.pexels.com/photo/skyline-of-downtown-atlanta-at-daytime-31127395/',
+    photographer: 'Dominik Gryzbon',
+    alt: 'Downtown Atlanta skyline with the Westin Peachtree Plaza tower',
+    focal: '50% 42%',
   },
   BNA: {
     city: 'Nashville',
@@ -76,12 +75,11 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
   },
   LAX: {
     city: 'Los Angeles',
-    image:
-      'https://images.pexels.com/photos/28738232/pexels-photo-28738232/free-photo-of-stunning-los-angeles-skyline-at-sunset.jpeg',
-    source: 'https://www.pexels.com/photo/stunning-los-angeles-skyline-at-sunset-28738232/',
-    photographer: 'Simon Steiner',
-    alt: 'Downtown Los Angeles skyline at sunset',
-    focal: '50% 68%',
+    image: 'https://images.pexels.com/photos/8319461/pexels-photo-8319461.jpeg',
+    source: 'https://www.pexels.com/photo/cityscape-of-los-angeles-8319461/',
+    photographer: 'Mikhail Nilov',
+    alt: 'Aerial view of downtown Los Angeles with City Hall',
+    focal: '50% 45%',
   },
   MCO: {
     city: 'Orlando',
