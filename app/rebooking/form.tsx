@@ -119,7 +119,7 @@ export default function RebookingForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form rebooking-form" onSubmit={handleSubmit}>
       <div className="rebooking-mode" role="tablist" aria-label="How to enter your flight">
         <button
           type="button"
@@ -169,8 +169,8 @@ export default function RebookingForm() {
             </label>
           </div>
 
-          <div className="contact-submit-row">
-            <button type="button" onClick={handleLookup} disabled={lookupState === 'looking'}>
+          <div className="rebooking-lookup-row">
+            <button type="button" className="rebooking-lookup-btn" onClick={handleLookup} disabled={lookupState === 'looking'}>
               {lookupState === 'looking' ? 'Finding…' : 'Find my flight'}
             </button>
             {lookupMessage && <p className="contact-status contact-error">{lookupMessage}</p>}
@@ -242,10 +242,6 @@ export default function RebookingForm() {
         <label>
           Price you paid (USD)
           <input name="pricePaid" type="number" min="1" step="0.01" placeholder="349" required />
-          <span className="rebooking-field-note">
-            We can&apos;t see your booking or what you paid, so this one number has to come from
-            you. It&apos;s how we know whether a lower fare is actually a drop.
-          </span>
         </label>
         <label>
           Email
@@ -253,7 +249,12 @@ export default function RebookingForm() {
         </label>
       </div>
 
-      <div className="contact-submit-row">
+      <p className="rebooking-field-note">
+        We can&apos;t see your booking or what you paid, so this one number has to come from
+        you. It&apos;s how we know whether a lower fare is actually a drop.
+      </p>
+
+      <div className="contact-submit-row rebooking-submit-row">
         <button type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? 'Creating…' : 'Watch my booked flight'}
         </button>
