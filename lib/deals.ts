@@ -140,3 +140,28 @@ export async function getDealMapDeals(origin?: string): Promise<{ deals: Deal[];
   const month = await getDb().query<Deal>(DEALS_SQL, [origin ?? null, null, 30, 60]);
   return { deals: withLowest30d(month.rows, lowest), windowDays: 30 };
 }
+
+// Deal Map fallback: cheapest latest observed fare per destination for an
+// origin (last 30 days), so an origin with no qualifying drop still shows
+// real sightings instead of an empty map. dropPercent 0 marks "not a drop".
+export async function getCheapestObserved(origin: string): Promise<Deal[]> {
+  await ensureSchema();
+  const result = await getDb().query<Deal>(`
+    with latest as (
+      select distinct on (destination) origin, destination_mode, destination, trip_type, cabin,
+             departure_date, return_date, price::float as price, observed_at
+      from fare_observations
+      where origin = $1 and destination is not null and destination_mode = 'airport'
+        and (cabin = 'economy' or cabin is null)
+        and observed_at > now() - interval '30 days'
+      order by destination, observed_at desc, id desc
+    )
+    select origin, destination_mode as "destinationMode", destination,
+           trip_type as "tripType", cabin, price as "latestPrice",
+           price as "previousPrice", 0::float as "dropPercent",
+           observed_at as "observedAt", departure_date::text as "departureDate",
+           return_date::text as "returnDate"
+    from latest order by price asc limit 12
+  `, [origin]);
+  return result.rows.map((r) => ({ ...r, lowest30d: false }));
+}

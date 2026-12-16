@@ -5,10 +5,10 @@ import { US_STATE_PATHS } from '@/lib/us-map-paths';
 export type MapPin = {
   key: string; x: number; y: number; code: string; city: string;
   origin: string; price: number; previous: number; drop: number;
-  observed: string; dates: string | null; watchHref: string | null; routeHref: string;
+  observed: string; ageDays: number; dates: string | null; watchHref: string | null; routeHref: string;
 };
 
-export default function DealMap({ pins }: { pins: MapPin[] }) {
+export default function DealMap({ pins, showOrigin = false }: { pins: MapPin[]; showOrigin?: boolean }) {
   const [sel, setSel] = useState<MapPin | null>(pins[0] ?? null);
   return (
     <div className="dealmap-wrap">
@@ -41,7 +41,7 @@ export default function DealMap({ pins }: { pins: MapPin[] }) {
             const w = label.length * 9.5 + 18;
             const flip = pin.x > 860;
             return (
-              <g key={pin.key} transform={`translate(${pin.x},${pin.y})`} className="dealmap-pin"
+              <g key={pin.key} transform={`translate(${pin.x},${pin.y})`} className={pin.ageDays >= 3 ? 'dealmap-pin is-stale' : 'dealmap-pin'}
                 onClick={() => setSel(pin)} role="button" tabIndex={0}
                 aria-label={`${pin.city} ${pin.code} ${label}, down ${pin.drop}%`}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(pin); } }}>
@@ -52,14 +52,14 @@ export default function DealMap({ pins }: { pins: MapPin[] }) {
                   <rect width={w} height="30" rx="15" />
                   <text x={w / 2} y="20" textAnchor="middle">{label}</text>
                 </g>
-                <text y="26" textAnchor="middle" className="dealmap-code">{pin.code}</text>
+                <text y="26" textAnchor="middle" className="dealmap-code">{showOrigin ? `${pin.origin}→${pin.code}` : pin.code}</text>
               </g>
             );
           })}
         </svg>
         <div className="dealmap-legend" aria-hidden="true">
           <span><i className="dealmap-legend-dot" /> Fare drop spotted</span>
-          <span>Price shown is what we saw, with the date below</span>
+          <span>Faded pin = spotted 3+ days ago</span><span>Tap a pin for the date we saw it</span>
         </div>
       </div>
       {sel ? (
@@ -67,10 +67,10 @@ export default function DealMap({ pins }: { pins: MapPin[] }) {
           <div className="dealmap-card-main">
             <p className="dealmap-card-route">{sel.origin} → {sel.city} <span>({sel.code})</span></p>
             <p className="dealmap-card-meta">
-              Was ${Math.round(sel.previous).toLocaleString()} · <strong>down {sel.drop}%</strong>
+              {sel.drop > 0 ? <>Was ${Math.round(sel.previous).toLocaleString()} · <strong>down {sel.drop}%</strong></> : <>Cheapest fare we have spotted on this route lately</>}
               {sel.dates ? <> · fly {sel.dates}</> : null}
             </p>
-            <p className="dealmap-card-note">Spotted {sel.observed}. Fares move, this is what we saw, not a live quote.</p>
+            <p className="dealmap-card-note">Spotted {sel.observed}{sel.ageDays === 0 ? ' (today)' : sel.ageDays === 1 ? ' (yesterday)' : ` (${sel.ageDays} days ago)`}. Fares move, this is what we saw, not a live quote.</p>
           </div>
           <div className="dealmap-card-side">
             <span className="dealmap-price">${Math.round(sel.price).toLocaleString()}</span>
