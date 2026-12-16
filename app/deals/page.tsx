@@ -229,7 +229,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
           )}
           <DealsSignup />
           <p className="tool-next">
-            Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops. Browse by <a href="/airports">departure airport</a> or <a href="/destinations">destination</a>, check a fare you found with the <a href="/good-price-checker">good price checker</a>, subscribe to the <a href="/rss.xml">RSS feed of fare drops</a>, or read <a href="/guides/cheap-flights">how to find cheap flights</a>.
+            Want alerts like these for your own routes? <a href="/alerts">Create a watch</a> and we&rsquo;ll email you when a fare drops. Browse by <a href="/airports">departure airport</a> or <a href="/destinations">destination</a>, check a fare you found with the <a href="/good-price-checker">good price checker</a>, subscribe to the <a href="/rss.xml">RSS feed of fare drops</a> or a <a href="/feeds">per-airport deal feed</a>, or read <a href="/guides/cheap-flights">how to find cheap flights</a>.
           </p>
         </div>
       </article>
