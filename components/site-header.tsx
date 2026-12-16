@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Brand from '@/components/brand';
+import HeaderMenu from '@/components/header-menu';
 
 type SiteHeaderProps = { backHref?: string; backLabel?: string; primaryHref?: string; primaryLabel?: string; authenticated?: boolean; hideProfile?: boolean; pro?: boolean };
 
@@ -28,5 +29,5 @@ export default function SiteHeader({ backHref, backLabel, primaryHref, primaryLa
     return () => { cancelled = true; };
   }, [authenticated, pro]);
 
-  return <nav className="nav shell site-header"><a className="brand-link site-header-brand" href="/" aria-label="TripSignal home"><Brand pro={isPro} /></a><div className="nav-actions site-header-actions">{backHref && backLabel ? <a className="text-link site-header-back" href={backHref}>{backLabel}</a> : null}{auth === true && !hideProfile ? <a className="text-link site-header-account" href="/profile">Profile</a> : null}{auth === true ? <form method="post" action="/api/auth/signout" style={{ display: 'contents' }}><button className="text-button site-header-signin" type="submit">Sign out</button></form> : auth === false ? <a className="text-button site-header-signin" href="/signin">Sign in</a> : <span className="text-button site-header-signin" aria-hidden="true" style={{ visibility: 'hidden' }}>Sign in</span>}{primaryHref && primaryLabel && primaryLabel !== 'Profile' ? <a className="button button-primary site-header-primary" href={primaryHref}>{primaryLabel}</a> : !backHref && auth === false ? <a className="button button-primary site-header-primary" href="/alerts">Create alert</a> : null}</div></nav>;
+  return <nav className="nav shell site-header"><a className="brand-link site-header-brand" href="/" aria-label="TripSignal home"><Brand pro={isPro} /></a><div className="nav-actions site-header-actions">{backHref && backLabel ? <a className="text-link site-header-back" href={backHref}>{backLabel}</a> : null}{auth === true && !hideProfile ? <a className="text-link site-header-account" href="/profile">Profile</a> : null}{auth === true ? <form method="post" action="/api/auth/signout" style={{ display: 'contents' }}><button className="text-button site-header-signin" type="submit">Sign out</button></form> : auth === false ? <a className="text-button site-header-signin" href="/signin">Sign in</a> : <span className="text-button site-header-signin" aria-hidden="true" style={{ visibility: 'hidden' }}>Sign in</span>}{primaryHref && primaryLabel && primaryLabel !== 'Profile' ? <a className="button button-primary site-header-primary" href={primaryHref}>{primaryLabel}</a> : !backHref && auth === false ? <a className="button button-primary site-header-primary" href="/alerts">Create alert</a> : null}</div><HeaderMenu /></nav>;
 }

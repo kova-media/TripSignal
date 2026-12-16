@@ -21,6 +21,7 @@ import './footer.css';
 import './photos.css';
 import './pwa.css';
 import './mobile-app.css';
+import './header-menu.css';
 import PwaRegister from '@/components/pwa-register';
 import MobileNav from '@/components/mobile-nav';
 import EasterEggs from '@/components/easter-eggs';
