@@ -1,18 +1,29 @@
 import Brand from '@/components/brand';
 import FooterPlane from '@/components/footer-plane';
-import { SITE_NAV_COLUMNS } from '@/lib/site-nav';
 
 /**
  * The one shared footer. Every public and signed-in page renders this exact
- * footer: brand block, grouped link columns, and the copyright line.
+ * footer: brand block, tagline, social links, one compact row of essential
+ * links, and the copyright line.
  *
- * Do not copy-paste a local footer variant into a page — use this. The old
- * per-page footers (slim legal-footer, tagline footer, brand-only footer, and
- * pages with no footer at all) were the reason the site looked inconsistent.
- * Layout lives in app/footer.css (imported last in app/layout.tsx so it wins
+ * Condensed Dec 16, 2026: the four Product/Tools/Explore/Company columns
+ * moved to the header Menu (lib/site-nav.ts), so the footer keeps only the
+ * company/legal links that should stay discoverable at the bottom of every
+ * page. Do not copy-paste a local footer variant into a page — use this.
+ * Layout lives in app/footer.css (imported in app/layout.tsx so it wins
  * over the older single-row .footer rules in the patch-stack stylesheets).
  */
 
+const ESSENTIAL_LINKS: { href: string; label: string }[] = [
+  { href: '/about', label: 'About' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/refunds', label: 'Refunds' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/advertise', label: 'Advertise' },
+  { href: '/credits', label: 'Credits' },
+];
 
 export default function SiteFooter({ className = '' }: { className?: string }) {
   return (
@@ -25,6 +36,15 @@ export default function SiteFooter({ className = '' }: { className?: string }) {
           <p className="footer-tagline">
             Stop checking flight prices — get alerted when a fare drops under your target.
           </p>
+        </div>
+        <div className="footer-side">
+          <nav className="footer-links" aria-label="Footer">
+            {ESSENTIAL_LINKS.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <div className="footer-social">
             <a href="https://www.instagram.com/tripsignal.travel" target="_blank" rel="noopener noreferrer">
               Instagram
@@ -34,20 +54,6 @@ export default function SiteFooter({ className = '' }: { className?: string }) {
             </a>
           </div>
         </div>
-        <nav className="footer-columns" aria-label="Footer">
-          {SITE_NAV_COLUMNS.map((column) => (
-            <div className="footer-column" key={column.heading}>
-              <h3>{column.heading}</h3>
-              <ul>
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
       </div>
       <div className="footer-bottom">
         <span>© 2026 TripSignal</span> <FooterPlane />
