@@ -9,9 +9,11 @@ import FooterPlane from '@/components/footer-plane';
  * Condensed Dec 16, 2026: the four Product/Tools/Explore/Company columns
  * moved to the header Menu (lib/site-nav.ts), so the footer keeps only the
  * company/legal links that should stay discoverable at the bottom of every
- * page. Do not copy-paste a local footer variant into a page — use this.
- * Layout lives in app/footer.css (imported in app/layout.tsx so it wins
- * over the older single-row .footer rules in the patch-stack stylesheets).
+ * page. Rebalanced the same day into a centered stack; the brand-left /
+ * links-right version read as unbalanced across the wide shell. Do not
+ * copy-paste a local footer variant into a page — use this. Layout lives
+ * in app/footer.css (imported in app/layout.tsx so it wins over the older
+ * single-row .footer rules in the patch-stack stylesheets).
  */
 
 const ESSENTIAL_LINKS: { href: string; label: string }[] = [
