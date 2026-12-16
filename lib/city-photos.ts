@@ -1,8 +1,9 @@
-// Verified city photography for the 15 tracked airports (batch 96, Dec 14,
-// 2026). Every photo is from Pexels (free license), its source page names
-// the city in title/description/location, and the CDN URL was checked live
-// (200 image/jpeg) before being added. Do not add a city here without the
-// same verification — a wrong-city photo is worse than none.
+// Verified city photography (batch 96, Dec 14, 2026; SJC/CLT/BOS added
+// batch 100, Dec 16, 2026). Every photo is from Pexels (free license),
+// its source page names the city in title/description/location, and the
+// CDN URL was checked live (200 image/jpeg) before being added. Do not
+// add a city here without the same verification — a wrong-city photo is
+// worse than none. Credits live only on /credits.
 export interface CityPhoto {
   city: string;
   /** Pexels CDN URL without sizing params; append via cityPhotoUrl(). */
@@ -139,6 +140,34 @@ export const CITY_PHOTOS: Record<string, CityPhoto> = {
     photographer: 'Laura Tancredi',
     alt: 'Manhattan skyline at dusk over the Hudson River',
     focal: '50% 55%',
+  },
+  SJC: {
+    city: 'San Jose',
+    image:
+      'https://images.pexels.com/photos/17727331/pexels-photo-17727331/free-photo-of-san-jose.jpeg',
+    source: 'https://www.pexels.com/photo/san-jose-17727331/',
+    photographer: 'Giona Mason',
+    alt: "San Jose skyline at sunset seen from the rolling hills east of the city",
+    focal: '50% 18%',
+  },
+  CLT: {
+    city: 'Charlotte',
+    image:
+      'https://images.pexels.com/photos/18931263/pexels-photo-18931263/free-photo-of-cityscape-with-skyscrapers-and-bank-of-america-stadium-in-charlotte-north-carolina-usa.jpeg',
+    source:
+      'https://www.pexels.com/photo/cityscape-with-skyscrapers-and-bank-of-america-stadium-in-charlotte-north-carolina-usa-18931263/',
+    photographer: 'andres Nino',
+    alt: 'Aerial view of the Charlotte skyline and Bank of America Stadium at dusk',
+    focal: '50% 45%',
+  },
+  BOS: {
+    city: 'Boston',
+    image:
+      'https://images.pexels.com/photos/40010149/pexels-photo-40010149/free-photo-of-boston-skyline-overlooking-the-harbor.jpeg',
+    source: 'https://www.pexels.com/photo/boston-skyline-overlooking-the-harbor-40010149/',
+    photographer: 'Tan Nguyen',
+    alt: 'Boston skyline and waterfront under a clear blue sky',
+    focal: '50% 45%',
   },
 };
 

@@ -4,8 +4,9 @@ import { cityPhotoUrl, getCityPhoto, type CityPhoto } from '@/lib/city-photos';
 // Shared imagery for the tool/guide pages (Dec 15, 2026 design polish).
 // Only verified photos from lib/city-photos.ts are ever shown, labelled
 // with the city they actually depict; airports without a verified photo
-// get a branded gradient + code, never another city's picture. Credits
-// ride along in a small line under each strip and on /credits.
+// get a branded gradient + code, never another city's picture. Photo
+// credits live only on /credits (Damian, Dec 16, 2026) — no credit
+// lines on individual pages.
 
 function uniquePhotos(codes: string[]): Array<{ code: string; photo: CityPhoto }> {
   const seen = new Set<string>();
@@ -19,26 +20,6 @@ function uniquePhotos(codes: string[]): Array<{ code: string; photo: CityPhoto }
     out.push({ code, photo });
   }
   return out;
-}
-
-export function PhotoCreditLine({ codes }: { codes: string[] }) {
-  const photos = uniquePhotos(codes);
-  if (!photos.length) return null;
-  return (
-    <p className="photo-credit-line">
-      Photos:{' '}
-      {photos.map(({ code, photo }, i) => (
-        <span key={code}>
-          {i > 0 ? ' · ' : ''}
-          {photo.city} by{' '}
-          <a href={photo.source} target="_blank" rel="noopener noreferrer">
-            {photo.photographer}
-          </a>
-        </span>
-      ))}{' '}
-      via Pexels — <a href="/credits">all photo credits</a>
-    </p>
-  );
 }
 
 /** Row of labelled city-photo tiles. Pass hrefFor to link each tile. */
@@ -87,7 +68,6 @@ export function PhotoStrip({
           );
         })}
       </div>
-      <PhotoCreditLine codes={photos.map((p) => p.code)} />
     </>
   );
 }

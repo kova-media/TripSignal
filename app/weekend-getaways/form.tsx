@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import DestinationWeather from '@/components/destination-weather';
-import { CardThumb, PhotoCreditLine } from '@/components/photo-strip';
+import { CardThumb } from '@/components/photo-strip';
 import { getCityPhoto } from '@/lib/city-photos';
 
 type WeekendOffer = {
@@ -137,7 +137,6 @@ export default function WeekendForm({ origins, weekends, initialOrigin }: {
                   </article>
                 ))}
               </div>
-              <PhotoCreditLine codes={result.results.map((r) => r.destination)} />
             </>
           ) : (
             <p className="weekend-note">{result.message ?? 'No fares could be loaded right now. Try again in a moment.'}</p>

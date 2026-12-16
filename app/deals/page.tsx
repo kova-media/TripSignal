@@ -16,7 +16,7 @@ import { findAirportByCode } from '@/lib/airports';
 import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
 import '../design-polish.css';
-import { CardThumb, PhotoCreditLine } from '@/components/photo-strip';
+import { CardThumb } from '@/components/photo-strip';
 import { getCityPhoto } from '@/lib/city-photos';
 import { pageMetadata } from '@/lib/seo';
 
@@ -222,7 +222,6 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                   </article>
                 ); })}
               </div>
-              <PhotoCreditLine codes={shownDeals.filter((d) => d.destinationMode === 'airport').map((d) => d.destination)} />
             </>
           ) : (
             <p>{originLabel ? `No fresh drops out of ${originLabel} yet — the first checks are still laying down baselines, so check back soon.` : `No fresh deals right now — check back soon.`}</p>
@@ -253,7 +252,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
         .deal-watch{background:linear-gradient(150deg,#123a7d,#2f6fff);color:#fff!important;font-weight:700;text-decoration:none!important;border-radius:10px;padding:9px 16px}
         .deal-watch:hover{filter:brightness(1.1)}
         .deal-history{font-weight:600}
-        .deal-actions .deal-share{font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+        .deal-actions .deal-share{background:transparent;border:0;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
         .deal-secondary{display:flex;gap:16px;border-top:1px solid var(--line);padding-top:10px;font-size:12px}
         .deal-secondary a{color:var(--muted)}
         .deals-signup{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}

@@ -87,7 +87,6 @@ export default async function AdvertisePage({
             </a>
             <figcaption className={styles.previewCaption}>
               Preview. This card sits at the top of your airport&rsquo;s layover, airport and lounge pages.
-              {previewPhoto ? ` Photo: ${previewPhoto.photographer} via Pexels.` : ''}
             </figcaption>
           </figure>
         </header>

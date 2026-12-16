@@ -18,13 +18,6 @@ export function CityHero({ code, label }: { code: string; label?: string }) {
       />
       <figcaption>
         <strong>{label ?? photo.city}</strong>
-        <span className="city-credit">
-          Photo by{' '}
-          <a href={photo.source} target="_blank" rel="noopener noreferrer">
-            {photo.photographer}
-          </a>{' '}
-          · Pexels
-        </span>
       </figcaption>
     </figure>
   );

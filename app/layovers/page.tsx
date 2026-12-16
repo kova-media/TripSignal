@@ -9,7 +9,6 @@ import { LayoverThumb } from '@/components/city-photo';
 import CollapsibleGrid from '@/components/collapsible-grid';
 import '../legal.css';
 import '../design-polish.css';
-import { PhotoCreditLine } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -62,7 +61,6 @@ export default function LayoversIndexPage() {
               </a>
             ))}
           </CollapsibleGrid>
-          <PhotoCreditLine codes={LAYOVER_GUIDES.map((g) => g.code)} />
           <p className="tool-next">
             Staying airside instead? See <a href="/lounges">airport lounges</a> and{' '}
             <a href="/lounge-access">which ones you can get into</a>, check{' '}

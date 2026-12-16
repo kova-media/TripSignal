@@ -5,7 +5,7 @@ import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import DestinationWeather from '@/components/destination-weather';
-import { CardThumb, PhotoCreditLine, PhotoStrip } from '@/components/photo-strip';
+import { CardThumb, PhotoStrip } from '@/components/photo-strip';
 import { getCityPhoto } from '@/lib/city-photos';
 import AirportInput from '@/components/airport-input';
 import '../design-polish.css';
@@ -165,7 +165,6 @@ export default function AnywherePage() {
                     </article>
                   ))}
                 </div>
-                <PhotoCreditLine codes={results.map((r) => r.destination)} />
               </>
             ) : (
               <p className="anywhere-note">No fares found under your max price. Try a higher budget or a different region.</p>

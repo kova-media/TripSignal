@@ -63,14 +63,6 @@
   opacity: .88;
   margin-top: 2px;
 }
-.photo-credit-line {
-  color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.6;
-  margin: 0 0 26px;
-}
-.photo-credit-line a { color: var(--muted); }
-
 /* Card-top thumbnail with a branded fallback when we hold no verified
    photo for that airport (never a wrong-city image). */
 .card-thumb {

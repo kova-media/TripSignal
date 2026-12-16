@@ -49,46 +49,69 @@ function withLowest30d(deals: Deal[], lowest: Map<string, { min: number; count: 
 }
 
 function dealsSql() {
+  // Seed observations (alert_id IS NULL) partition by route only, not by
+  // travel dates (batch 100, Dec 16, 2026). A seed check records the
+  // cheapest fare in a 60-day window, so its dates drift every check;
+  // requiring the exact same dates twice meant non-MCI origins (rechecked
+  // every sixth day under the credit trim) essentially never registered a
+  // drop, and /deals showed MCI only. For seeds the honest signal is "the
+  // cheapest fare we spotted on this route fell" — the card shows the
+  // latest fare's dates. User-watch observations keep the same-dates
+  // partition: that trip, cheaper.
   return `
-  with ranked as (
+  with base as (
     select id, origin, destination_mode, destination, trip_type, cabin,
            departure_date, return_date, destination_airport,
            price::float as price, observed_at,
-           row_number() over (
-             partition by origin, destination_mode, destination, trip_type, cabin,
-                          departure_date, return_date, destination_airport
-             order by observed_at desc, id desc
-           ) as rn
+           case when alert_id is null
+             then origin || '|' || coalesce(destination_mode, '') || '|' || destination
+                  || '|' || coalesce(trip_type, '') || '|' || coalesce(cabin, '') || '|seed'
+             else origin || '|' || coalesce(destination_mode, '') || '|' || destination
+                  || '|' || coalesce(trip_type, '') || '|' || coalesce(cabin, '')
+                  || '|' || coalesce(departure_date::text, '')
+                  || '|' || coalesce(return_date::text, '')
+                  || '|' || coalesce(destination_airport, '')
+           end as pkey
     from fare_observations
     where origin is not null and destination is not null
       and ($1::text is null or origin = $1)
       and ($2::text is null or cabin = $2)
   ),
+  ranked as (
+    select *, row_number() over (
+             partition by pkey
+             order by observed_at desc, id desc
+           ) as rn
+    from base
+  ),
   latest as (select * from ranked where rn = 1 and observed_at > now() - ($3::int * interval '1 day')),
-  previous as (select * from ranked where rn = 2 and observed_at > now() - ($3::int * interval '1 day'))
-  select l.origin,
-         l.destination_mode as "destinationMode",
-         l.destination,
-         l.trip_type as "tripType",
-         l.cabin,
-         l.price as "latestPrice",
-         p.price as "previousPrice",
-         round((((p.price - l.price) / nullif(p.price, 0)) * 100)::numeric, 1)::float as "dropPercent",
-         l.observed_at as "observedAt",
-         l.departure_date::text as "departureDate",
-         l.return_date::text as "returnDate"
-  from latest l
-  join previous p
-    on p.origin = l.origin
-   and p.destination_mode is not distinct from l.destination_mode
-   and p.destination = l.destination
-   and p.trip_type is not distinct from l.trip_type
-   and p.cabin is not distinct from l.cabin
-   and p.departure_date is not distinct from l.departure_date
-   and p.return_date is not distinct from l.return_date
-   and p.destination_airport is not distinct from l.destination_airport
-  where p.price > l.price and p.price > 0
-    and (((p.price - l.price) / nullif(p.price, 0)) * 100 >= 3 or (p.price - l.price) >= 25)
+  -- Previous sighting may be up to 30 days old even in the 7-day view:
+  -- the drop is fresh when the latest sighting is, and extra-origin seeds
+  -- only recheck every sixth day, so their baseline is routinely >7 days.
+  previous as (select * from ranked where rn = 2 and observed_at > now() - interval '30 days'),
+  joined as (
+    select l.origin,
+           l.destination_mode as "destinationMode",
+           l.destination,
+           l.trip_type as "tripType",
+           l.cabin,
+           l.price as "latestPrice",
+           p.price as "previousPrice",
+           round((((p.price - l.price) / nullif(p.price, 0)) * 100)::numeric, 1)::float as "dropPercent",
+           l.observed_at as "observedAt",
+           l.departure_date::text as "departureDate",
+           l.return_date::text as "returnDate"
+    from latest l
+    join previous p on p.pkey = l.pkey
+    where p.price > l.price and p.price > 0
+      and (((p.price - l.price) / nullif(p.price, 0)) * 100 >= 3 or (p.price - l.price) >= 25)
+  ),
+  deduped as (
+    select distinct on (origin, "destinationMode", destination, "tripType", cabin) *
+    from joined
+    order by origin, "destinationMode", destination, "tripType", cabin, "dropPercent" desc
+  )
+  select * from deduped
   order by "dropPercent" desc
   limit $4
 `;

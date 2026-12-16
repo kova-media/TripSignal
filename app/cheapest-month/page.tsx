@@ -8,7 +8,7 @@ import { getCheapestMonthRoutes, type CheapestMonthSummary } from '@/lib/cheapes
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
 import '../design-polish.css';
-import { CardThumb, PhotoCreditLine } from '@/components/photo-strip';
+import { CardThumb } from '@/components/photo-strip';
 import { getCityPhoto } from '@/lib/city-photos';
 import { pageMetadata } from '@/lib/seo';
 import { compareAirportPopularity } from '@/lib/airport-popularity';
@@ -129,7 +129,6 @@ export default async function CheapestMonthIndexPage() {
               </section>
             ))
           )}
-          <PhotoCreditLine codes={codes} />
           <p className="tool-next">
             Flexible on dates within a month? Try{' '}
             <a href="/cheapest-dates">cheapest dates</a> for a specific route, see the{' '}
