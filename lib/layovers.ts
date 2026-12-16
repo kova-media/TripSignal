@@ -3834,7 +3834,7 @@ const EXPANSION_GUIDES: LayoverGuide[] = [
   },
 ];
 LAYOVER_GUIDES.push(...EXPANSION_GUIDES);
-LAYOVER_GUIDES.sort((a,b)=>(a.code==='MCI'?-1:b.code==='MCI'?1:a.code.localeCompare(b.code)));
+LAYOVER_GUIDES.sort((a,b)=>a.code.localeCompare(b.code));
 
 export function getLayoverGuide(code: string): LayoverGuide | null {
   const normalized = code.trim().toUpperCase();

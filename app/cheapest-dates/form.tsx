@@ -105,7 +105,7 @@ export default function CheapestDatesForm({ initialOrigin, initialDestination, i
       <form onSubmit={submit} className="dates-form">
         <label>
           <span>From</span>
-          <AirportInput value={origin} onChange={setOrigin} placeholder="Kansas City or MCI" required ariaLabel="From airport" />
+          <AirportInput value={origin} onChange={setOrigin} placeholder="Atlanta or ATL" required ariaLabel="From airport" />
         </label>
         <label>
           <span>To</span>

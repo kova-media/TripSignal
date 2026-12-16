@@ -1,3 +1,4 @@
+import { compareAirportPopularity } from '@/lib/airport-popularity';
 import { getDb, ensureSchema } from '@/lib/db';
 
 // Cheapest-month pages (/cheapest-month/[origin]/[destination]), built
@@ -164,10 +165,6 @@ export async function getCheapestMonthRoutes(): Promise<CheapestMonthSummary[]> 
   return summaries.sort((a, b) =>
     a.origin === b.origin
       ? a.destination.localeCompare(b.destination)
-      : a.origin === 'MCI'
-        ? -1
-        : b.origin === 'MCI'
-          ? 1
-          : a.origin.localeCompare(b.origin),
+      : compareAirportPopularity(a.origin, b.origin),
   );
 }

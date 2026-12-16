@@ -105,8 +105,8 @@ export function loungeAccessMethod(id: LoungeAccessMethodId): LoungeAccessMethod
   return LOUNGE_ACCESS_METHODS.find((method) => method.id === id)!;
 }
 
-// Every airport present in the seed data (MCI first, then alphabetical —
-// same order as the airport hub pages), with how many lounge records we
+// Every airport present in the seed data (alphabetical — same order
+// as the airport hub pages), with how many lounge records we
 // hold for each. Data-driven on purpose: do not hardcode the airport set
 // or any lounge/airport count anywhere downstream of this.
 export const LOUNGE_ACCESS_AIRPORTS: Array<{ code: string; loungeCount: number }> = COVERED_AIRPORTS

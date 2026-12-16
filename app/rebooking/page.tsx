@@ -30,7 +30,7 @@ export default function RebookingPage() {
           </p>
         </header>
         <div className="legal-body">
-          <PhotoStrip codes={['MCI', 'DEN', 'ORD', 'ATL']} hrefFor={(code) => `/airports/${code}`} />
+          <PhotoStrip codes={['ATL', 'DEN', 'ORD', 'LAX']} hrefFor={(code) => `/airports/${code}`} />
           <h2>Watch your booked flight</h2>
           <p>
             Start with the flight number and date from your confirmation and we&apos;ll fill in the

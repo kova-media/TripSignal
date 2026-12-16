@@ -11,6 +11,7 @@ import { getDeals, getRecentDeals, getDealOrigins, type Deal } from '@/lib/deals
 import { getFareTrends, type FareTrend } from '@/lib/fare-trends';
 import TrendBadge from '@/components/trend-badge';
 import { SEED_ORIGINS } from '@/lib/seed-routes';
+import { compareAirportPopularity } from '@/lib/airport-popularity';
 import { findAirportByCode } from '@/lib/airports';
 import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
@@ -112,11 +113,10 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
 
   // Origin picker lists every seeded origin, not just ones with deals yet —
   // a new origin shows up the day its first seed check lands, and picking
-  // it before that just shows the empty state. MCI first, then the rest
-  // alphabetical. City names come from the airport database; a failed
+  // it before that just shows the empty state. Biggest airports first. City names come from the airport database; a failed
   // lookup falls back to the bare code instead of breaking the page.
   const pickerOrigins = [...new Set([...SEED_ORIGINS, ...origins])].sort((a, b) =>
-    a === 'MCI' ? -1 : b === 'MCI' ? 1 : a.localeCompare(b),
+    compareAirportPopularity(a, b),
   );
   const originLabels = new Map<string, string>();
   try {

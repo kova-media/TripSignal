@@ -23,7 +23,7 @@ export default async function FeedsPage() {
       return { code, city: record?.municipality ?? code, name: record?.name ?? null };
     }),
   );
-  const popular = ['MCI', 'ATL', 'DFW', 'DEN', 'ORD', 'LAX', 'JFK', 'CLT', 'LAS', 'MCO', 'MIA', 'PHX', 'SEA', 'SFO', 'EWR'];
+  const popular = ['ATL', 'DFW', 'DEN', 'ORD', 'LAX', 'JFK', 'CLT', 'LAS', 'MCO', 'MIA', 'PHX', 'SEA', 'SFO', 'EWR'];
   airports.sort((a, b) => {
     const ai = popular.indexOf(a.code);
     const bi = popular.indexOf(b.code);

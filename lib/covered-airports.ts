@@ -7,13 +7,12 @@
 // destination, layover (once a guide exists), advertise availability and
 // sitemap entries automatically.
 export const COVERED_AIRPORTS: string[] = [
-  'MCI',
   'ABQ', 'ALB', 'ANC', 'ATL', 'AUS', 'BDL', 'BHM', 'BNA', 'BOI', 'BOS',
   'BUF', 'BWI', 'BZN', 'CAE', 'CHS', 'CID', 'CLE', 'CLT', 'CMH', 'COS',
   'CUN', 'CVG', 'DAL', 'DCA', 'DEN', 'DFW', 'DSM', 'DTW', 'ECP', 'ELP', 'EWR',
   'FAT', 'FLL', 'GEG', 'GRR', 'GSP', 'HNL', 'HOU', 'HSV', 'IAD', 'IAH',
   'ICT', 'IND', 'JAN', 'JAX', 'JFK', 'KOA', 'LAS', 'LAX', 'LBB', 'LEX',
-  'LGA', 'LGB', 'LIH', 'LIT', 'MCO', 'MDT', 'MDW', 'MEM', 'MIA', 'MKE', 'MSP',
+  'LGA', 'LGB', 'LIH', 'LIT', 'MCI', 'MCO', 'MDT', 'MDW', 'MEM', 'MIA', 'MKE', 'MSP',
   'MSN', 'MSY', 'MYR', 'OAK', 'OGG', 'OKC', 'OMA', 'ONT', 'ORD', 'ORF',
   'PBI', 'PDX', 'PHL', 'PHX', 'PIT', 'PNS', 'PSP', 'PWM', 'RDU', 'RIC',
   'RNO', 'ROC', 'RSW', 'SAN', 'SAT', 'SAV', 'SDF', 'SEA', 'SFO', 'SJC',

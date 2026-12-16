@@ -4,8 +4,7 @@
 // time zone, which that database does not carry. Zones are the standard
 // IANA names for each airport's location; Intl handles daylight saving.
 export const FLIGHT_TIME_AIRPORTS: Array<{ code: string; timeZone: string }> = [
-  // Tracked and seeded airports first.
-  { code: 'MCI', timeZone: 'America/Chicago' },
+  // Biggest airports first; MCI in its natural place.
   { code: 'ATL', timeZone: 'America/New_York' },
   { code: 'BNA', timeZone: 'America/Chicago' },
   { code: 'CUN', timeZone: 'America/Cancun' },
@@ -130,4 +129,5 @@ export const FLIGHT_TIME_AIRPORTS: Array<{ code: string; timeZone: string }> = [
   { code: 'VIE', timeZone: 'Europe/Vienna' },
   { code: 'WAW', timeZone: 'Europe/Warsaw' },
   { code: 'ZRH', timeZone: 'Europe/Zurich' },
+  { code: 'MCI', timeZone: 'America/Chicago' },
 ];

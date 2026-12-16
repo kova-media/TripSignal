@@ -6,6 +6,7 @@ import { getDealMapDeals, getDealOrigins, getCheapestObserved } from '@/lib/deal
 import { findAirportByCode } from '@/lib/airports';
 import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { pageMetadata } from '@/lib/seo';
+import { compareAirportPopularity } from '@/lib/airport-popularity';
 import { formatDateCT } from '@/lib/format-date';
 import { projectDealMap } from '@/lib/deal-map-projection';
 import '../legal.css';
@@ -23,7 +24,7 @@ const short = (v: string | null) => v ? new Date(`${v}T12:00:00`).toLocaleDateSt
 
 export default async function DealMapPage({ searchParams }: { searchParams?: Promise<{ origin?: string }> }) {
   const params = (await searchParams) ?? {};
-  const origin = /^[A-Za-z]{3}$/.test(params.origin ?? '') ? params.origin!.toUpperCase() : 'MCI';
+  const origin = /^[A-Za-z]{3}$/.test(params.origin ?? '') ? params.origin!.toUpperCase() : 'ATL';
   let pins: MapPin[] = []; let windowDays = 7; let origins: string[] = []; let cheapestMode = false;
   try {
     const [result, dealOrigins] = await Promise.all([getDealMapDeals(origin === 'ALL' ? undefined : origin), getDealOrigins()]);
@@ -50,7 +51,7 @@ export default async function DealMapPage({ searchParams }: { searchParams?: Pro
       });
     }
   } catch { pins = []; }
-  const picker = [...new Set(['MCI', ...SEED_ORIGINS, ...origins])].sort((a, b) => a === 'MCI' ? -1 : b === 'MCI' ? 1 : a.localeCompare(b));
+  const picker = [...new Set([...SEED_ORIGINS, ...origins])].sort(compareAirportPopularity);
   const originLabel = origin === 'ALL' ? 'all origins' : origin;
   return (
     <>

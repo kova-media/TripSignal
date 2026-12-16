@@ -97,7 +97,7 @@ export default function AnywherePage() {
         <form onSubmit={submit} className="anywhere-form">
           <label>
             <span>Home airport</span>
-<AirportInput value={origin} onChange={setOrigin} placeholder="Kansas City or MCI" required ariaLabel="Home airport" />
+<AirportInput value={origin} onChange={setOrigin} placeholder="Atlanta or ATL" required ariaLabel="Home airport" />
           </label>
           <label>
             <span>Region</span>

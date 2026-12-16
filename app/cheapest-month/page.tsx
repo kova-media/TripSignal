@@ -11,6 +11,7 @@ import '../design-polish.css';
 import { CardThumb, PhotoCreditLine } from '@/components/photo-strip';
 import { getCityPhoto } from '@/lib/city-photos';
 import { pageMetadata } from '@/lib/seo';
+import { compareAirportPopularity } from '@/lib/airport-popularity';
 
 export const metadata: Metadata = pageMetadata({
   title: "Cheapest month to fly, by route",
@@ -53,7 +54,7 @@ export default async function CheapestMonthIndexPage() {
     byOrigin.set(route.origin, list);
   }
   const origins = [...byOrigin.keys()].sort((a, b) =>
-    a === 'MCI' ? -1 : b === 'MCI' ? 1 : a.localeCompare(b),
+    compareAirportPopularity(a, b),
   );
 
   return (

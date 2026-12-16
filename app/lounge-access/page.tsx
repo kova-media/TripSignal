@@ -41,7 +41,7 @@ export default async function LoungeAccessPage({
   searchParams: Promise<{ airport?: string; method?: string }>;
 }) {
   const params = await searchParams;
-  // The picker is a searchable input ("MCI — Kansas City"); accept that
+  // The picker is a searchable input ("ATL — Atlanta"); accept that
   // label, a bare code, or a city name typed on its own.
   const rawAirportInput = String(params.airport ?? '').trim();
   const codeMatch = rawAirportInput.toUpperCase().match(/\b[A-Z]{3}\b/);
@@ -108,7 +108,7 @@ export default async function LoungeAccessPage({
                 name="airport"
                 list="la-airports"
                 defaultValue={airport ? (airportLabels.get(airport) ?? airport) : ''}
-                placeholder="Search airports — try Kansas City or MCI"
+                placeholder="Search airports — try Atlanta or ATL"
                 autoComplete="off"
               />
               <datalist id="la-airports">

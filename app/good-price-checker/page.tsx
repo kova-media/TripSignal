@@ -73,7 +73,7 @@ export default async function GoodPriceCheckerPage({
 
   let error = '';
   if (submitted) {
-    if (!origin) error = 'Pick the origin airport, like Kansas City (MCI).';
+    if (!origin) error = 'Pick the origin airport, like Atlanta (ATL).';
     else if (!destination) error = 'Pick the destination airport, like Las Vegas (LAS).';
     else if (origin === destination) error = 'Origin and destination are the same airport — pick two different codes.';
     else if (price === null) error = 'Enter the price you found as a dollar amount, like 189.';
@@ -111,7 +111,7 @@ export default async function GoodPriceCheckerPage({
           <form className="gp-form" action="/good-price-checker" method="get">
             <label>
               <span>From</span>
-              <AirportInput name="origin" value={rawOrigin.toUpperCase()} placeholder="Kansas City or MCI" ariaLabel="From airport" />
+              <AirportInput name="origin" value={rawOrigin.toUpperCase()} placeholder="Atlanta or ATL" ariaLabel="From airport" />
             </label>
             <label>
               <span>To</span>

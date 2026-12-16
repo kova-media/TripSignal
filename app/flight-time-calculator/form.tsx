@@ -96,8 +96,8 @@ function offsetDifferenceLabel(minutes: number): string {
 }
 
 export default function FlightTimeForm({ airports, defaultDate }: { airports: CalculatorAirport[]; defaultDate: string }) {
-  const [originCode, setOriginCode] = useState('MCI');
-  const [destinationCode, setDestinationCode] = useState('LAX');
+  const [originCode, setOriginCode] = useState('ATL');
+  const [destinationCode, setDestinationCode] = useState('DEN');
   const [date, setDate] = useState(defaultDate);
   const [time, setTime] = useState('09:00');
   const [overrideHours, setOverrideHours] = useState('');
@@ -150,7 +150,7 @@ export default function FlightTimeForm({ airports, defaultDate }: { airports: Ca
       <form className="dates-form" onSubmit={(event) => event.preventDefault()}>
         <label>
           <span>From</span>
-<AirportInput value={originCode} onChange={setOriginCode} options={airports} placeholder="Kansas City or MCI" required ariaLabel="From airport" />
+<AirportInput value={originCode} onChange={setOriginCode} options={airports} placeholder="Atlanta or ATL" required ariaLabel="From airport" />
         </label>
         <label>
           <span>To</span>

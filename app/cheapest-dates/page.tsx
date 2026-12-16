@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function CheapestDatesPage({ searchParams }: { searchParams?: Promise<{ origin?: string; destination?: string; month?: string }> }) {
   const params = (await searchParams) ?? {};
-  const origin = /^[A-Za-z]{3}$/.test(params.origin ?? '') ? params.origin!.toUpperCase() : 'MCI';
+  const origin = /^[A-Za-z]{3}$/.test(params.origin ?? '') ? params.origin!.toUpperCase() : 'ATL';
   const destination = /^[A-Za-z]{3}$/.test(params.destination ?? '') ? params.destination!.toUpperCase() : '';
   const now = new Date();
   const thisMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;

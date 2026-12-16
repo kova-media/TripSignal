@@ -50,7 +50,7 @@ export default function WeekendForm({ origins, weekends, initialOrigin }: {
   weekends: Array<{ value: string; label: string }>;
   initialOrigin: string;
 }) {
-  const [origin, setOrigin] = useState(origins.some((o) => o.code === initialOrigin) ? initialOrigin : 'MCI');
+  const [origin, setOrigin] = useState(origins.some((o) => o.code === initialOrigin) ? initialOrigin : 'ATL');
   const [weekend, setWeekend] = useState(weekends[0]!.value);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

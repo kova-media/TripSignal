@@ -46,7 +46,7 @@ function SponsorForm({ sponsor, onDone }: { sponsor?: Sponsor; onDone: () => voi
   return (
     <form style={formStyle} onSubmit={submit}>
       <label style={labelStyle}>Airport
-        <AirportInput name="airportCode" value={sponsor?.airport_code ?? ''} placeholder="Kansas City or MCI" required ariaLabel="Airport" />
+        <AirportInput name="airportCode" value={sponsor?.airport_code ?? ''} placeholder="Atlanta or ATL" required ariaLabel="Airport" />
       </label>
       <label style={labelStyle}>Business name
         <input style={inputStyle} name="businessName" required maxLength={120} defaultValue={sponsor?.business_name ?? ''} />

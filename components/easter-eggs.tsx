@@ -31,7 +31,7 @@ export function PlaneMark({ size = 200 }: { size?: number }) {
 }
 
 type Pass = { id: number; left: number; width: number; delay: number; duration: number; sway: number; spin: number; route: string };
-const PASS_ROUTES = ['MCI \u2192 LAS','MCI \u2192 PHX','MCI \u2192 DEN','MCI \u2192 ORD','MCI \u2192 BNA','MCI \u2192 MCO','MCI \u2192 SEA','MCI \u2192 LAX'];
+const PASS_ROUTES = ['ATL \u2192 LAS','DFW \u2192 PHX','DEN \u2192 ORD','LAX \u2192 JFK','ATL \u2192 MCO','ORD \u2192 MIA','DEN \u2192 SEA','LAX \u2192 LAS'];
 function makePasses(): Pass[] {
   return Array.from({ length: 24 }, (_, i) => ({
     id: i,

@@ -8,6 +8,7 @@ import '../legal.css';
 import '../design-polish.css';
 import { PhotoStrip } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
+import { compareAirportPopularity } from '@/lib/airport-popularity';
 
 export const metadata: Metadata = pageMetadata({
   title: "Cheap weekend getaways",
@@ -36,9 +37,9 @@ function weekendLabel(fridayIso: string) {
 
 export default async function WeekendGetawaysPage({ searchParams }: { searchParams?: Promise<{ origin?: string }> }) {
   const params = (await searchParams) ?? {};
-  const origin = /^[A-Za-z]{3}$/.test(params.origin ?? '') ? params.origin!.toUpperCase() : 'MCI';
+  const origin = /^[A-Za-z]{3}$/.test(params.origin ?? '') ? params.origin!.toUpperCase() : 'ATL';
 
-  const origins = [...new Set(SEED_ORIGINS)].sort((a, b) => (a === 'MCI' ? -1 : b === 'MCI' ? 1 : a.localeCompare(b)));
+  const origins = [...new Set(SEED_ORIGINS)].sort(compareAirportPopularity);
   const originOptions = await Promise.all(origins.map(async (code) => {
     const airport = await findAirportByCode(code).catch(() => null);
     return { code, label: airport?.municipality ? `${airport.municipality} (${code})` : code };

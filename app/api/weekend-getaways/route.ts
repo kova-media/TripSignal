@@ -59,7 +59,7 @@ export async function POST(request: Request) {
       .map((route) => route.destination),
   )];
   if (destinations.length === 0) {
-    return NextResponse.json({ error: `No weekend routes tracked from ${origin} yet — try MCI, DEN, ORD, DFW, ATL or LAX.` }, { status: 400 });
+    return NextResponse.json({ error: `No weekend routes tracked from ${origin} yet — try ATL, DFW, DEN, ORD or LAX.` }, { status: 400 });
   }
 
   const today = new Date().toISOString().slice(0, 10);

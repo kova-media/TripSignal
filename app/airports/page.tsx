@@ -26,7 +26,7 @@ export default async function AirportsPage() {
       return { code, city: record?.municipality ?? code, name: record?.name ?? null, lounges };
     }),
   );
-  const popular = ['MCI','ATL','DFW','DEN','ORD','LAX','JFK','CLT','LAS','MCO','MIA','PHX','SEA','SFO','EWR','IAH','BOS','MSP','FLL','LGA'];
+  const popular = ['ATL','DFW','DEN','ORD','LAX','JFK','CLT','LAS','MCO','MIA','PHX','SEA','SFO','EWR','IAH','BOS','MSP','FLL','LGA'];
   airports.sort((a, b) => {
     const ai = popular.indexOf(a.code), bi = popular.indexOf(b.code);
     if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);

@@ -8,6 +8,7 @@ import { getRouteList, ROUTE_INDEX_MIN_OBSERVATIONS_90D, type RouteSummary } fro
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
 import { pageMetadata } from '@/lib/seo';
+import { compareAirportPopularity } from '@/lib/airport-popularity';
 
 export const metadata: Metadata = pageMetadata({
   title: "Flight price history by route",
@@ -49,7 +50,7 @@ export default async function RoutesPage() {
     list.push(route);
     byOrigin.set(route.origin, list);
   }
-  const origins = [...byOrigin.keys()].sort((a, b) => (a === 'MCI' ? -1 : b === 'MCI' ? 1 : a.localeCompare(b)));
+  const origins = [...byOrigin.keys()].sort(compareAirportPopularity);
 
   return (
     <main className="legal-page">

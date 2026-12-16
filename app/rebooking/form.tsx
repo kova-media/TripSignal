@@ -200,7 +200,7 @@ export default function RebookingForm() {
           <div className="contact-field-row">
             <label>
               Flying from
-              <AirportInput value={origin} onChange={setOrigin} placeholder="Kansas City or MCI" required ariaLabel="Flying from" />
+              <AirportInput value={origin} onChange={setOrigin} placeholder="Atlanta or ATL" required ariaLabel="Flying from" />
             </label>
             <label>
               Flying to
