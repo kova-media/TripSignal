@@ -12,6 +12,13 @@ import { SITE_NAV_COLUMNS } from '@/lib/site-nav';
  * Sits outside .site-header-actions on purpose: mobile CSS hides the
  * actions block (bottom tab bar covers Profile/Create), but the Menu must
  * stay visible top-right on phones too.
+ *
+ * The panel and every group's links always render in the DOM, hidden by
+ * CSS when closed (Damian, Dec 16, 2026): after the footer columns were
+ * condensed away, click-only rendering meant crawlers no longer saw the
+ * Product/Tools/Explore links in served HTML. Closed state is
+ * display:none plus aria-hidden and tabIndex -1, so it is invisible,
+ * non-interactive, and out of the tab order until opened.
  */
 export default function HeaderMenu() {
   const [open, setOpen] = useState(false);
@@ -84,52 +91,63 @@ export default function HeaderMenu() {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      {open ? (
-        <div className="header-menu-panel" id={panelId} role="navigation" aria-label="Site menu">
-          {SITE_NAV_COLUMNS.map((column) => {
-            const isExpanded = expanded === column.heading;
-            const groupId = `${panelId}-${column.heading.toLowerCase()}`;
-            return (
-              <div className="header-menu-group" key={column.heading}>
-                <button
-                  type="button"
-                  className="header-menu-group-button"
-                  aria-expanded={isExpanded}
-                  aria-controls={groupId}
-                  onClick={() => setExpanded(isExpanded ? null : column.heading)}
+      <div
+        className={`header-menu-panel${open ? '' : ' is-closed'}`}
+        id={panelId}
+        role="navigation"
+        aria-label="Site menu"
+        aria-hidden={!open}
+      >
+        {SITE_NAV_COLUMNS.map((column) => {
+          const isExpanded = expanded === column.heading;
+          const groupId = `${panelId}-${column.heading.toLowerCase()}`;
+          return (
+            <div className="header-menu-group" key={column.heading}>
+              <button
+                type="button"
+                className="header-menu-group-button"
+                aria-expanded={isExpanded}
+                aria-controls={groupId}
+                tabIndex={open ? 0 : -1}
+                onClick={() => setExpanded(isExpanded ? null : column.heading)}
+              >
+                {column.heading}
+                <svg
+                  className={`header-menu-chevron${isExpanded ? ' is-open' : ''}`}
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  {column.heading}
-                  <svg
-                    className={`header-menu-chevron${isExpanded ? ' is-open' : ''}`}
-                    viewBox="0 0 24 24"
-                    width="15"
-                    height="15"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </button>
-                {isExpanded ? (
-                  <ul className="header-menu-links" id={groupId}>
-                    {column.links.map((link) => (
-                      <li key={link.href}>
-                        <a href={link.href} onClick={() => close()}>
-                          {link.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <ul
+                className={`header-menu-links${isExpanded ? '' : ' is-collapsed'}`}
+                id={groupId}
+                aria-hidden={!isExpanded}
+              >
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      tabIndex={open && isExpanded ? 0 : -1}
+                      onClick={() => close()}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

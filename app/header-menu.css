@@ -61,6 +61,10 @@
   animation: header-menu-in .14s ease-out;
 }
 
+/* Panel always renders so crawlers see the nav links in served HTML;
+   closed state is fully removed from layout, hit-testing, and tab order. */
+.header-menu-panel.is-closed { display: none; }
+
 @keyframes header-menu-in {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
@@ -103,6 +107,9 @@
   margin: 0 0 8px;
   padding: 0 0 0 12px;
 }
+
+/* Collapsed groups stay in the DOM for crawlers, hidden until expanded. */
+.header-menu-links.is-collapsed { display: none; }
 
 .header-menu-links a {
   display: block;
