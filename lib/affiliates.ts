@@ -1,3 +1,5 @@
+import { COVERED_AIRPORTS } from './covered-airports';
+
 export type AffiliateVertical = 'hotels' | 'cars' | 'activities' | 'transfers' | 'parking' | 'insurance' | 'sim' | 'trains_buses';
 
 export interface AffiliateContext {
@@ -66,7 +68,40 @@ const destinationMetadataByIata: Record<string, { city: string; countryCode: str
   SYD: { city: 'Sydney', countryCode: 'AU' }, MEL: { city: 'Melbourne', countryCode: 'AU' }, AKL: { city: 'Auckland', countryCode: 'NZ' },
 };
 
-const klookCities: Record<string, { id: number; page: string; dest: string }> = {
+// US/Canada/Cancún IDs verified Dec 17, 2026: each ID came from an
+// indexed Klook destination URL, then the hotel city page was opened
+// and its title checked against the city. Newark and St. Louis have no
+// Klook city page at all (Newark maps to New York below, which is where
+// EWR travelers are headed anyway; St. Louis simply gets no Klook
+// cards). Salt Lake City is hotels-only — its destination page 404s.
+const klookCities: Record<string, { id: number; page: string; dest: string | null }> = {
+  atlanta: { id: 365257, page: '365257-atlanta-hotels', dest: 'atlanta' },
+  baltimore: { id: 700852, page: '700852-baltimore-hotels', dest: 'baltimore' },
+  boston: { id: 167, page: '167-boston-hotels', dest: 'boston' },
+  cancun: { id: 540, page: '540-cancun-hotels', dest: 'cancun' },
+  charlotte: { id: 700838, page: '700838-charlotte-hotels', dest: 'charlotte' },
+  chicago: { id: 701807, page: '701807-chicago-hotels', dest: 'chicago' },
+  dallas: { id: 76792, page: '76792-dallas-hotels', dest: 'dallas' },
+  denver: { id: 365301, page: '365301-denver-hotels', dest: 'denver' },
+  detroit: { id: 700931, page: '700931-detroit-hotels', dest: 'detroit' },
+  'fort lauderdale': { id: 365261, page: '365261-fort-lauderdale-hotels', dest: 'fort-lauderdale' },
+  houston: { id: 90932, page: '90932-houston-hotels', dest: 'houston' },
+  'las vegas': { id: 136, page: '136-las-vegas-hotels', dest: 'las-vegas' },
+  'los angeles': { id: 124, page: '124-los-angeles-hotels', dest: 'los-angeles' },
+  miami: { id: 198, page: '198-miami-hotels', dest: 'miami' },
+  minneapolis: { id: 700048, page: '700048-minneapolis-hotels', dest: 'minneapolis' },
+  newark: { id: 93, page: '93-new-york-hotels', dest: 'new-york' },
+  'new york': { id: 93, page: '93-new-york-hotels', dest: 'new-york' },
+  orlando: { id: 700841, page: '700841-orlando-hotels', dest: 'orlando' },
+  philadelphia: { id: 80779, page: '80779-philadelphia-hotels', dest: 'philadelphia' },
+  phoenix: { id: 365305, page: '365305-phoenix-hotels', dest: 'phoenix' },
+  'salt lake city': { id: 78783, page: '78783-salt-lake-city-hotels', dest: null },
+  'san diego': { id: 330, page: '330-san-diego-hotels', dest: 'san-diego' },
+  'san francisco': { id: 129, page: '129-san-francisco-hotels', dest: 'san-francisco' },
+  seattle: { id: 465, page: '465-seattle-hotels', dest: 'seattle' },
+  tampa: { id: 365387, page: '365387-tampa-hotels', dest: 'tampa' },
+  toronto: { id: 535, page: '535-toronto-hotels', dest: 'toronto' },
+  washington: { id: 166, page: '166-washington-dc-hotels', dest: 'washington-dc' },
   amsterdam: { id: 90, page: '90-amsterdam-hotels', dest: 'amsterdam' },
   bangkok: { id: 27, page: '27-bangkok-hotels', dest: 'bangkok' },
   barcelona: { id: 108, page: '108-barcelones-hotels', dest: 'barcelona' },
@@ -96,12 +131,22 @@ const yesimCountrySlugs: Record<string, string> = {
   JP: 'japan',
   AT: 'austria',
   PL: 'poland',
+  // US page opened and verified Dec 17, 2026 (real eSIM plans, T-Mobile/AT&T).
+  US: 'united-states',
+  MX: 'mexico',
 };
 
 // EKTA country pages, from ektatraveling.com/sitemap-countries.xml
 // (Nov 24 2026). Europe: /travel-insurance-for-europe/<slug>/,
 // Asia: /travel-insurance-for-asia/<slug>/.
-const ektaCountryPages: Record<string, { region: 'europe' | 'asia'; slug: string }> = {
+const ektaCountryPages: Record<string, { region: 'europe' | 'asia' | 'america'; slug: string }> = {
+  // EKTA does cover travel TO the US: /travel-insurance-for-america/usa/
+  // is in its own sitemap (checked Dec 17, 2026), alongside Canada and
+  // Mexico. Cover starts when you cross a border, which is exactly why
+  // it's wrong for domestic trips and right for arrivals.
+  US: { region: 'america', slug: 'usa' },
+  CA: { region: 'america', slug: 'canada' },
+  MX: { region: 'america', slug: 'mexico' },
   NL: { region: 'europe', slug: 'netherlands' },
   TH: { region: 'asia', slug: 'thailand' },
   ES: { region: 'europe', slug: 'spain' },
@@ -221,6 +266,51 @@ export function getAffiliateConfig(vertical: AffiliateVertical) {
   return { vertical, label: verticalLabels[vertical], provider, destination, configured: Boolean(destination) };
 }
 
+// Which cards make sense for a TRIP (Dec 17, 2026, Damian's correction:
+// somebody flying Europe to the US absolutely might need a SIM when they
+// land). SIM and insurance hide only for clearly domestic trips — origin
+// and destination in the same country. Different countries means the
+// traveler arrives somewhere foreign, so both cards show, US eSIM and
+// EKTA's USA page included. Unknown origin also shows them: hiding a
+// useful card because we don't know where they started is the worse
+// error. Covered airports are all US except Cancún, which catches US
+// codes the metadata map doesn't list yet.
+export function isUsDestination(context: AffiliateContext = {}) {
+  const code = context.destination?.toUpperCase();
+  if (context.destinationCountryCode) return context.destinationCountryCode.toUpperCase() === 'US';
+  if (!code) return false;
+  if (destinationMetadataByIata[code]) return destinationMetadataByIata[code].countryCode === 'US';
+  return COVERED_AIRPORTS.includes(code) && code !== 'CUN';
+}
+
+function countryOf(code?: string) {
+  if (!code) return undefined;
+  const upper = code.toUpperCase();
+  if (destinationMetadataByIata[upper]) return destinationMetadataByIata[upper].countryCode;
+  if (upper === 'CUN') return 'MX';
+  return COVERED_AIRPORTS.includes(upper) ? 'US' : undefined;
+}
+
+function isDomesticTrip(context: AffiliateContext) {
+  const originCountry = countryOf(context.origin);
+  const destinationCountry = context.destinationCountryCode?.toUpperCase() ?? countryOf(context.destination);
+  return Boolean(originCountry && destinationCountry && originCountry === destinationCountry);
+}
+
+export function affiliateVerticalsFor(context: AffiliateContext = {}): AffiliateVertical[] {
+  const all: AffiliateVertical[] = ['hotels', 'cars', 'trains_buses', 'activities', 'insurance', 'sim'];
+  const metadata = context.destination ? destinationMetadataByIata[context.destination.toUpperCase()] : undefined;
+  const resolved: AffiliateContext = { ...context, ...(metadata ? { destinationCity: metadata.city, destinationCountryCode: metadata.countryCode } : {}) };
+  // A card only shows when its link is actually for this destination.
+  // Generic partner homepages pretending to be Las Vegas were the bug
+  // Damian caught; an unmapped city gets fewer cards, or none.
+  return all.filter((vertical) => {
+    if ((vertical === 'insurance' || vertical === 'sim') && isDomesticTrip(resolved)) return false;
+    if (vertical === 'insurance') return Boolean(resolved.destinationCountryCode && ektaCountryPages[resolved.destinationCountryCode.toUpperCase()]);
+    return buildDestinationDeepLink(vertical, resolved, '') !== null;
+  });
+}
+
 export function buildAffiliateUrl(vertical: AffiliateVertical, context: AffiliateContext = {}) {
   const config = getAffiliateConfig(vertical);
   if (!config?.destination) return null;
@@ -228,8 +318,10 @@ export function buildAffiliateUrl(vertical: AffiliateVertical, context: Affiliat
   const metadata = context.destination ? destinationMetadataByIata[context.destination.toUpperCase()] : undefined;
   const resolvedContext: AffiliateContext = {
     ...context,
-    ...(metadata && !context.destinationCity ? { destinationCity: metadata.city } : {}),
-    ...(metadata && !context.destinationCountryCode ? { destinationCountryCode: metadata.countryCode } : {}),
+    // Our metadata wins over the autocomplete lookup: EWR resolves to
+    // "New York" there, which would lose Newark's own cars and FlixBus
+    // links. Klook still maps Newark to New York on purpose.
+    ...(metadata ? { destinationCity: metadata.city, destinationCountryCode: metadata.countryCode } : {}),
   };
 
   const deepLink = buildDestinationDeepLink(vertical, resolvedContext, config.destination);
@@ -297,7 +389,11 @@ function buildDestinationDeepLink(vertical: AffiliateVertical, context: Affiliat
 
   if (vertical === 'activities') {
     const klookCity = klookCities[city.toLowerCase()];
-    if (!klookCity) return null;
+    // Charlotte, Minneapolis, Detroit and Baltimore have hotel pages
+    // worth linking but almost nothing to do on Klook (one tour, game
+    // tickets, a token listing — checked Dec 17, 2026), so their
+    // activities card hides rather than embarrassing the link.
+    if (!klookCity?.dest || ['charlotte', 'minneapolis', 'detroit', 'baltimore'].includes(city.toLowerCase())) return null;
     // Klook's city hub page (things to do in the city). Verified Nov 24
     // for all 12 cities via redirect traces through the wrapper.
     const destination = new URL(`https://www.klook.com/destination/c${klookCity.id}-${klookCity.dest}/`);

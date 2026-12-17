@@ -143,7 +143,7 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
   const [destinationSearch, setDestinationSearch] = useState('');
   const [destinationCoordinate, setDestinationCoordinate] = useState<Coordinate | undefined>();
   const [cabin, setCabin] = useState('Economy');
-  const [budget, setBudget] = useState('1000');
+  const [budget, setBudget] = useState(''); // blank on purpose (Dec 17): $1000 anchored people and made every fare look like a hit; deal links still prefill
   const [passengers, setPassengers] = useState('1');
   const [specificDate, setSpecificDate] = useState('');
   const [airlineMode, setAirlineMode] = useState('all');
@@ -289,7 +289,7 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
   };
 
   function buildWatch() {
-    if (!origin || (destinationMode === 'airport' && !destinationAirport) || !email.trim()) return;
+    if (!origin || (destinationMode === 'airport' && !destinationAirport) || !email.trim() || !(Number(budget) > 0)) { if (!(Number(budget) > 0)) document.getElementById('discovery-budget')?.focus(); return; }
     const effectiveDateRange = specificDate ? 'Custom dates' : dateRange;
     const params = new URLSearchParams({ origin, destinationMode, ...(destinationMode === 'region' ? { region } : { destinationAirport }), ...(budget ? { price: budget } : {}), passengers, cabin: cabinParam(cabin), airlineMode, maxStops: stops, tripLength, dateRange: effectiveDateRange, ...(specificDate ? { dateStart: specificDate, dateEnd: specificDate } : {}), frequency, email: email.trim() });
     window.location.href = `/alerts?${params.toString()}`;
@@ -312,7 +312,7 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
           </div>
           <div className="discovery-field"><label>Where</label><div className="discovery-options"><button type="button" className={destinationMode === 'region' ? 'active' : ''} onClick={() => setDestinationMode('region')}>Region</button><button type="button" className={destinationMode === 'airport' ? 'active' : ''} onClick={() => setDestinationMode('airport')}>Specific airport</button></div></div>
           {!hideDestinationSearch && (destinationMode === 'region' ? <div className="discovery-field"><label htmlFor="discovery-region">Region</label><select id="discovery-region" value={region} onChange={(event) => setRegion(event.target.value)}>{regions.map((item) => <option key={item} value={item}>{item}</option>)}</select></div> : <AirportSearch label="To" value={destinationSearch} code={destinationAirport} onSelect={(airport) => { setDestinationAirport(airport.iata_code); setDestinationSearch(`${airport.municipality || airport.name} (${airport.iata_code})`); setDestinationCoordinate(airport.latitude != null && airport.longitude != null ? [airport.longitude, airport.latitude] : undefined); }} placeholder="Search city or airport" />)}
-          <div className="discovery-field"><label htmlFor="discovery-budget">Target price</label><div className="input-prefix"><b>$</b><input id="discovery-budget" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value.replace(/[^0-9]/g, ''))} /></div></div>
+          <div className="discovery-field"><label htmlFor="discovery-budget">Target price</label><div className="input-prefix"><b>$</b><input id="discovery-budget" inputMode="numeric" placeholder="250" required aria-required="true" value={budget} onChange={(event) => setBudget(event.target.value.replace(/[^0-9]/g, ''))} /></div></div>
           <div className="discovery-field"><label>Travel window</label><select id="discovery-window" value={dateRange} onChange={(event) => setDateRange(event.target.value)}><option>Next 3 months</option><option>Next 6 months</option><option>Next 9 months</option></select></div>
           <details className="discovery-advanced">
             <summary>More options <small>cabin, stops, airline, dates</small></summary>

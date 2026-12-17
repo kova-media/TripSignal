@@ -97,6 +97,7 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
     const specificDate = valueOf(root, 'discovery-date');
     const dateRange = specificDate ? 'Custom dates' : valueOf(root, 'discovery-window');
     const email = accountEmail ?? valueOf(root, 'discovery-email');
+    if (!(Number(valueOf(root, 'discovery-budget')) > 0)) { setError('Set a target price first — the fare you would actually book.'); root.querySelector<HTMLInputElement>('#discovery-budget')?.focus(); return; }
     const cabin = selectedCabin(root);
     const payload = { origin, destinationMode: 'airport', destination, tripType, maxPrice: Number(valueOf(root, 'discovery-budget')), airlineMode: valueOf(root, 'discovery-airline'), maxStops: valueOf(root, 'discovery-stops'), tripLength: valueOf(root, 'discovery-trip-length'), dateRange, ...(specificDate ? { dateStart: specificDate, dateEnd: specificDate } : {}), frequency: valueOf(root, 'discovery-frequency'), cabin: cabinParam(cabin), passengers: Number(valueOf(root, 'discovery-passengers')), email };
     setSubmitting(true); setSuccess(''); setError('');

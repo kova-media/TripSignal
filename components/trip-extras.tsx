@@ -1,4 +1,4 @@
-import type { AffiliateContext, AffiliateVertical } from '@/lib/affiliates';
+import { affiliateVerticalsFor, type AffiliateContext, type AffiliateVertical } from '@/lib/affiliates';
 
 const extras: Array<{ vertical: AffiliateVertical; title: string; description: string; icon: string }> = [
   { vertical: 'hotels', title: 'Hotels', description: 'Compare places to stay at your destination.', icon: 'hotel' },
@@ -19,6 +19,9 @@ const photoUrls: Partial<Record<AffiliateVertical, string>> = {
 };
 
 export default function TripExtras({ context }: { context: AffiliateContext }) {
+  const shown = affiliateVerticalsFor(context);
+  const cards = extras.filter((extra) => shown.includes(extra.vertical));
+  if (!cards.length) return null;
   return (
     <section className="trip-extras trip-extras-visible" aria-label="Complete your trip">
       <div className="trip-extras-heading">
@@ -29,9 +32,9 @@ export default function TripExtras({ context }: { context: AffiliateContext }) {
         <p>Useful travel services for the trip you are planning.</p>
       </div>
 
-      <div className="trip-extras-grid">
+      <div className="trip-extras-grid" data-count={cards.length}>
         <div className="trip-extras-row">
-          {extras.map((extra) => <TripExtraCard key={extra.vertical} extra={extra} context={context} />)}
+          {cards.map((extra) => <TripExtraCard key={extra.vertical} extra={extra} context={context} />)}
         </div>
       </div>
       <p className="trip-extras-disclosure">Some links above are affiliate links: if you book through them, TripSignal may earn a commission at no extra cost to you. It helps keep the free plan free.</p>
