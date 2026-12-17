@@ -133,8 +133,35 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     if (lowest) await db.query('insert into fare_observations (alert_id, price, offer, origin, destination_mode, destination, trip_type, cabin, departure_date, return_date, destination_airport) values ($1, $2, $3::jsonb, $4, $5, $6, $7, $8, $9, $10, $11)', [alertId, lowest.price, JSON.stringify(lowest), criteria.origin, criteria.destinationMode, criteria.destination.toUpperCase(), tripType, criteria.cabin, lowest.departureDate, tripType === 'one-way' ? null : lowest.returnDate, lowest.destination]);
     const qualifying = results.filter((offer) => offer.price < criteria.maxPrice).sort((a, b) => a.price - b.price).filter((offer, index, array) => index === array.findIndex((candidate) => candidate.id === offer.id)).slice(0, 10);
     if (qualifying.length === 0) { await markChecked(results.length, false); return { offers: [], emailed: false }; }
-    const ids = qualifying.map((offer) => offer.id); const existing = await db.query<{ offer_id: string }>('select offer_id from signals where alert_id = $1 and offer_id = any($2::text[])', [alertId, ids]); const sentIds = new Set(existing.rows.map((row) => row.offer_id)); const newOffers = qualifying.filter((offer) => !sentIds.has(offer.id));
-    if (newOffers.length === 0) { await markChecked(results.length, false); return { offers: qualifying, emailed: false }; }
+    const ids = qualifying.map((offer) => offer.id);
+    const existing = await db.query<{ offer_id: string; sent_at: string; reminder_sent_at: string | null }>('select offer_id, sent_at::text, reminder_sent_at::text from signals where alert_id = $1 and offer_id = any($2::text[])', [alertId, ids]);
+    const sentById = new Map(existing.rows.map((row) => [row.offer_id, row]));
+    const newOffers = qualifying.filter((offer) => !sentById.has(offer.id));
+    if (newOffers.length === 0) {
+      // Still-there reminder (Dec 17, 2026). Dedupe means an identical
+      // fare never alerts twice, so missing the one email used to end
+      // the story. If a check finds the same fare still under target
+      // at least a week after we first emailed it, send exactly one
+      // reminder for it — reminder_sent_at makes a second impossible.
+      // No click signal exists (email links go straight to Google
+      // Flights), so time is the only test. Paused or deleted watches
+      // never reach here; the worker only runs active alerts. Skipped
+      // when new fares emailed this run, so nobody gets two emails
+      // from one check.
+      const today = new Date().toISOString().slice(0, 10);
+      const weekAgo = Date.now() - 7 * 86_400_000;
+      const reminders = qualifying.filter((offer) => {
+        const signal = sentById.get(offer.id);
+        return signal && !signal.reminder_sent_at && new Date(signal.sent_at).getTime() <= weekAgo && offer.departureDate >= today;
+      });
+      if (reminders.length) {
+        await sendFareSignalEmail(email, reminders, criteria as Parameters<typeof sendFareSignalEmail>[2], { reminder: true });
+        await db.query('update signals set reminder_sent_at = now() where alert_id = $1 and offer_id = any($2::text[]) and reminder_sent_at is null', [alertId, reminders.map((offer) => offer.id)]);
+        await markChecked(results.length, true);
+        return { offers: reminders, emailed: true };
+      }
+      await markChecked(results.length, false); return { offers: qualifying, emailed: false };
+    }
     await sendFareSignalEmail(email, newOffers, criteria as Parameters<typeof sendFareSignalEmail>[2]);
     const cheapestOffer = newOffers[0];
     if (cheapestOffer) {

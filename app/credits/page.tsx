@@ -39,11 +39,11 @@ export default function CreditsPage() {
               <li key={code} className="credits-item">
                 <span className="credits-thumb">
                   <Image
-                    src={cityPhotoUrl(photo, 320)}
+                    src={cityPhotoUrl(photo, 128)}
                     alt={photo.alt}
-                    width={320}
-                    height={180}
-                    sizes="(max-width: 640px) 50vw, 400px"
+                    width={128}
+                    height={96}
+                    sizes="64px"
                     loading="lazy"
                     style={{ objectPosition: photo.focal }}
                   />
@@ -68,7 +68,7 @@ export default function CreditsPage() {
             {Object.values(TOPIC_PHOTOS).map((photo) => (
               <li key={photo.source} className="credits-item">
                 <span className="credits-thumb">
-                  <Image src={topicPhotoUrl(photo, 480)} alt={photo.alt} width={480} height={270} sizes="(max-width: 640px) 100vw, 400px" loading="lazy" style={{ objectPosition: photo.focal }} />
+                  <Image src={topicPhotoUrl(photo, 128)} alt={photo.alt} width={128} height={96} sizes="64px" loading="lazy" style={{ objectPosition: photo.focal }} />
                 </span>
                 <span>
                   <strong>{photo.label}</strong>
@@ -93,12 +93,16 @@ export default function CreditsPage() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-        .credits-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-        .credits-item{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}.credits-item>span:last-child{padding:13px 16px 15px}
-        .credits-thumb{display:block;height:150px;overflow:hidden}@media(max-width:980px){.credits-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.credits-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.credits-thumb{height:84px}.credits-item>span:last-child{padding:10px 12px}}
+        /* Dense credit rows (Dec 17, 2026): this page is a reference list,
+           and with photos for every covered airport it runs past a
+           hundred entries. Small thumbs, tight rows, no big cards. */
+        .credits-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+        .credits-item{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);min-width:0}
+        .credits-thumb{flex:0 0 64px;width:64px;height:44px;border-radius:7px;overflow:hidden}
         .credits-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-        .credits-item strong{display:block;color:var(--ink);font-size:15px}
-        .credits-meta{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+        .credits-item strong{display:block;color:var(--ink);font-size:13.5px;line-height:1.3}
+        .credits-meta{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:1px}
+        @media(max-width:720px){.credits-list{grid-template-columns:1fr}.credits-thumb{flex-basis:56px;width:56px;height:40px}}
       `,
         }}
       />

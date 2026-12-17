@@ -37,8 +37,8 @@ export default function KansasPage() {
             <h2>Home</h2>
             <p>
               TripSignal was built in Kansas, by someone who got tired of checking flight
-              prices by hand. It watches fares around the clock and emails you the moment
-              one drops under the price you set — so you don&rsquo;t have to keep looking.
+              prices by hand. It checks fares on a schedule and emails you when a check finds
+              one under the price you set — so you don&rsquo;t have to keep looking.
             </p>
           </section>
           <section>

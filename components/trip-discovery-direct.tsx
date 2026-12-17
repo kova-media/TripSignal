@@ -8,6 +8,29 @@ import DestinationChooser from '@/components/destination-chooser';
 import FarePreview from '@/components/fare-preview';
 import styles from './trip-discovery-direct.module.css';
 import { specificDatesError } from '@/components/date-mode-toggle';
+import { GUIDANCE_MIN_OBSERVATIONS, targetRead, type FareGuidance } from '@/lib/fare-guidance-shared';
+
+type FirstCheck = { live: 'running' | 'after-verification'; guidance: FareGuidance | null; target: number; frequency: string };
+const money = (value: number) => `$${Math.round(value).toLocaleString()}`;
+const shortDate = (value: string | null) => { if (!value) return ''; const d = new Date(value); return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
+
+function FirstCheckCard({ check }: { check: FirstCheck }) {
+  const g = check.guidance;
+  const cadence = check.frequency === 'Daily' ? 'every day' : check.frequency === 'Monthly' ? 'once a month' : 'once a week';
+  return (
+    <span className={styles.firstCheck}>
+      {g?.available && g.lowest != null ? (
+        <span>Cheapest we've observed on this route: <strong>{money(g.lowest)}</strong>{g.lowestAt ? ` on ${shortDate(g.lowestAt)}` : ''}{g.observations >= GUIDANCE_MIN_OBSERVATIONS && g.median != null ? <>, typically around {money(g.median)} across {g.observations} checks</> : <> ({g.observations} {g.observations === 1 ? 'sighting' : 'sightings'} so far)</>}. </span>
+      ) : (
+        <span>We haven't observed this route yet, so your watch starts the history. </span>
+      )}
+      {g && targetRead(g, check.target) ? <span>{targetRead(g, check.target)} </span> : null}
+      <span>{check.live === 'running'
+        ? `Your first live check is running now — if a fare's already under ${money(check.target)}, the email follows in a few minutes. After that we check ${cadence}.`
+        : `Once you click the sign-in link, the first check runs within a day, then ${cadence}.`}</span>
+    </span>
+  );
+}
 
 type DiscoveryDirectProps = { children?: ReactNode; accountEmail?: string | null };
 type TripType = 'round-trip' | 'one-way';
@@ -28,6 +51,7 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState('');
+  const [firstCheck, setFirstCheck] = useState<FirstCheck | null>(null);
   const [error, setError] = useState('');
   const [tripType, setTripType] = useState<TripType>('round-trip');
   const [controlsHost, setControlsHost] = useState<HTMLElement | null>(null);
@@ -107,7 +131,7 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
     if (!(Number(valueOf(root, 'discovery-budget')) > 0)) { setError('Set a target price first — the fare you would actually book.'); root.querySelector<HTMLInputElement>('#discovery-budget')?.focus(); return; }
     const cabin = selectedCabin(root);
     const payload = { origin, destinationMode: 'airport', destination, tripType, maxPrice: Number(valueOf(root, 'discovery-budget')), airlineMode: valueOf(root, 'discovery-airline'), maxStops: valueOf(root, 'discovery-stops'), tripLength: valueOf(root, 'discovery-trip-length') || '1–3 weeks', dateRange, ...(specific ? { dateStart: specificDate, dateEnd: tripType === 'one-way' ? specificDate : returnDate } : {}), frequency: valueOf(root, 'discovery-frequency'), cabin: cabinParam(cabin), passengers: Number(valueOf(root, 'discovery-passengers')), email };
-    setSubmitting(true); setSuccess(''); setError('');
+    setSubmitting(true); setSuccess(''); setFirstCheck(null); setError('');
     try {
       const response = await fetch('/api/alerts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const data = await response.json();
@@ -119,6 +143,7 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
         : data.signInEmailSent ? 'Alert created. Check your email for your TripSignal sign-in link.' : 'Alert created. TripSignal is now watching this fare.';
       if (data.warning) message += ` Warning: ${data.warning}`;
       setSuccess(message);
+      if (data.firstCheck) setFirstCheck(data.firstCheck as FirstCheck);
       router.refresh();
     } catch (err) { setError(err instanceof Error ? err.message : 'Could not create alert.'); }
     finally { setSubmitting(false); }
@@ -140,7 +165,7 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
       {controlsHost && createPortal(<>{tripTypeSelector}</>, controlsHost)}
       <DestinationChooser />
       <FarePreview />
-      {success && <p className={`${styles.message} discovery-direct-success`} role="status">{success}</p>}
+      {success && <p className={`${styles.message} ${styles.successCard} discovery-direct-success`} role="status">{success}{firstCheck && <FirstCheckCard check={firstCheck} />}</p>}
       {error && <p className={`${styles.message} ${styles.error} discovery-direct-error`} role="alert">{error}</p>}
       {submitting && <p className={`${styles.message} ${styles.status} discovery-direct-status`} role="status">Creating your alert…</p>}
       {children}

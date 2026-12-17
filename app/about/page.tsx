@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: "TripSignal monitors flight fares around the clock and emails you when a fare matches your criteria.",
+  description: "TripSignal monitors flight fares on the schedule you pick and emails you when a fare matches your criteria.",
   path: "/about",
 });
 

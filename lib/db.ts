@@ -145,6 +145,10 @@ export async function ensureSchema() {
 
       create index if not exists signals_alert_idx on signals (alert_id, sent_at desc);
       alter table signals add column if not exists sms_failed boolean not null default false;
+      -- One still-there reminder per fare (Dec 17, 2026): dedupe means
+      -- an identical fare never alerts twice, so a fare still under
+      -- target a week later earns exactly one reminder, then silence.
+      alter table signals add column if not exists reminder_sent_at timestamptz;
 
       create table if not exists alert_runs (
         id uuid primary key default gen_random_uuid(),

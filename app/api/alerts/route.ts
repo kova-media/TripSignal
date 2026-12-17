@@ -7,6 +7,7 @@ import { REGION_NAMES } from '@/lib/flights/provider';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { recordUserLocation } from '@/lib/location';
 import { DAILY_PRO_ERROR, isProAccount } from '@/lib/entitlements';
+import { getFareGuidance } from '@/lib/fare-guidance';
 
 // The first fare check runs after the response (see below) and a region
 // search can take minutes, so give this route the full Hobby window.
@@ -162,8 +163,23 @@ export async function POST(request: Request) {
     } finally { client.release(); }
 
     if (!isAnonymous && userId) await recordUserLocation(userId);
+    // Instant first look (Dec 17, 2026): what we've already observed
+    // for this route, so creating a watch gives something back right
+    // away. History only. Signed-in watches also get the existing live
+    // first check below (it was already running; it just never told
+    // anyone unless a fare qualified). Signed-out watches don't get a
+    // live search until the owner verifies, so no credits burn on
+    // unverified addresses.
+    const guidance = destinationMode === 'region' ? null
+      : await getFareGuidance({ origin, destination: criteria.destination, destinationMode, tripType, cabin }).catch(() => null);
+    const firstCheck = {
+      live: isAnonymous ? 'after-verification' : 'running',
+      guidance,
+      target: maxPrice,
+      frequency: criteria.frequency,
+    };
     if (isAnonymous) {
-      return NextResponse.json({ alertId, active: false, pendingVerification: true, accountCreated: true, signInEmailSent, offers: [], confirmationSent: false });
+      return NextResponse.json({ alertId, active: false, pendingVerification: true, accountCreated: true, signInEmailSent, offers: [], confirmationSent: false, firstCheck });
     }
 
     // The confirmation email and the first fare check run after the
@@ -178,7 +194,7 @@ export async function POST(request: Request) {
       catch (error) { console.error('TripSignal initial alert search error:', error); }
     });
 
-    return NextResponse.json({ alertId, active: true, accountCreated: !currentUser, signInEmailSent, offers: [] });
+    return NextResponse.json({ alertId, active: true, accountCreated: !currentUser, signInEmailSent, offers: [], firstCheck });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Could not create alert.';
     console.error('TripSignal alert creation error:', error);

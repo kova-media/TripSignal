@@ -85,8 +85,8 @@ export default function FlyingWithKidsGuidePage() {
             <p>
               A $30 drop per person is $120 for a family of four — which is why fare
               alerts pay off faster on family trips. Set a watch for your dates with
-              a target price per person, and you&rsquo;ll get an email the moment
-              the fare lands there. It costs nothing to watch while you&rsquo;re
+              a target price per person, and you&rsquo;ll get an email when a check finds
+              the fare there. It costs nothing to watch while you&rsquo;re
               still deciding.
             </p>
           </section>

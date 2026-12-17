@@ -83,7 +83,7 @@ export default function LastMinuteFlightsGuidePage() {
             <p>
               If your dates are set but you haven&rsquo;t bought yet, set a fare watch
               with your target price and let it check for you. If the fare drops, you
-              get an email the moment it does — which beats refreshing the booking
+              get an email when a check finds it — which beats refreshing the booking
               page every few hours. If it never drops, you&rsquo;ve lost nothing and
               you still book when you have to.
             </p>
