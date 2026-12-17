@@ -268,6 +268,8 @@ export default function TripDiscovery({ hideDestinationSearch = false, tripType 
       if (/^\d{4}-\d{2}-\d{2}$/.test(endParam) && endParam > startParam) setReturnDate(endParam);
       changed = true;
     }
+    const passengersParam = Number(params.get('passengers'));
+    if (Number.isInteger(passengersParam) && passengersParam >= 1 && passengersParam <= 9) { setPassengers(String(passengersParam)); changed = true; }
     const windowParam = params.get('dateRange') ?? '';
     if (['Next 3 months', 'Next 6 months', 'Next 9 months'].includes(windowParam)) { setDateRange(windowParam); changed = true; }
     if (!changed) return;

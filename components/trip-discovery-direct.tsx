@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import TripDiscovery from '@/components/trip-discovery';
 import DestinationChooser from '@/components/destination-chooser';
 import FarePreview from '@/components/fare-preview';
+import PasteFlightsLink from '@/components/paste-flights-link';
 import styles from './trip-discovery-direct.module.css';
 import { specificDatesError } from '@/components/date-mode-toggle';
 import { GUIDANCE_MIN_OBSERVATIONS, targetRead, type FareGuidance } from '@/lib/fare-guidance-shared';
@@ -161,6 +162,7 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
 
   return (
     <div className={`${styles.wrapper}${accountEmail ? ' account-bound' : ''}${tripType === 'one-way' ? ` ${styles.oneWay}` : ''}`} data-trip-discovery-direct onClickCapture={handleClick} aria-busy={submitting}>
+      <PasteFlightsLink />
       <TripDiscovery hideDestinationSearch tripType={tripType} />
       {controlsHost && createPortal(<>{tripTypeSelector}</>, controlsHost)}
       <DestinationChooser />
