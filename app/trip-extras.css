@@ -226,3 +226,9 @@
 @media (min-width: 1001px) {
   .trip-extras-grid[data-count="4"], .trip-extras-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+/* One verified card (Destin, Kona, Oakland...) reads as a deliberate
+   single offer, capped instead of stranded in a third of the row. */
+@media (min-width: 621px) {
+  .trip-extras-grid[data-count="1"] { grid-template-columns: minmax(0, 440px) !important; }
+}

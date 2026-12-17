@@ -37,11 +37,167 @@ const verticalLabels: Record<AffiliateVertical, string> = {
   hotels: 'Hotels', cars: 'Rental cars', activities: 'Things to do', transfers: 'Airport transfers', parking: 'Airport parking', insurance: 'Travel insurance', sim: 'SIM cards', trains_buses: 'Trains & buses',
 };
 
-const discoverCarsCountrySlugs: Record<string, string> = {
-  AR: 'argentina', AT: 'austria', AU: 'australia', BE: 'belgium', BR: 'brazil', CA: 'canada', CH: 'switzerland', CL: 'chile', CN: 'china',
-  CZ: 'czech-republic', DE: 'germany', DK: 'denmark', ES: 'spain', FR: 'france', GB: 'united-kingdom', GR: 'greece', HR: 'croatia',
-  HU: 'hungary', IE: 'ireland', IN: 'india', IT: 'italy-mainland', JP: 'japan', KR: 'south-korea', MX: 'mexico', NL: 'netherlands',
-  NZ: 'new-zealand', PT: 'portugal', SG: 'singapore', TH: 'thailand', TR: 'turkey', US: 'united-states', ZA: 'south-africa',
+// Discover Cars paths verified Dec 17, 2026: each fetched and its
+// title checked against the airport. Airport pages wherever the
+// site has one; ECP and PBI use city pages because they don't.
+// 'betonville' and 'baltimor' are the site's own spellings.
+const discoverCarsPathsByIata: Record<string, string> = {
+  ABQ: 'usa-new-mexico/albuquerque/abq',
+  ALB: 'usa-new-york/albany/alb',
+  ANC: 'usa-alaska/anchorage/anc',
+  ATL: 'usa-georgia/atlanta/atl',
+  AUS: 'usa-texas/austin/aus',
+  BDL: 'usa-connecticut/windsor-locks/bdl',
+  BHM: 'usa-alabama/birmingham/bhm',
+  BNA: 'usa-tennessee/nashville/bna',
+  BOI: 'usa-idaho/boise/boi',
+  BOS: 'usa-massachusetts/boston/bos',
+  BUF: 'usa-new-york/buffalo/buf',
+  BWI: 'usa-maryland/baltimor/bwi',
+  BZN: 'usa-montana/bozeman/bzn',
+  CAE: 'usa-south-carolina/columbia/cae',
+  CHS: 'usa-south-carolina/charleston/chs',
+  CID: 'usa-iowa/cedar-rapids/cid',
+  CLE: 'usa-ohio/cleveland/cle',
+  CLT: 'usa-north-carolina/charlotte/clt',
+  CMH: 'usa-ohio/columbus/cmh',
+  COS: 'usa-colorado/colorado-springs/cos',
+  CUN: 'mexico/cancun',
+  CVG: 'usa-kentucky/cincinnati/cvg',
+  DAL: 'usa-texas/dallas/dal',
+  DCA: 'usa-virginia/arlington/dca',
+  DEN: 'usa-colorado/denver/den',
+  DFW: 'usa-texas/dallas/dfw',
+  DSM: 'usa-iowa/des-moines/dsm',
+  DTW: 'usa-michigan/detroit/dtw',
+  ECP: 'usa-florida/panama-city-beach',
+  ELP: 'usa-texas/el-paso/elp',
+  EWR: 'usa-new-jersey/newark/ewr',
+  FAT: 'usa-california/fresno/fat',
+  FLL: 'usa-florida/fort-lauderdale/fll',
+  GEG: 'usa-washington/spokane/geg',
+  GRR: 'usa-michigan/grand-rapids/grr',
+  GSP: 'usa-south-carolina/greenville/gsp',
+  HNL: 'usa-hawaii/honolulu/hnl',
+  HOU: 'usa-texas/houston/hou',
+  HSV: 'usa-alabama/huntsville/hsv',
+  IAD: 'usa-virginia/dulles/iad',
+  IAH: 'usa-texas/houston/iah',
+  ICT: 'usa-kansas/wichita/ict',
+  IND: 'usa-indiana/indianapolis/ind',
+  JAN: 'usa-mississippi/jackson/jan',
+  JAX: 'usa-florida/jacksonville/jax',
+  JFK: 'usa-new-york/new-york/jfk',
+  KOA: 'usa-hawaii/kailua-kona/koa',
+  LAS: 'usa-nevada/las-vegas/las',
+  LAX: 'usa-california/los-angeles/lax',
+  LBB: 'usa-texas/lubbock/lbb',
+  LEX: 'usa-kentucky/lexington/lex',
+  LGA: 'usa-new-york/new-york/lga',
+  LGB: 'usa-california/long-beach/lgb',
+  LIH: 'usa-hawaii/lihue/lih',
+  LIT: 'usa-arkansas/little-rock/lit',
+  MCI: 'usa-missouri/kansas-city/mci',
+  MCO: 'usa-florida/orlando/mco',
+  MDT: 'usa-pennsylvania/middletown/mdt',
+  MDW: 'usa-illinois/chicago/mdw',
+  MEM: 'usa-tennessee/memphis/mem',
+  MIA: 'usa-florida/miami/mia',
+  MKE: 'usa-wisconsin/milwaukee/mke',
+  MSN: 'usa-wisconsin/madison/msn',
+  MSP: 'usa-minnesota/minneapolis/msp',
+  MSY: 'usa-louisiana/new-orleans/msy',
+  MYR: 'usa-south-carolina/myrtle-beach/myr',
+  OAK: 'usa-california/oakland/oak',
+  OGG: 'usa-hawaii/kahului/ogg',
+  OKC: 'usa-oklahoma/oklahoma-city/okc',
+  OMA: 'usa-nebraska/omaha/oma',
+  ONT: 'usa-california/ontario/ont',
+  ORD: 'usa-illinois/chicago/ord',
+  ORF: 'usa-virginia/norfolk/orf',
+  PBI: 'usa-florida/west-palm-beach',
+  PDX: 'usa-oregon/portland/pdx',
+  PHL: 'usa-pennsylvania/philadelphia/phl',
+  PHX: 'usa-arizona/phoenix/phx',
+  PIT: 'usa-pennsylvania/pittsburgh/pit',
+  PNS: 'usa-florida/pensacola/pns',
+  PSP: 'usa-california/palm-springs/psp',
+  PWM: 'usa-maine/portland/pwm',
+  RDU: 'usa-north-carolina/raleigh/rdu',
+  RIC: 'usa-virginia/richmond/ric',
+  RNO: 'usa-nevada/reno/rno',
+  ROC: 'usa-new-york/rochester/roc',
+  RSW: 'usa-florida/fort-myers/rsw',
+  SAN: 'usa-california/san-diego/san',
+  SAT: 'usa-texas/san-antonio/sat',
+  SAV: 'usa-georgia/savannah/sav',
+  SDF: 'usa-kentucky/louisville/sdf',
+  SEA: 'usa-washington/seattle/sea',
+  SFO: 'usa-california/san-francisco/sfo',
+  SJC: 'usa-california/san-jose/sjc',
+  SLC: 'usa-utah/salt-lake-city/slc',
+  SMF: 'usa-california/sacramento/smf',
+  SNA: 'usa-california/santa-ana/sna',
+  SRQ: 'usa-florida/sarasota/srq',
+  STL: 'usa-missouri/st-louis/stl',
+  SYR: 'usa-new-york/syracuse/syr',
+  TPA: 'usa-florida/tampa/tpa',
+  TUL: 'usa-oklahoma/tulsa/tul',
+  TUS: 'usa-arizona/tucson/tus',
+  VPS: 'usa-florida/eglin/vps',
+  XNA: 'usa-arkansas/betonville/xna',
+};
+
+// Existing international cities, same verification. Shanghai and
+// Hong Kong have no working page and stay out on purpose. Dubai
+// and Doha are new — the old code had no country slug for them.
+const discoverCarsPathsByCity: Record<string, string> = {
+  amsterdam: 'netherlands/amsterdam',
+  athens: 'greece/athens',
+  auckland: 'new-zealand/auckland',
+  bangkok: 'thailand/bangkok',
+  barcelona: 'spain/barcelona',
+  beijing: 'china/beijing',
+  berlin: 'germany/berlin',
+  brussels: 'belgium/brussels',
+  budapest: 'hungary/budapest',
+  'buenos aires': 'argentina/buenos-aires',
+  cancun: 'mexico/cancun',
+  'cape town': 'south-africa/cape-town',
+  copenhagen: 'denmark/copenhagen',
+  delhi: 'india/new-delhi',
+  doha: 'qatar/doha',
+  dubai: 'united-arab-emirates/dubai',
+  dublin: 'ireland/dublin',
+  frankfurt: 'germany/frankfurt',
+  geneva: 'switzerland/geneva',
+  istanbul: 'turkey/istanbul',
+  johannesburg: 'south-africa/johannesburg',
+  lisbon: 'portugal/lisbon',
+  london: 'united-kingdom/london',
+  madrid: 'spain/madrid',
+  melbourne: 'australia/melbourne',
+  'mexico city': 'mexico/mexico',
+  milan: 'italy-mainland/milan',
+  montreal: 'canada/montreal',
+  mumbai: 'india/mumbai',
+  munich: 'germany/munich',
+  nice: 'france/nice',
+  paris: 'france/paris',
+  prague: 'czech-republic/prague',
+  rome: 'italy-mainland/rome',
+  santiago: 'chile/santiago',
+  'sao paulo': 'brazil/sao-paulo',
+  seoul: 'south-korea/seoul',
+  singapore: 'singapore/singapore',
+  sydney: 'australia/sydney',
+  tokyo: 'japan/tokyo',
+  toronto: 'canada/toronto',
+  vancouver: 'canada/vancouver',
+  venice: 'italy-mainland/venice',
+  vienna: 'austria/vienna',
+  zagreb: 'croatia/zagreb',
+  zurich: 'switzerland/zurich',
 };
 
 const destinationMetadataByIata: Record<string, { city: string; countryCode: string }> = {
@@ -66,6 +222,28 @@ const destinationMetadataByIata: Record<string, { city: string; countryCode: str
   DOH: { city: 'Doha', countryCode: 'QA' }, JNB: { city: 'Johannesburg', countryCode: 'ZA' }, CPT: { city: 'Cape Town', countryCode: 'ZA' }, GRU: { city: 'Sao Paulo', countryCode: 'BR' },
   EZE: { city: 'Buenos Aires', countryCode: 'AR' }, SCL: { city: 'Santiago', countryCode: 'CL' }, MEX: { city: 'Mexico City', countryCode: 'MX' }, CUN: { city: 'Cancun', countryCode: 'MX' },
   SYD: { city: 'Sydney', countryCode: 'AU' }, MEL: { city: 'Melbourne', countryCode: 'AU' }, AKL: { city: 'Auckland', countryCode: 'NZ' },
+  // Remaining covered airports (Dec 17, 2026): every covered airport
+  // has metadata now, so none gets an empty after-flight section just
+  // because Austin wasn't in a map.
+  ABQ: { city: 'Albuquerque', countryCode: 'US' }, ALB: { city: 'Albany', countryCode: 'US' }, ANC: { city: 'Anchorage', countryCode: 'US' }, AUS: { city: 'Austin', countryCode: 'US' },
+  BDL: { city: 'Hartford', countryCode: 'US' }, BHM: { city: 'Birmingham', countryCode: 'US' }, BNA: { city: 'Nashville', countryCode: 'US' }, BOI: { city: 'Boise', countryCode: 'US' },
+  BUF: { city: 'Buffalo', countryCode: 'US' }, BZN: { city: 'Bozeman', countryCode: 'US' }, CAE: { city: 'Columbia', countryCode: 'US' }, CHS: { city: 'Charleston', countryCode: 'US' },
+  CID: { city: 'Cedar Rapids', countryCode: 'US' }, CLE: { city: 'Cleveland', countryCode: 'US' }, CMH: { city: 'Columbus', countryCode: 'US' }, COS: { city: 'Colorado Springs', countryCode: 'US' },
+  CVG: { city: 'Cincinnati', countryCode: 'US' }, DAL: { city: 'Dallas', countryCode: 'US' }, DSM: { city: 'Des Moines', countryCode: 'US' }, ECP: { city: 'Panama City Beach', countryCode: 'US' },
+  ELP: { city: 'El Paso', countryCode: 'US' }, FAT: { city: 'Fresno', countryCode: 'US' }, GEG: { city: 'Spokane', countryCode: 'US' }, GRR: { city: 'Grand Rapids', countryCode: 'US' },
+  GSP: { city: 'Greenville', countryCode: 'US' }, HNL: { city: 'Honolulu', countryCode: 'US' }, HOU: { city: 'Houston', countryCode: 'US' }, HSV: { city: 'Huntsville', countryCode: 'US' },
+  IAD: { city: 'Washington', countryCode: 'US' }, ICT: { city: 'Wichita', countryCode: 'US' }, IND: { city: 'Indianapolis', countryCode: 'US' }, JAN: { city: 'Jackson', countryCode: 'US' },
+  JAX: { city: 'Jacksonville', countryCode: 'US' }, KOA: { city: 'Kailua-Kona', countryCode: 'US' }, LBB: { city: 'Lubbock', countryCode: 'US' }, LEX: { city: 'Lexington', countryCode: 'US' },
+  LGB: { city: 'Long Beach', countryCode: 'US' }, LIH: { city: 'Lihue', countryCode: 'US' }, LIT: { city: 'Little Rock', countryCode: 'US' }, MCI: { city: 'Kansas City', countryCode: 'US' },
+  MDT: { city: 'Harrisburg', countryCode: 'US' }, MDW: { city: 'Chicago', countryCode: 'US' }, MEM: { city: 'Memphis', countryCode: 'US' }, MKE: { city: 'Milwaukee', countryCode: 'US' },
+  MSN: { city: 'Madison', countryCode: 'US' }, MSY: { city: 'New Orleans', countryCode: 'US' }, MYR: { city: 'Myrtle Beach', countryCode: 'US' }, OAK: { city: 'Oakland', countryCode: 'US' },
+  OGG: { city: 'Kahului', countryCode: 'US' }, OKC: { city: 'Oklahoma City', countryCode: 'US' }, OMA: { city: 'Omaha', countryCode: 'US' }, ONT: { city: 'Ontario', countryCode: 'US' },
+  ORF: { city: 'Norfolk', countryCode: 'US' }, PBI: { city: 'West Palm Beach', countryCode: 'US' }, PDX: { city: 'Portland', countryCode: 'US' }, PIT: { city: 'Pittsburgh', countryCode: 'US' },
+  PNS: { city: 'Pensacola', countryCode: 'US' }, PSP: { city: 'Palm Springs', countryCode: 'US' }, PWM: { city: 'Portland, Maine', countryCode: 'US' }, RDU: { city: 'Raleigh', countryCode: 'US' },
+  RIC: { city: 'Richmond', countryCode: 'US' }, RNO: { city: 'Reno', countryCode: 'US' }, ROC: { city: 'Rochester', countryCode: 'US' }, RSW: { city: 'Fort Myers', countryCode: 'US' },
+  SAT: { city: 'San Antonio', countryCode: 'US' }, SAV: { city: 'Savannah', countryCode: 'US' }, SDF: { city: 'Louisville', countryCode: 'US' }, SJC: { city: 'San Jose', countryCode: 'US' },
+  SMF: { city: 'Sacramento', countryCode: 'US' }, SNA: { city: 'Santa Ana', countryCode: 'US' }, SRQ: { city: 'Sarasota', countryCode: 'US' }, SYR: { city: 'Syracuse', countryCode: 'US' },
+  TUL: { city: 'Tulsa', countryCode: 'US' }, TUS: { city: 'Tucson', countryCode: 'US' }, VPS: { city: 'Destin', countryCode: 'US' }, XNA: { city: 'Fayetteville', countryCode: 'US' },
 };
 
 // US/Canada/Cancún IDs verified Dec 17, 2026: each ID came from an
@@ -76,20 +254,20 @@ const destinationMetadataByIata: Record<string, { city: string; countryCode: str
 // cards). Salt Lake City is hotels-only — its destination page 404s.
 const klookCities: Record<string, { id: number; page: string; dest: string | null }> = {
   atlanta: { id: 365257, page: '365257-atlanta-hotels', dest: 'atlanta' },
-  baltimore: { id: 700852, page: '700852-baltimore-hotels', dest: 'baltimore' },
+  baltimore: { id: 700852, page: '700852-baltimore-hotels', dest: null },
   boston: { id: 167, page: '167-boston-hotels', dest: 'boston' },
   cancun: { id: 540, page: '540-cancun-hotels', dest: 'cancun' },
-  charlotte: { id: 700838, page: '700838-charlotte-hotels', dest: 'charlotte' },
+  charlotte: { id: 700838, page: '700838-charlotte-hotels', dest: null },
   chicago: { id: 701807, page: '701807-chicago-hotels', dest: 'chicago' },
   dallas: { id: 76792, page: '76792-dallas-hotels', dest: 'dallas' },
   denver: { id: 365301, page: '365301-denver-hotels', dest: 'denver' },
-  detroit: { id: 700931, page: '700931-detroit-hotels', dest: 'detroit' },
+  detroit: { id: 700931, page: '700931-detroit-hotels', dest: null },
   'fort lauderdale': { id: 365261, page: '365261-fort-lauderdale-hotels', dest: 'fort-lauderdale' },
   houston: { id: 90932, page: '90932-houston-hotels', dest: 'houston' },
   'las vegas': { id: 136, page: '136-las-vegas-hotels', dest: 'las-vegas' },
   'los angeles': { id: 124, page: '124-los-angeles-hotels', dest: 'los-angeles' },
   miami: { id: 198, page: '198-miami-hotels', dest: 'miami' },
-  minneapolis: { id: 700048, page: '700048-minneapolis-hotels', dest: 'minneapolis' },
+  minneapolis: { id: 700048, page: '700048-minneapolis-hotels', dest: null },
   newark: { id: 93, page: '93-new-york-hotels', dest: 'new-york' },
   'new york': { id: 93, page: '93-new-york-hotels', dest: 'new-york' },
   orlando: { id: 700841, page: '700841-orlando-hotels', dest: 'orlando' },
@@ -114,6 +292,41 @@ const klookCities: Record<string, { id: number; page: string; dest: string | nul
   tokyo: { id: 28, page: '28-tokyo-hotels', dest: 'tokyo' },
   vienna: { id: 91, page: '91-vienna-hotels', dest: 'vienna' },
   warsaw: { id: 351, page: '351-warsaw-hotels', dest: 'warsaw' },
+  // 31 more US cities (Dec 17, 2026), IDs confirmed against page
+  // inventory, not slugs. dest null = activities too thin to link.
+  // Traps excluded on purpose: Portland 365258 (Oregon copy, Maine
+  // hotels), Albany WA, Birmingham UK, Jackson Hole, Tucson state page.
+  anchorage: { id: 365433, page: '365433-anchorage-hotels', dest: null },
+  austin: { id: 99418, page: '99418-austin-hotels', dest: 'austin' },
+  buffalo: { id: 365313, page: '365313-buffalo-hotels', dest: null },
+  charleston: { id: 61384, page: '61384-charleston-hotels', dest: 'charleston' },
+  cincinnati: { id: 700020, page: '700020-cincinnati-hotels', dest: null },
+  cleveland: { id: 700883, page: '700883-cleveland-hotels', dest: null },
+  columbus: { id: 700837, page: '700837-columbus-hotels', dest: null },
+  'fort myers': { id: 700249, page: '700249-fort-myers-beach-hotels', dest: null },
+  honolulu: { id: 703335, page: '703335-honolulu-hotels', dest: 'honolulu' },
+  indianapolis: { id: 701639, page: '701639-indianapolis-hotels', dest: null },
+  jacksonville: { id: 700839, page: '700839-jacksonville-hotels', dest: null },
+  kahului: { id: 365001, page: '365001-maui-hotels', dest: 'maui' },
+  'kansas city': { id: 700019, page: '700019-kansas-city-hotels', dest: null },
+  lihue: { id: 703241, page: '703241-lihue-hotels', dest: 'lihue' },
+  'long beach': { id: 700881, page: '700881-long-beach-hotels', dest: null },
+  madison: { id: 128468, page: '128468-madison-hotels', dest: null },
+  memphis: { id: 80837, page: '80837-memphis-hotels', dest: null },
+  milwaukee: { id: 10441, page: '10441-milwaukee-county-hotels', dest: null },
+  'myrtle beach': { id: 52650, page: '52650-myrtle-beach-hotels', dest: null },
+  nashville: { id: 71287, page: '71287-nashville-hotels', dest: 'nashville' },
+  'new orleans': { id: 557, page: '557-new-orleans-hotels', dest: 'new-orleans' },
+  'oklahoma city': { id: 700013, page: '700013-oklahoma-city-hotels', dest: null },
+  'palm springs': { id: 700037, page: '700037-palm-springs-hotels', dest: null },
+  pittsburgh: { id: 88777, page: '88777-pittsburgh-hotels', dest: null },
+  'portland, maine': { id: 701739, page: '701739-portland-hotels', dest: null },
+  reno: { id: 700874, page: '700874-reno-hotels', dest: null },
+  sacramento: { id: 700021, page: '700021-sacramento-county-hotels', dest: null },
+  'san antonio': { id: 79946, page: '79946-san-antonio-hotels', dest: 'san-antonio' },
+  'santa ana': { id: 700010, page: '700010-anaheim-hotels', dest: null },
+  savannah: { id: 700842, page: '700842-savannah-hotels', dest: 'savannah' },
+  'west palm beach': { id: 700136, page: '700136-west-palm-beach-hotels', dest: null },
 };
 
 // Yesim eSIM country page slug per destination country code, verified
@@ -211,6 +424,64 @@ const flixbusCityIds: Record<string, string> = {
   'st. louis': '8e173706-dbc4-4622-91b8-dd37a7df6de5',
   tampa: '77808b28-5212-45d0-8f45-cf6fb3b25f34',
   washington: 'adcc1f7d-3bfe-471d-9946-28253814a09b',
+  // 56 more (Dec 17, 2026), each from the city's own FlixBus page.
+  // GRR/PNS pages exist but say unavailable, so they stay out.
+  albany: 'c9968a8a-e5be-422b-b7f3-32851e4dc823', // ALB flixbus.com/bus/albany-ny
+  albuquerque: 'd6fa19a7-7b96-4fac-9a6c-7d7e16af4d9f', // ABQ flixbus.com/bus/albuquerque-nm
+  austin: '131c905e-50f5-4001-8aaa-bc618ebd5b96', // AUS flixbus.com/bus/austin-tx
+  birmingham: 'd8bfc4f7-cc12-477d-b769-02cd505cf654', // BHM flixbus.com/bus/birmingham-al
+  boise: '14453e84-6cda-47be-9947-b73844476829', // BOI flixbus.com/bus/boise-id
+  bozeman: '08940943-d500-46e1-83a8-7cccd8b74b16', // BZN flixbus.com/bus/bozeman-mt
+  buffalo: '946a2820-dc2d-4098-8583-d36f6804f6b7', // BUF flixbus.com/bus/buffalo-ny
+  'cedar rapids': 'e099355e-2d4d-4834-b7a8-1663c39f9384', // CID flixbus.com/bus/cedar-rapids-ia
+  charleston: '76531ada-2f35-4604-accd-a3ab23efd6ca', // CHS flixbus.com/bus/north-charleston-sc
+  cincinnati: '3e3d0f67-1dda-4794-bde3-8395c9bc73a8', // CVG flixbus.com/bus/cincinnati-oh
+  cleveland: '2ce81ba1-3113-4588-8a99-677f02e4ba46', // CLE flixbus.com/bus/cleveland-oh
+  'colorado springs': 'acd6a7ee-f5a2-4a85-9a82-42fb4640d49b', // COS flixbus.com/bus/colorado-springs-co
+  columbus: '889b5724-2551-4acc-9324-dff5dc351120', // CMH flixbus.com/bus/columbus-oh
+  'des moines': '883f8335-dbdc-491b-8663-a46475859e19', // DSM flixbus.com/bus/des-moines-ia
+  'el paso': 'd2250517-156d-4e98-9db4-195b8455b985', // ELP flixbus.com/bus/el-paso-tx
+  fayetteville: '4bf1ea16-abee-45b2-986a-9e2c891b60f7', // XNA flixbus.com/bus/fayetteville-ar
+  'fort myers': '572df618-c462-4f63-b79f-88b7fa588a6d', // RSW flixbus.com/bus/fort-myers-fl
+  fresno: 'd0180f92-2583-43d1-8049-1e0abaa2aef4', // FAT flixbus.com/bus/fresno-ca
+  greenville: 'a0cb0e95-cfe6-4cc6-bb8e-86214c87b0fa', // GSP flixbus.com/bus/greenville-sc
+  harrisburg: '6417d09b-1365-4848-b60b-0d5252d51b81', // MDT flixbus.com/bus/harrisburg-pa
+  hartford: '67b7338d-e71e-4ca8-a27b-063bd5627eb6', // BDL flixbus.com/bus/hartford-ct
+  huntsville: 'db8786c6-ab5a-4374-9963-6bee1a9f2416', // HSV flixbus.com/bus/huntsville-al
+  indianapolis: 'bebc98ce-a05e-4f7f-bc4b-191a5343791c', // IND flixbus.com/bus/indianapolis-in
+  jackson: '5bd15412-6317-4858-83e2-51b5a833a893', // JAN flixbus.com/bus/jackson-ms
+  jacksonville: 'd56606e1-f71f-4855-9839-d2b474fcf4d0', // JAX flixbus.com/bus/jacksonville-fl
+  'kansas city': '06db18fa-0da8-4ce6-b585-42f13019ed07', // MCI flixbus.com/bus/kansas-city-mo
+  lexington: '6269b9dd-04ed-4d9c-82fd-b5050bea8ec2', // LEX flixbus.com/bus/lexington-ky
+  'long beach': '45b301fa-758a-4720-bf3f-29f7ac14e539', // LGB flixbus.com/bus/long-beach-ca
+  louisville: '9ab9e50f-07af-4a18-9345-64f608d74945', // SDF flixbus.com/bus/louisville-ky
+  lubbock: '66b64421-7c42-45a3-ac79-7f8b7545c1d9', // LBB flixbus.com/bus/lubbock-tx
+  madison: '85d35151-d866-46e6-b0b1-0f3e6c4cabc9', // MSN flixbus.com/bus/madison-wi
+  memphis: '7b2e80f9-0153-4b79-a401-a82e5f812e56', // MEM flixbus.com/bus/memphis-tn
+  milwaukee: '6c5bed64-111c-4758-b660-f2d7b80c4848', // MKE flixbus.com/bus/milwaukee-wi
+  'myrtle beach': '39712aea-2637-4e93-870e-412bff1c4fc1', // MYR flixbus.com/bus/myrtle-beach-sc
+  nashville: '2f996fb9-7cba-4d55-bc66-94fe1ebe9e3a', // BNA flixbus.com/bus/nashville-tn
+  'new orleans': '47d53f95-63ba-4349-bf70-3449938e405b', // MSY flixbus.com/bus/new-orleans-la
+  'oklahoma city': '9d9dfb3d-aa39-43c4-b9d6-839263cb1ba3', // OKC flixbus.com/bus/oklahoma-city-ok
+  omaha: 'c6aea953-8117-4f7d-a2fd-a36a0377bbd9', // OMA flixbus.com/bus/omaha-ne
+  'panama city beach': '56b30e9a-0dc0-4279-9fd5-36b0ec137e07', // ECP flixbus.com/bus/panama-city-fl
+  pittsburgh: 'c6409cb9-75ba-43bb-9c7f-c6b160407901', // PIT flixbus.com/bus/pittsburgh-pa
+  portland: 'b9fa6246-6357-4560-a618-f2cebc3ece75', // PDX flixbus.com/bus/portland-or
+  'portland, maine': '99c4f90d-3ecb-11ea-8017-02437075395e', // PWM flixbus.com/bus/portland-me
+  raleigh: '2d9a832f-9159-41ef-b3bf-0255802ddf14', // RDU flixbus.com/bus/raleigh-nc
+  richmond: 'fefedffb-19fe-4ff5-ada8-47d715705a5a', // RIC flixbus.com/bus/richmond-va
+  rochester: '9361f877-cc72-448c-8545-c1b0e86b4ce8', // ROC flixbus.com/bus/rochester-ny
+  sacramento: '63f93218-ceff-4cd7-aff6-42bdf632b976', // SMF flixbus.com/bus/sacramento-ca
+  'san antonio': 'ff905672-4924-47f4-9e1c-ef551b1f88ee', // SAT flixbus.com/bus/san-antonio-tx
+  'san jose': '21462282-a6b4-4b35-9424-4cbdb1807b33', // SJC flixbus.com/bus/san-jose-ca
+  sarasota: '60779092-e087-4e68-a8d3-587fa6e4232d', // SRQ flixbus.com/bus/sarasota-fl
+  savannah: 'f297706b-49c5-4ccc-9831-bd2331f42ba1', // SAV flixbus.com/bus/savannah-ga
+  spokane: 'b87eb813-77fe-4af4-b86f-c2d4478bbdf7', // GEG flixbus.com/bus/spokane-wa
+  syracuse: '270aeb05-d99f-4cc0-a578-724339024c87', // SYR flixbus.com/bus/syracuse-ny
+  tucson: '4a57dedb-02ff-4161-8276-1fe1b01e2f3c', // TUS flixbus.com/bus/tucson-az
+  tulsa: 'c7538d20-b71d-460f-9319-ecc27a7da522', // TUL flixbus.com/bus/tulsa-ok
+  'west palm beach': '8242f250-1b5b-4262-9943-7852a78abd8b', // PBI flixbus.com/bus/west-palm-beach-fl
+  wichita: '8b20ae0f-d8bc-48ab-9b98-8e9877906895', // ICT flixbus.com/bus/wichita-ks
 };
 
 const europeanCountryCodes = new Set([
@@ -371,18 +642,16 @@ function buildDestinationDeepLink(vertical: AffiliateVertical, context: Affiliat
   }
 
   if (vertical === 'cars') {
-    const countrySlug = discoverCarsCountrySlugs[countryCode];
-    if (!countrySlug) return null;
-    const citySlug = slugify(city);
-    if (!citySlug) return null;
-    // The city page fills in the location. Dates are NOT passed: the
-    // page's form ignores pickup_date/dropoff_date, and DiscoverCars'
-    // /search/ results URL only works with a server-issued search id
-    // tied to the visitor's session — a link built with a made-up id
-    // 404s for a fresh visitor (verified Nov 24; an earlier test only
-    // passed because that browser already had a DiscoverCars session).
-    // So the traveler picks the dates on DiscoverCars.
-    const url = new URL(`https://www.discovercars.com/${countrySlug}/${citySlug}`);
+    // Verified paths only (Dec 17, 2026). The old code built
+    // united-states/<city>, a URL space Discover Cars doesn't have,
+    // so every US cars link 404ed. An unmapped destination hides
+    // the card rather than guessing. Dates still aren't passed:
+    // Discover Cars search URLs need a session-issued search id.
+    const path =
+      discoverCarsPathsByIata[context.destination?.toUpperCase() ?? ''] ??
+      discoverCarsPathsByCity[city.toLowerCase()];
+    if (!path) return null;
+    const url = new URL(`https://www.discovercars.com/${path}`);
     url.searchParams.set('a_aid', 'Damian');
     return url.toString();
   }
@@ -393,7 +662,7 @@ function buildDestinationDeepLink(vertical: AffiliateVertical, context: Affiliat
     // worth linking but almost nothing to do on Klook (one tour, game
     // tickets, a token listing — checked Dec 17, 2026), so their
     // activities card hides rather than embarrassing the link.
-    if (!klookCity?.dest || ['charlotte', 'minneapolis', 'detroit', 'baltimore'].includes(city.toLowerCase())) return null;
+    if (!klookCity?.dest) return null;
     // Klook's city hub page (things to do in the city). Verified Nov 24
     // for all 12 cities via redirect traces through the wrapper.
     const destination = new URL(`https://www.klook.com/destination/c${klookCity.id}-${klookCity.dest}/`);
@@ -466,9 +735,6 @@ function buildDestinationDeepLink(vertical: AffiliateVertical, context: Affiliat
   return null;
 }
 
-function slugify(value: string) {
-  return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-}
 
 export function getAffiliateProviders() {
   return providers.map((provider) => ({

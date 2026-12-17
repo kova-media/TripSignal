@@ -27,7 +27,7 @@ export default function TripExtras({ context }: { context: AffiliateContext }) {
       <div className="trip-extras-heading">
         <div>
           <span className="trip-extras-eyebrow">Complete your trip</span>
-          <h2>Everything after the flight.</h2>
+          <h2>{cards.length === 1 ? 'After you land.' : 'Everything after the flight.'}</h2>
         </div>
         <p>Useful travel services for the trip you are planning.</p>
       </div>
