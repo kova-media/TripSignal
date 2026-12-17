@@ -73,9 +73,9 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
   if (!['economy', 'premium_economy', 'business', 'first'].includes(cabin)) return NextResponse.json({ error: 'Choose a valid cabin.' }, { status: 400 });
   if (dateRange === 'Custom dates') {
-    if (!dateStart || !dateEnd || !/^\d{4}-\d{2}-\d{2}$/.test(dateStart) || !/^\d{4}-\d{2}-\d{2}$/.test(dateEnd)) return NextResponse.json({ error: 'Choose valid custom dates.' }, { status: 400 });
-    if (dateEnd < dateStart) return NextResponse.json({ error: 'The end date must be on or after the start date.' }, { status: 400 });
-    if (dateStart < new Date().toISOString().slice(0, 10)) return NextResponse.json({ error: 'The start date cannot be in the past.' }, { status: 400 });
+    if (!dateStart || !dateEnd || !/^\d{4}-\d{2}-\d{2}$/.test(dateStart) || !/^\d{4}-\d{2}-\d{2}$/.test(dateEnd)) return NextResponse.json({ error: 'Pick a valid departure and return date.' }, { status: 400 });
+    if (tripType === 'round-trip' && dateEnd <= dateStart) return NextResponse.json({ error: 'The return date has to be after the departure date.' }, { status: 400 });
+    if (dateStart < new Date().toISOString().slice(0, 10)) return NextResponse.json({ error: 'The departure date cannot be in the past.' }, { status: 400 });
   }
 
   const criteria = {
@@ -89,7 +89,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     tripLength: String(body.tripLength ?? '1–3 weeks'),
     dateRange,
     dateStart: dateRange === 'Custom dates' ? dateStart : undefined,
-    dateEnd: dateRange === 'Custom dates' ? dateEnd : undefined,
+    dateEnd: dateRange === 'Custom dates' ? (tripType === 'one-way' ? dateStart : dateEnd) : undefined,
     frequency,
     cabin,
     passengers,

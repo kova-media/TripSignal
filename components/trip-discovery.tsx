@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import TripExtras from '@/components/trip-extras';
 import DestinationWeather from '@/components/destination-weather';
+import DateModeToggle, { specificDatesError, todayUtc, type DateMode, type WatchTripType } from '@/components/date-mode-toggle';
 import type { AffiliateContext } from '@/lib/affiliates';
 
 const DiscoveryMap = dynamic(() => import('@/components/discovery-map'), {
@@ -132,7 +133,7 @@ function AirportSearch({ label, value, code, onSelect, placeholder }: { label: s
   );
 }
 
-export default function TripDiscovery({ hideDestinationSearch = false }: { hideDestinationSearch?: boolean }) {
+export default function TripDiscovery({ hideDestinationSearch = false, tripType = 'round-trip' }: { hideDestinationSearch?: boolean; tripType?: WatchTripType }) {
   const [origin, setOrigin] = useState('');
   const [originSearch, setOriginSearch] = useState('');
   const [originCoordinate, setOriginCoordinate] = useState<Coordinate | undefined>();
@@ -145,7 +146,10 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
   const [cabin, setCabin] = useState('Economy');
   const [budget, setBudget] = useState(''); // blank on purpose (Dec 17): $1000 anchored people and made every fare look like a hit; deal links still prefill
   const [passengers, setPassengers] = useState('1');
+  const [dateMode, setDateMode] = useState<DateMode>('flexible');
   const [specificDate, setSpecificDate] = useState('');
+  const [returnDate, setReturnDate] = useState('');
+  const [dateError, setDateError] = useState('');
   const [airlineMode, setAirlineMode] = useState('all');
   const [stops, setStops] = useState('1');
   const [tripLength, setTripLength] = useState('1–3 weeks');
@@ -251,6 +255,21 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
     if (/^\d+$/.test(priceParam)) { setBudget(priceParam); changed = true; }
     const cabinMatch = cabinOptions.find((item) => cabinParam(item) === cabinParamValue);
     if (cabinMatch) { setCabin(cabinMatch); changed = true; }
+    // A link carrying exact dates lands on Specific dates with them
+    // filled. Current deal links don't carry dates (they're flexible
+    // watches at the deal price), but dateStart/dateEnd — or
+    // departure/return — in the URL are honored when present and still
+    // in the future.
+    const startParam = params.get('dateStart') ?? params.get('departure') ?? '';
+    const endParam = params.get('dateEnd') ?? params.get('return') ?? '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(startParam) && startParam >= todayUtc()) {
+      setDateMode('specific');
+      setSpecificDate(startParam);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(endParam) && endParam > startParam) setReturnDate(endParam);
+      changed = true;
+    }
+    const windowParam = params.get('dateRange') ?? '';
+    if (['Next 3 months', 'Next 6 months', 'Next 9 months'].includes(windowParam)) { setDateRange(windowParam); changed = true; }
     if (!changed) return;
     const timer = window.setTimeout(() => {
       for (const id of ['airport-from', 'airport-destination', 'discovery-budget']) {
@@ -282,16 +301,18 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
     ...(typedDestination ? { destination: typedDestination } : {}),
     ...(origin ? { origin } : {}),
     ...(passengers ? { passengers } : {}),
-    // A specific date gives a real stay: check-in on that date, check-out
-    // at the midpoint of the trip length. A window alone ("Next 3 months")
+    // Specific dates give a real stay: check-in on departure, check-out
+    // on the return date (trip-length midpoint only until one is picked). A window alone ("Next 3 months")
     // has no exact dates, so no dates are sent.
-    ...(specificDate ? { departureDate: specificDate, returnDate: addDays(specificDate, tripLengthNights(tripLength)) } : {}),
+    ...(dateMode === 'specific' && specificDate ? { departureDate: specificDate, returnDate: tripType === 'round-trip' && returnDate > specificDate ? returnDate : addDays(specificDate, tripLengthNights(tripLength)) } : {}),
   };
 
   function buildWatch() {
+    if (dateMode === 'specific') { const problem = specificDatesError(specificDate, returnDate, tripType); if (problem) { setDateError(problem); document.getElementById(problem.includes('return') ? 'discovery-return-date' : 'discovery-date')?.focus(); return; } }
+    setDateError('');
     if (!origin || (destinationMode === 'airport' && !destinationAirport) || !email.trim() || !(Number(budget) > 0)) { if (!(Number(budget) > 0)) document.getElementById('discovery-budget')?.focus(); return; }
-    const effectiveDateRange = specificDate ? 'Custom dates' : dateRange;
-    const params = new URLSearchParams({ origin, destinationMode, ...(destinationMode === 'region' ? { region } : { destinationAirport }), ...(budget ? { price: budget } : {}), passengers, cabin: cabinParam(cabin), airlineMode, maxStops: stops, tripLength, dateRange: effectiveDateRange, ...(specificDate ? { dateStart: specificDate, dateEnd: specificDate } : {}), frequency, email: email.trim() });
+    const effectiveDateRange = dateMode === 'specific' ? 'Custom dates' : dateRange;
+    const params = new URLSearchParams({ origin, destinationMode, ...(destinationMode === 'region' ? { region } : { destinationAirport }), ...(budget ? { price: budget } : {}), passengers, cabin: cabinParam(cabin), airlineMode, maxStops: stops, tripLength, dateRange: effectiveDateRange, ...(dateMode === 'specific' ? { dateStart: specificDate, dateEnd: tripType === 'one-way' ? specificDate : returnDate } : {}), frequency, email: email.trim() });
     window.location.href = `/alerts?${params.toString()}`;
   }
 
@@ -313,16 +334,15 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
           <div className="discovery-field"><label>Where</label><div className="discovery-options"><button type="button" className={destinationMode === 'region' ? 'active' : ''} onClick={() => setDestinationMode('region')}>Region</button><button type="button" className={destinationMode === 'airport' ? 'active' : ''} onClick={() => setDestinationMode('airport')}>Specific airport</button></div></div>
           {!hideDestinationSearch && (destinationMode === 'region' ? <div className="discovery-field"><label htmlFor="discovery-region">Region</label><select id="discovery-region" value={region} onChange={(event) => setRegion(event.target.value)}>{regions.map((item) => <option key={item} value={item}>{item}</option>)}</select></div> : <AirportSearch label="To" value={destinationSearch} code={destinationAirport} onSelect={(airport) => { setDestinationAirport(airport.iata_code); setDestinationSearch(`${airport.municipality || airport.name} (${airport.iata_code})`); setDestinationCoordinate(airport.latitude != null && airport.longitude != null ? [airport.longitude, airport.latitude] : undefined); }} placeholder="Search city or airport" />)}
           <div className="discovery-field"><label htmlFor="discovery-budget">Target price</label><div className="input-prefix"><b>$</b><input id="discovery-budget" inputMode="numeric" placeholder="250" required aria-required="true" value={budget} onChange={(event) => setBudget(event.target.value.replace(/[^0-9]/g, ''))} /></div></div>
-          <div className="discovery-field"><label>Travel window</label><select id="discovery-window" value={dateRange} onChange={(event) => setDateRange(event.target.value)}><option>Next 3 months</option><option>Next 6 months</option><option>Next 9 months</option></select></div>
+          <div className="discovery-field"><label>Travel window</label><DateModeToggle mode={dateMode} onModeChange={(mode) => { setDateMode(mode); setDateError(''); }} dateRange={dateRange} onDateRangeChange={setDateRange} departure={specificDate} onDepartureChange={(value) => { setSpecificDate(value); setDateError(''); }} returnDate={returnDate} onReturnDateChange={(value) => { setReturnDate(value); setDateError(''); }} tripType={tripType} idPrefix="discovery" />{dateError && <small role="alert" style={{ color: '#d88a8a', fontSize: 13 }}>{dateError}</small>}</div>
           <details className="discovery-advanced">
-            <summary>More options <small>cabin, stops, airline, dates</small></summary>
+            <summary>More options <small>cabin, stops, airline</small></summary>
             <div className="discovery-advanced-fields">
-          <div className="discovery-field"><label>Specific date</label><input id="discovery-date" type="date" value={specificDate} onChange={(event) => setSpecificDate(event.target.value)} /></div>
           <div className="discovery-field"><label>Cabin</label><div className="discovery-options discovery-cabin-options">{cabinOptions.map((item) => <button key={item} type="button" className={cabin === item ? 'active' : ''} onClick={() => setCabin(item)}>{item}</button>)}</div></div>
           <div className="discovery-field"><label htmlFor="discovery-passengers">Passengers</label><select id="discovery-passengers" value={passengers} onChange={(event) => setPassengers(event.target.value)}><option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option><option value="5">5 passengers</option><option value="6">6 passengers</option><option value="7">7 passengers</option><option value="8">8 passengers</option><option value="9">9 passengers</option></select></div>
           <div className="discovery-field"><label htmlFor="discovery-airline">Airline</label><select id="discovery-airline" value={airlineMode} onChange={(event) => setAirlineMode(event.target.value)}>{airlines.map((airline) => <option key={airline.code} value={airline.code}>{airline.name}</option>)}</select></div>
           <div className="discovery-field"><label htmlFor="discovery-stops">Stops</label><select id="discovery-stops" value={stops} onChange={(event) => setStops(event.target.value)}><option value="0">Nonstop</option><option value="1">1 stop max</option><option value="2">2 stops max</option><option value="any">Any</option></select></div>
-          <div className="discovery-field"><label htmlFor="discovery-trip-length">Trip length</label><select id="discovery-trip-length" value={tripLength} onChange={(event) => setTripLength(event.target.value)}><option>3–7 days</option><option>1–2 weeks</option><option>1–3 weeks</option><option>1–4 weeks</option></select></div>
+          {dateMode === 'flexible' && <div className="discovery-field"><label htmlFor="discovery-trip-length">Trip length</label><select id="discovery-trip-length" value={tripLength} onChange={(event) => setTripLength(event.target.value)}><option>3–7 days</option><option>1–2 weeks</option><option>1–3 weeks</option><option>1–4 weeks</option></select></div>}
           <div className="discovery-field"><label htmlFor="discovery-frequency">Check frequency</label><select id="discovery-frequency" value={frequency} onChange={(event) => setFrequency(event.target.value as Frequency)}><option value="Daily" disabled={!isPro}>Daily{isPro ? '' : ' (Pro)'}</option><option value="Weekly">Weekly</option><option value="Monthly">Monthly</option></select>{!isPro && <small>Daily checks come with <a href="/pricing">TripSignal Pro</a>. Free watches check weekly or monthly.</small>}</div>
             </div>
           </details>

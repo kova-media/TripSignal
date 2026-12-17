@@ -1,0 +1,131 @@
+.root {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Segmented slider: one track, a thumb that slides under the active side. */
+.toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-sizing: border-box;
+}
+
+.thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+  transition: transform .18s ease;
+  pointer-events: none;
+}
+
+.toggle[data-mode="specific"] .thumb {
+  transform: translateX(100%);
+}
+
+.toggle button {
+  position: relative;
+  z-index: 1;
+  min-height: 48px;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+
+.toggle button:hover { color: var(--ink); }
+.toggle button.active { color: var(--ink); }
+
+.window {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 16px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.window:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.datesOneWay {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+
+.dateField {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dateField > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.dateField input[type="date"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.dateField input[type="date"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+@media (max-width: 420px) {
+  /* Two native date inputs side by side overflow a phone; stack them. */
+  .dates { grid-template-columns: 1fr; }
+  .toggle button { min-height: 48px; font-size: 13.5px; }
+}

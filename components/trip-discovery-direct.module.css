@@ -79,7 +79,6 @@
 .wrapper :global(.discovery-field:has(#discovery-airline)) { order: 8; }
 .wrapper :global(.discovery-field:has(#discovery-stops)) { order: 9; }
 .wrapper :global(.discovery-field:has(#discovery-trip-length)) { order: 10; }
-.wrapper :global(.discovery-field:has(#discovery-date)) { order: 11; }
 .wrapper :global(.discovery-field:has(#discovery-frequency)) { order: 12; }
 .wrapper :global(.discovery-field:has(#discovery-passengers)) { order: 13; }
 .wrapper :global(.discovery-field:has(#discovery-email)) { order: 14; }

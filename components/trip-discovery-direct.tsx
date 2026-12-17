@@ -7,6 +7,7 @@ import TripDiscovery from '@/components/trip-discovery';
 import DestinationChooser from '@/components/destination-chooser';
 import FarePreview from '@/components/fare-preview';
 import styles from './trip-discovery-direct.module.css';
+import { specificDatesError } from '@/components/date-mode-toggle';
 
 type DiscoveryDirectProps = { children?: ReactNode; accountEmail?: string | null };
 type TripType = 'round-trip' | 'one-way';
@@ -94,12 +95,18 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
     const origin = airportCode(valueOf(root, 'airport-from'));
     const destinationInput = valueOf(root, 'airport-destination');
     const destination = airportCode(destinationInput) || airportCode(valueOf(root, 'airport-to'));
+    // The travel window toggle renders either the flexible dropdown or
+    // the specific date pickers, never both, so which fields exist in
+    // the DOM is the mode.
+    const specific = Boolean(root.querySelector('#discovery-date'));
     const specificDate = valueOf(root, 'discovery-date');
-    const dateRange = specificDate ? 'Custom dates' : valueOf(root, 'discovery-window');
+    const returnDate = valueOf(root, 'discovery-return-date');
+    const dateRange = specific ? 'Custom dates' : valueOf(root, 'discovery-window');
+    if (specific) { const problem = specificDatesError(specificDate, returnDate, tripType); if (problem) { setError(problem); root.querySelector<HTMLInputElement>(problem.includes('return') ? '#discovery-return-date' : '#discovery-date')?.focus(); return; } }
     const email = accountEmail ?? valueOf(root, 'discovery-email');
     if (!(Number(valueOf(root, 'discovery-budget')) > 0)) { setError('Set a target price first — the fare you would actually book.'); root.querySelector<HTMLInputElement>('#discovery-budget')?.focus(); return; }
     const cabin = selectedCabin(root);
-    const payload = { origin, destinationMode: 'airport', destination, tripType, maxPrice: Number(valueOf(root, 'discovery-budget')), airlineMode: valueOf(root, 'discovery-airline'), maxStops: valueOf(root, 'discovery-stops'), tripLength: valueOf(root, 'discovery-trip-length'), dateRange, ...(specificDate ? { dateStart: specificDate, dateEnd: specificDate } : {}), frequency: valueOf(root, 'discovery-frequency'), cabin: cabinParam(cabin), passengers: Number(valueOf(root, 'discovery-passengers')), email };
+    const payload = { origin, destinationMode: 'airport', destination, tripType, maxPrice: Number(valueOf(root, 'discovery-budget')), airlineMode: valueOf(root, 'discovery-airline'), maxStops: valueOf(root, 'discovery-stops'), tripLength: valueOf(root, 'discovery-trip-length') || '1–3 weeks', dateRange, ...(specific ? { dateStart: specificDate, dateEnd: tripType === 'one-way' ? specificDate : returnDate } : {}), frequency: valueOf(root, 'discovery-frequency'), cabin: cabinParam(cabin), passengers: Number(valueOf(root, 'discovery-passengers')), email };
     setSubmitting(true); setSuccess(''); setError('');
     try {
       const response = await fetch('/api/alerts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -129,7 +136,7 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
 
   return (
     <div className={`${styles.wrapper}${accountEmail ? ' account-bound' : ''}${tripType === 'one-way' ? ` ${styles.oneWay}` : ''}`} data-trip-discovery-direct onClickCapture={handleClick} aria-busy={submitting}>
-      <TripDiscovery hideDestinationSearch />
+      <TripDiscovery hideDestinationSearch tripType={tripType} />
       {controlsHost && createPortal(<>{tripTypeSelector}</>, controlsHost)}
       <DestinationChooser />
       <FarePreview />
