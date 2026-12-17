@@ -32,7 +32,7 @@ function shortDate(value: string | null) {
   if (!value) return null;
   const d = new Date(`${value}T12:00:00`);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', ...(d.getTime() - Date.now() > 150 * 86400000 ? { year: 'numeric' as const } : {}) });
 }
 
 function seenDate(value: string) {

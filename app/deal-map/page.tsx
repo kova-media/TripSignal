@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
 });
 export const revalidate = 900;
 
-const short = (v: string | null) => v ? new Date(`${v}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : null;
+const short = (v: string | null) => { if (!v) return null; const d = new Date(`${v}T12:00:00`); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(d.getTime() - Date.now() > 150 * 86400000 ? { year: 'numeric' as const } : {}) }); };
 
 export default async function DealMapPage({ searchParams }: { searchParams?: Promise<{ origin?: string }> }) {
   const params = (await searchParams) ?? {};
