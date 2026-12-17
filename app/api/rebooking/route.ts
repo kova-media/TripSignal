@@ -3,6 +3,7 @@ import { getDb, ensureSchema } from '@/lib/db';
 import { createMagicLink, getCurrentUser } from '@/lib/auth';
 import { sendMagicLinkEmail, sendRebookingWatchCreatedEmail } from '@/lib/email';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { isProAccount } from '@/lib/entitlements';
 
 type RebookingInput = {
   origin?: string;
@@ -79,6 +80,10 @@ export async function POST(request: Request) {
     }
 
     const db = getDb();
+    // Cadence is by plan (free weekly, Pro daily) and enforced in the
+    // worker; it's read here only so the confirmation says the truth.
+    const account = await db.query<{ plan: string; subscription_status: string }>('select plan, subscription_status from users where id = $1 limit 1', [userId]);
+    const checkFrequency = isProAccount(account.rows[0]) ? 'daily' : 'weekly';
     const inserted = await db.query<{ id: string }>(
       isAnonymous
         ? `insert into rebooking_watches (email, user_id, origin, destination, departure_date, return_date, cabin, price_paid, active, pending_verification)
@@ -91,12 +96,12 @@ export async function POST(request: Request) {
     if (!watchId) throw new Error('Could not create rebooking watch.');
 
     if (isAnonymous) {
-      return NextResponse.json({ watchId, active: false, pendingVerification: true, accountCreated: true, signInEmailSent, confirmationSent: false });
+      return NextResponse.json({ watchId, active: false, pendingVerification: true, accountCreated: true, signInEmailSent, confirmationSent: false, checkFrequency });
     }
 
     // Confirmation email after the response, same as alert creation. No
-    // immediate fare check — the daily worker picks the watch up, which
-    // keeps provider searches to one per watch per day.
+    // immediate fare check — the worker picks the watch up on its plan's
+    // cadence, which keeps provider searches bounded per watch.
     after(async () => {
       try {
         await sendRebookingWatchCreatedEmail(email, {
@@ -106,13 +111,14 @@ export async function POST(request: Request) {
           returnDate,
           cabin: cabin as 'economy' | 'premium_economy' | 'business' | 'first',
           pricePaid,
+          checkFrequency,
         });
       } catch (error) {
         console.error('TripSignal rebooking confirmation email error:', error);
       }
     });
 
-    return NextResponse.json({ watchId, active: true, accountCreated: !currentUser, signInEmailSent });
+    return NextResponse.json({ watchId, active: true, accountCreated: !currentUser, signInEmailSent, checkFrequency });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Could not create rebooking watch.';
     console.error('TripSignal rebooking watch creation error:', error);

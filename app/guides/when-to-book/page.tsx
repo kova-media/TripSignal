@@ -80,9 +80,9 @@ export default function WhenToBookGuidePage() {
             <p>
               Every route has its own rhythm, and general rules can be wrong for your specific
               trip. That&rsquo;s what fare monitoring is for: set your target price, and get
-              an email when a fare on your route hits it. TripSignal checks fares daily,
-              weekly, or monthly — so instead of wondering whether today is the right day to
-              buy, you&rsquo;ll know the moment your price arrives.
+              an email when a fare on your route hits it. TripSignal checks fares weekly
+              or monthly on free, daily on Pro — so instead of wondering whether today is the
+              right day to buy, you&rsquo;ll hear when a check finds your price.
             </p>
           </section>
           <p style={{ marginTop: 48 }}>

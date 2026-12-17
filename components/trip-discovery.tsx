@@ -151,6 +151,16 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
   const [tripLength, setTripLength] = useState('1–3 weeks');
   const [dateRange, setDateRange] = useState('Next 9 months');
   const [frequency, setFrequency] = useState<Frequency>('Weekly');
+  // Daily checks are Pro-only. Until /api/auth/me answers (and for
+  // signed-out visitors, whose plan the form can't know) this stays
+  // false, so Daily renders disabled; the server validates either way.
+  const [isPro, setIsPro] = useState(false);
+  useEffect(() => {
+    fetch('/api/auth/me', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.isPro) setIsPro(true); })
+      .catch(() => {});
+  }, []);
   const [nearby, setNearby] = useState<Array<{ code: string; city: string; miles: number; lat: number; lon: number }>>([]);
   const [locating, setLocating] = useState(false);
   const [locateError, setLocateError] = useState('');
@@ -313,7 +323,7 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
           <div className="discovery-field"><label htmlFor="discovery-airline">Airline</label><select id="discovery-airline" value={airlineMode} onChange={(event) => setAirlineMode(event.target.value)}>{airlines.map((airline) => <option key={airline.code} value={airline.code}>{airline.name}</option>)}</select></div>
           <div className="discovery-field"><label htmlFor="discovery-stops">Stops</label><select id="discovery-stops" value={stops} onChange={(event) => setStops(event.target.value)}><option value="0">Nonstop</option><option value="1">1 stop max</option><option value="2">2 stops max</option><option value="any">Any</option></select></div>
           <div className="discovery-field"><label htmlFor="discovery-trip-length">Trip length</label><select id="discovery-trip-length" value={tripLength} onChange={(event) => setTripLength(event.target.value)}><option>3–7 days</option><option>1–2 weeks</option><option>1–3 weeks</option><option>1–4 weeks</option></select></div>
-          <div className="discovery-field"><label htmlFor="discovery-frequency">Check frequency</label><select id="discovery-frequency" value={frequency} onChange={(event) => setFrequency(event.target.value as Frequency)}><option value="Daily">Daily</option><option value="Weekly">Weekly</option><option value="Monthly">Monthly</option></select></div>
+          <div className="discovery-field"><label htmlFor="discovery-frequency">Check frequency</label><select id="discovery-frequency" value={frequency} onChange={(event) => setFrequency(event.target.value as Frequency)}><option value="Daily" disabled={!isPro}>Daily{isPro ? '' : ' (Pro)'}</option><option value="Weekly">Weekly</option><option value="Monthly">Monthly</option></select>{!isPro && <small>Daily checks come with <a href="/pricing">TripSignal Pro</a>. Free watches check weekly or monthly.</small>}</div>
             </div>
           </details>
           <div className="discovery-field discovery-email-field"><label htmlFor="discovery-email">Email</label><input id="discovery-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></div>

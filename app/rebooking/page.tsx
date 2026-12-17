@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "Rebooking alerts for booked flights",
-  description: "Already booked? TripSignal checks your route, dates and cabin daily and emails you if the fare drops at least $25 below what you paid.",
+  description: "Already booked? TripSignal checks your route, dates and cabin — weekly on free, daily on Pro — and emails you if the fare drops at least $25 below what you paid.",
   path: "/rebooking",
 });
 
@@ -25,7 +25,8 @@ export default function RebookingPage() {
           <h1>Rebooking alerts</h1>
           <p>
             Already booked? Enter your flight number and date below and TripSignal checks the same
-            route, dates and cabin once a day. If the fare drops at least $25 below what you paid,
+            route, dates and cabin on a schedule — weekly on free, daily on Pro. If the fare
+            drops at least $25 below what you paid,
             you get an email — so you can rebook the same flight and pocket the difference as credit.
           </p>
         </header>
@@ -42,7 +43,7 @@ export default function RebookingPage() {
 
           <h2>How it works</h2>
           <ul className="quick-lines">
-            <li><strong>Daily check</strong><span>We check your exact route, dates and cabin once a day until you fly.</span></li>
+            <li><strong>Scheduled check</strong><span>We check your exact route, dates and cabin until you fly: weekly on free, daily on <a href="/pricing">Pro</a>. Every search costs us credits, so daily is a paid thing.</span></li>
             <li><strong>$25 drop = email</strong><span>If the fare falls at least $25 below what you paid, we email you the new price and the difference.</span></li>
             <li><strong>Quiet otherwise</strong><span>If it drops another $25 after that, we email you again. Otherwise we stay quiet. The watch stops on its own once your departure date passes.</span></li>
           </ul>

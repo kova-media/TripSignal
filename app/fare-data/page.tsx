@@ -31,7 +31,7 @@ export default function FareDataPage() {
             </section>
             <section className="info-card">
               <h2>How often we check</h2>
-              <p>Your watches run on the schedule you pick: daily, weekly or monthly, on either plan. A daily watch gets one fare search a day, sampling departure dates across your window over time. It isn&rsquo;t a live feed, so &ldquo;the moment it drops&rdquo; would be a lie; the email comes when a check finds it. Rebooking watches check daily. The public deal pages come from popular routes we check on a rotation, some every few days, so a pin can sit unchanged between checks.</p>
+              <p>Your watches run on the schedule you pick: weekly or monthly on free, daily too on Pro, with weekly the default. A daily watch gets one fare search a day, sampling departure dates across your window over time. It isn&rsquo;t a live feed, so &ldquo;the moment it drops&rdquo; would be a lie; the email comes when a check finds it. Rebooking watches follow the same rule, weekly on free and daily on Pro, because every search costs credits. The public deal pages come from popular routes we check on a rotation, some every few days, so a pin can sit unchanged between checks.</p>
             </section>
             <section className="info-card">
               <h2>What a sighting is</h2>

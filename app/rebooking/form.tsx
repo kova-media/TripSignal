@@ -110,7 +110,7 @@ export default function RebookingForm() {
       setMessage(
         result.pendingVerification
           ? 'Almost done — check your email and click the sign-in link to activate your rebooking watch.'
-          : 'Your rebooking watch is active. We check your flight once a day and email you if the fare drops at least $25 below what you paid.',
+          : `Your rebooking watch is active. We check your flight ${result.checkFrequency === 'daily' ? 'once a day' : 'once a week'} and email you if the fare drops at least $25 below what you paid.${result.checkFrequency === 'daily' ? '' : ' Daily checks come with Pro.'}`,
       );
     } catch (error) {
       setStatus('error');

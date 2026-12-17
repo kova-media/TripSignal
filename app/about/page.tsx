@@ -55,10 +55,10 @@ export default function AboutPage() {
             <h2>How it works</h2>
             <p>
               Create a watch with your route, travel window or dates, cabin, stops, and target
-              price. Each watch runs on the check frequency you choose — daily, weekly, or
-              monthly — and you get an email when a check finds a fare under your target. The free
-              plan includes one new watch each month; TripSignal Pro is $19.99 per year with
-              unlimited watches.
+              price. Each watch runs on the check frequency you choose — weekly or monthly
+              on free, daily too on Pro — and you get an email when a check finds a fare under
+              your target. The free plan includes one new watch each month; TripSignal Pro is
+              $19.99 per year with unlimited watches.
             </p>
           </section>
           <section className="info-card">

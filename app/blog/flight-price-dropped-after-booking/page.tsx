@@ -93,7 +93,7 @@ export default function FlightPriceDroppedAfterBookingPage() {
               not looking, and nobody rechecks a booked flight every day for weeks.
             </p>
             <ul>
-              <li><a href="/rebooking">Rebooking alerts</a> check your exact route, dates, and cabin once a day.</li>
+              <li><a href="/rebooking">Rebooking alerts</a> check your exact route, dates, and cabin on a schedule, weekly on free and daily on Pro.</li>
               <li>You get an email when the fare drops at least $25 below what you paid.</li>
               <li>If it drops another $25 after that, you get emailed again. Otherwise it stays quiet.</li>
               <li>The watch stops on its own after your departure date.</li>

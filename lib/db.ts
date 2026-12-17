@@ -118,6 +118,22 @@ export async function ensureSchema() {
       create index if not exists alerts_user_idx on alerts (user_id, created_at desc);
       create index if not exists alerts_due_idx on alerts (active, last_checked_at, frequency);
 
+      -- Daily fare-watch checks are Pro-only (Dec 17, 2026). Watches
+      -- already set to Daily on a free (or ownerless) account move to
+      -- Weekly, column and criteria both, so the account page never
+      -- promises a check the worker won't run. Running this on every
+      -- cold start also catches downgrades from Pro; upgrading again
+      -- doesn't restore Daily automatically, the user picks it in edit.
+      update alerts
+      set frequency = 'Weekly',
+          criteria = jsonb_set(criteria, '{frequency}', '"Weekly"'::jsonb, true)
+      where frequency = 'Daily'
+        and not exists (
+          select 1 from users
+          where users.id = alerts.user_id
+            and (users.plan <> 'free' or users.subscription_status in ('active', 'trialing', 'lifetime'))
+        );
+
       create table if not exists signals (
         id uuid primary key default gen_random_uuid(),
         alert_id uuid not null references alerts(id) on delete cascade,

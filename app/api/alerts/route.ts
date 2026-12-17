@@ -6,6 +6,7 @@ import { sendAlertCreatedEmail, sendMagicLinkEmail } from '@/lib/email';
 import { REGION_NAMES } from '@/lib/flights/provider';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { recordUserLocation } from '@/lib/location';
+import { DAILY_PRO_ERROR, isProAccount } from '@/lib/entitlements';
 
 // The first fare check runs after the response (see below) and a region
 // search can take minutes, so give this route the full Hobby window.
@@ -115,9 +116,19 @@ export async function POST(request: Request) {
     try {
       await client.query('BEGIN');
       await client.query('select pg_advisory_xact_lock(hashtextextended($1, 0))', [userId]);
-      const accountResult = await client.query<{ plan: string; bonus_watches: number; search_credits: number }>('select plan, coalesce(bonus_watches, 0) as bonus_watches, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1', [userId]);
+      const accountResult = await client.query<{ plan: string; subscription_status: string; bonus_watches: number; search_credits: number }>('select plan, subscription_status, coalesce(bonus_watches, 0) as bonus_watches, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1', [userId]);
       const plan = accountResult.rows[0]?.plan ?? 'free';
       const monthlyLimit = 1 + Number(accountResult.rows[0]?.bonus_watches ?? 0);
+      // Daily checks are Pro-only, enforced here and not just in the
+      // form: a tampered payload gets rejected, before any monthly
+      // allowance or search credit is spent. Signed-out creation
+      // resolves to the email's account first (and stays inactive
+      // until that owner clicks the magic link), so the plan checked
+      // is always the watch owner's.
+      if (criteria.frequency === 'Daily' && !isProAccount(accountResult.rows[0])) {
+        await client.query('ROLLBACK');
+        return NextResponse.json({ error: DAILY_PRO_ERROR, code: 'DAILY_PRO_ONLY' }, { status: 403 });
+      }
       if (plan !== 'pro') {
         // Counts ALL alerts created this month, including soft-deleted ones —
         // deleting must not reset the free cap.

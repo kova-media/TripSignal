@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing: Free and Pro",
-  description: "TripSignal is free to start: one new fare watch a month. TripSignal Pro is $19.99 a year for unlimited watches.",
+  description: "TripSignal is free to start: one new fare watch a month, checked weekly or monthly. TripSignal Pro is $19.99 a year for unlimited watches and daily checks.",
   path: "/pricing",
 });
 
@@ -32,9 +32,9 @@ export default function PricingPage() {
             <h2>Free</h2>
             <div className="plan-price">$0</div>
             <p>
-              One new watch each month. Set your route, travel window and target price,
-              choose how often we check, and we email you when a check finds a fare
-              under your target. No card required.
+              One new watch each month, checked weekly or monthly. Set your route,
+              travel window and target price, and we email you when a check finds a
+              fare under your target. No card required.
             </p>
             <p className="plan-cta">
               <a className="button button-primary" href="/alerts">Start watching</a>
@@ -44,9 +44,9 @@ export default function PricingPage() {
             <h2>TripSignal Pro <span className="brand-pro-pill">PRO</span></h2>
             <div className="plan-price">$19.99 <small>a year</small></div>
             <p>
-              Unlimited watches, so every trip you're considering gets watched at once
-              instead of one route a month. Same checks, same email, no booking fees: TripSignal
-              never books flights, it only watches fares.
+              Unlimited watches, and daily checks when you want them, so every trip
+              you're considering gets watched at once instead of one route a month.
+              No booking fees: TripSignal never books flights, it only watches fares.
             </p>
             <div className="plan-cta">
               <ProUpgrade />
@@ -55,15 +55,15 @@ export default function PricingPage() {
           </div>
           <section className="info-card" style={{ marginTop: 18 }}>
             <h2>Free and Pro, exactly</h2>
-            <p>One thing differs today: how many watches you can start. Everything else below works the same on both plans, and we&rsquo;d rather say that plainly than pad the table.</p>
+            <p>Two things differ: how many watches you can start, and whether checks can run daily. Every search costs us real credits, so free checks run weekly at most. Everything else below works the same on both plans, and we&rsquo;d rather say that plainly than pad the table.</p>
             <div style={{ overflowX: 'auto' }}>
             <table className="plan-table">
               <thead><tr><th></th><th>Free</th><th>Pro, $19.99/year</th></tr></thead>
               <tbody>
                 <tr><td>New fare watches</td><td>1 a month</td><td><strong>Unlimited</strong></td></tr>
-                <tr><td>How often a watch checks</td><td>Your choice: daily, weekly or monthly</td><td>Your choice: daily, weekly or monthly</td></tr>
+                <tr><td>How often a watch checks</td><td>Weekly or monthly</td><td><strong>Daily</strong>, weekly or monthly</td></tr>
                 <tr><td>Email alert when a check beats your target</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Rebooking alerts for booked flights</td><td>Yes, checked daily</td><td>Yes, checked daily</td></tr>
+                <tr><td>Rebooking alerts for booked flights</td><td>Yes, checked weekly</td><td>Yes, <strong>checked daily</strong></td></tr>
                 <tr><td>Price history, deals, tools</td><td>All of it</td><td>All of it</td></tr>
                 <tr><td>Booking fees</td><td>None, we don&rsquo;t sell tickets</td><td>None</td></tr>
               </tbody>

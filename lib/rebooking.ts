@@ -6,8 +6,8 @@ import { sendRebookingDropEmail } from './email';
 import { sendPushToUser } from './push';
 
 // Rebooking watches: the user already bought a ticket and tells TripSignal
-// the route, dates, cabin and price paid. Once a day (piggybacked on the
-// alerts cron) each watch gets exactly ONE provider search for the exact
+// the route, dates, cabin and price paid. On the alerts cron, each due
+// watch gets exactly ONE provider search for the exact
 // booked dates — no sampling fan-out, because every search costs
 // ScrapingAnt credits. If the cheapest fare for the same route/dates/cabin
 // is at least $25 below what they paid, they get an email so they can look
@@ -98,10 +98,16 @@ export async function runRebookingChecks() {
   );
   summary.deactivated = deactivated.rowCount ?? 0;
 
-  // Due = active, verified, departing today or later, and not checked in
-  // the last 20 hours (one search per watch per day, even if the cron is
-  // somehow triggered twice). Least-recently-checked first so a time-budget
-  // cutoff never starves the same watches twice.
+  // Cadence follows the plan, because every search costs credits
+  // (Dec 17, 2026): Pro watches are due after 20 hours (daily, even if
+  // the cron is somehow triggered twice), free or ownerless watches
+  // after 7 days. There's no user-facing frequency choice here, so the
+  // worker is the whole enforcement — an existing free watch that was
+  // running daily simply stops being due until its week is up, and an
+  // upgrade makes it daily on the next run with nothing to re-pick.
+  // A never-checked watch is due immediately on either plan.
+  // Least-recently-checked first so a time-budget cutoff never starves
+  // the same watches twice.
   const result = await db.query<{
     id: string;
     email: string;
@@ -114,15 +120,19 @@ export async function runRebookingChecks() {
     lowest_seen: string | null;
     last_alerted_price: string | null;
   }>(
-    `select id, email, origin, destination,
-            departure_date::text as departure_date,
-            return_date::text as return_date,
-            cabin, price_paid, lowest_seen, last_alerted_price
-     from rebooking_watches
-     where active = true and pending_verification = false and deleted_at is null
-       and departure_date >= current_date
-       and (last_checked_at is null or last_checked_at <= now() - interval '20 hours')
-     order by last_checked_at asc nulls first, created_at asc`,
+    `select w.id, w.email, w.origin, w.destination,
+            w.departure_date::text as departure_date,
+            w.return_date::text as return_date,
+            w.cabin, w.price_paid, w.lowest_seen, w.last_alerted_price
+     from rebooking_watches w
+     left join users u on u.id = w.user_id
+     where w.active = true and w.pending_verification = false and w.deleted_at is null
+       and w.departure_date >= current_date
+       and (w.last_checked_at is null
+            or ((coalesce(u.plan, 'free') <> 'free' or coalesce(u.subscription_status, '') in ('active', 'trialing', 'lifetime'))
+                and w.last_checked_at <= now() - interval '20 hours')
+            or w.last_checked_at <= now() - interval '7 days')
+     order by w.last_checked_at asc nulls first, w.created_at asc`,
   );
 
   const provider = getChainedFlightProvider();

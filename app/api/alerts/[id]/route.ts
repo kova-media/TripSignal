@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { getDb, ensureSchema } from '@/lib/db';
 import { REGION_NAMES } from '@/lib/flights/provider';
+import { DAILY_PRO_ERROR, isProAccount } from '@/lib/entitlements';
 
 async function getOwnedAlert(id: string, userId: string) {
   await ensureSchema();
@@ -64,6 +65,12 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (!Number.isInteger(passengers) || passengers < 1 || passengers > 9) return NextResponse.json({ error: 'Choose between 1 and 9 passengers.' }, { status: 400 });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
   if (!frequency) return NextResponse.json({ error: 'Choose a valid search frequency.' }, { status: 400 });
+  if (frequency === 'Daily') {
+    // Daily checks are Pro-only; the edit form disables the option for
+    // free accounts, and this is the backstop for a tampered payload.
+    const account = await getDb().query<{ plan: string; subscription_status: string }>('select plan, subscription_status from users where id = $1 limit 1', [user.id]);
+    if (!isProAccount(account.rows[0])) return NextResponse.json({ error: DAILY_PRO_ERROR, code: 'DAILY_PRO_ONLY' }, { status: 403 });
+  }
   if (!['economy', 'premium_economy', 'business', 'first'].includes(cabin)) return NextResponse.json({ error: 'Choose a valid cabin.' }, { status: 400 });
   if (dateRange === 'Custom dates') {
     if (!dateStart || !dateEnd || !/^\d{4}-\d{2}-\d{2}$/.test(dateStart) || !/^\d{4}-\d{2}-\d{2}$/.test(dateEnd)) return NextResponse.json({ error: 'Choose valid custom dates.' }, { status: 400 });

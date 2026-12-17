@@ -21,7 +21,7 @@ const faqs: Array<{ q: string; a: string }> = [
   },
   {
     q: 'How do flight price alerts work?',
-    a: 'Create a watch with your route, travel window or dates, cabin, stops, and target price. TripSignal checks fares on the schedule you choose — daily, weekly, or monthly — and sends you an email when a qualifying fare appears. You decide where to book.',
+    a: 'Create a watch with your route, travel window or dates, cabin, stops, and target price. TripSignal checks fares on the schedule you choose — weekly or monthly on free, daily too on Pro — and sends you an email when a qualifying fare appears. You decide where to book.',
   },
   {
     q: 'Does TripSignal book my flights?',
@@ -29,11 +29,11 @@ const faqs: Array<{ q: string; a: string }> = [
   },
   {
     q: 'How much does TripSignal cost?',
-    a: 'The free plan includes one new watch each month. TripSignal Pro is $19.99 per year and includes unlimited watches. That is the only difference today: check frequency, email alerts, rebooking alerts and price history work the same on both plans.',
+    a: 'The free plan includes one new watch each month, checked weekly or monthly. TripSignal Pro is $19.99 per year and includes unlimited watches plus daily checks. Rebooking alerts follow the same rule, weekly on free and daily on Pro, because every search costs us credits. Email alerts and price history work the same on both plans.',
   },
   {
     q: 'How often are fares checked?',
-    a: 'Each watch runs on the check frequency you select, daily, weekly or monthly, on either plan. A daily watch gets one fare search a day, not a live feed, so the email comes when a check finds a fare under your target. You can change the frequency any time from your account.',
+    a: 'Free watches check weekly or monthly; Pro adds daily. New watches default to weekly either way. A daily watch gets one fare search a day, not a live feed, so the email comes when a check finds a fare under your target. You can change the frequency any time from your account, within what your plan allows. Rebooking alerts have no frequency setting: they check weekly on free and daily on Pro.',
   },
   {
     q: 'Which routes and airlines are covered?',
