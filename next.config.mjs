@@ -6,6 +6,15 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.pexels.com' },
     ],
   },
+  async redirects() {
+    // Search Console Dec 16, 2026: malformed /& and /$ 404s (no such href
+    // renders anywhere in the sitemap crawl; likely scraped JS/regex text).
+    // Permanently redirect them home so Google drops them.
+    return [
+      { source: '/&', destination: '/', permanent: true },
+      { source: '/$', destination: '/', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
