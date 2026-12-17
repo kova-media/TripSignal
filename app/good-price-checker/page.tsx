@@ -184,7 +184,33 @@ export default async function GoodPriceCheckerPage({
                   ? ` The latest fare we observed was ${money(result.latestPrice)} on ${dateLabel(result.lastObservedAt)}.`
                   : ''}
               </p>
-              <p className="gp-links">
+              {result.observations.length > 0 && (
+                <div className="gp-stats">
+                  {result.observations.map((o, i) => (
+                    <div key={i}><span>Observed</span><strong>{money(o.price)}</strong><small>{dateLabel(o.observedAt)}</small></div>
+                  ))}
+                </div>
+              )}
+              {result.coveredRoutes.length > 0 && (
+                <>
+                  <p className="gp-note" style={{ marginTop: 18 }}>
+                    Routes from {result.origin} we do have enough history on — tap one to check
+                    the same price against it:
+                  </p>
+                  <p className="gp-links">
+                    {result.coveredRoutes.map((r, i) => (
+                      <span key={r.destination}>
+                        {i > 0 ? ' · ' : ''}
+                        <a href={`/good-price-checker?origin=${result.origin}&destination=${r.destination}&price=${Math.round(result.price)}`}>
+                          {result.origin} → {r.destination}
+                        </a>{' '}
+                        ({r.count} fares, from {money(r.low)})
+                      </span>
+                    ))}
+                  </p>
+                </>
+              )}
+              <p className="gp-links" style={{ marginTop: 14 }}>
                 <a href={`/alerts?origin=${result.origin}&destination=${result.destination}&price=${Math.round(result.price)}&trip=round-trip&cabin=economy`}>
                   Watch this route and we&rsquo;ll email you if it drops
                 </a>

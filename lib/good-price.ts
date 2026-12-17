@@ -41,6 +41,11 @@ export type GoodPriceResult = {
   low: number | null;
   median: number | null;
   high: number | null;
+  // The real observations themselves, shown when there are too few for a
+  // verdict so the tool still says something useful and true.
+  observations: GoodPriceObservation[];
+  // Routes from this origin that do have enough history for a verdict.
+  coveredRoutes: { destination: string; count: number; low: number }[];
 };
 
 export type GoodPriceObservation = {
@@ -98,6 +103,8 @@ export function summarizeGoodPrice(
     low: null,
     median: null,
     high: null,
+    observations,
+    coveredRoutes: [],
   };
   if (observations.length < GOOD_PRICE_MIN_OBSERVATIONS) return base;
 
@@ -133,5 +140,16 @@ export async function getGoodPriceCheck(
      order by observed_at asc`,
     [o, d, GOOD_PRICE_WINDOW_DAYS],
   );
-  return summarizeGoodPrice(o, d, price, result.rows);
+  const summary = summarizeGoodPrice(o, d, price, result.rows);
+  if (summary.verdict) return summary;
+  const covered = await getDb().query<{ destination: string; count: number; low: number }>(
+    `select destination, count(*)::int as count, min(price)::float as low
+     from fare_observations
+     where origin = $1 and destination <> $2 and ${GOOD_PRICE_WHERE}
+       and observed_at > now() - ($3::int * interval '1 day')
+     group by destination having count(*) >= ${GOOD_PRICE_MIN_OBSERVATIONS}
+     order by count desc limit 6`,
+    [o, d, GOOD_PRICE_WINDOW_DAYS],
+  );
+  return { ...summary, coveredRoutes: covered.rows };
 }

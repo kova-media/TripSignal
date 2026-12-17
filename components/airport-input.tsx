@@ -25,7 +25,10 @@ export default function AirportInput({
   ariaLabel?: string;
 }) {
   const [internalCode, setInternalCode] = useState(value ?? '');
-  const code = value ?? internalCode;
+  // Controlled only when the parent owns the state via onChange. A plain
+  // form passes value as the initial code (often ''); treating that as
+  // controlled froze the hidden input at '' and broke every submit.
+  const code = onChange ? (value ?? internalCode) : internalCode;
   const emit = (c: string) => { setInternalCode(c); onChange?.(c); };
   const [query, setQuery] = useState(value ?? '');
   const [results, setResults] = useState<AirportOption[]>([]);
