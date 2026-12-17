@@ -1,21 +1,27 @@
-.paste { margin: 0 0 18px; border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; }
-.paste > summary { cursor: pointer; list-style: none; min-height: 52px; display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 14px; color: var(--ink); }
+/* Sibling of the More options panel (.discovery-advanced): same border,
+   radius, padding and type scale. The panel renders inside
+   .discovery-controls, so it inherits the form column's width on every
+   surface instead of stretching across the page. */
+.paste { width: 100%; min-width: 0; box-sizing: border-box; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; }
+.paste > summary { cursor: pointer; list-style: none; min-height: 52px; display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 14px; line-height: 1.35; color: var(--ink); padding: 8px 0; box-sizing: border-box; }
+.paste > summary > span { flex: 1; min-width: 0; }
 .paste > summary::-webkit-details-marker { display: none; }
-.paste > summary::after { content: '+'; margin-left: auto; color: var(--accent); font-size: 20px; font-weight: 400; }
+.paste > summary::after { content: '+'; margin-left: auto; flex: none; color: var(--accent); font-size: 20px; font-weight: 400; }
 .paste[open] > summary::after { content: '−'; }
 .paste > summary small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .body { padding: 2px 0 16px; }
-.body > p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 640px; }
-.row { display: flex; gap: 8px; }
-.row input { flex: 1; min-width: 0; min-height: 50px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-size: 14px; }
+.body > p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+/* The form column is narrow even on desktop, so the input and button
+   stack at full width rather than squeezing side by side. */
+.row { display: flex; flex-direction: column; gap: 8px; }
+.row input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 54px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-size: 16px; }
 .row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
-.row button, .fill { min-height: 50px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: 12px; padding: 0 18px; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+.row button, .fill { width: 100%; min-height: 50px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: 12px; padding: 0 18px; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
 .row button:disabled { opacity: .45; cursor: default; }
 .error { margin: 12px 0 0; color: #d88a8a; font-size: 13px; line-height: 1.6; }
 .result { margin-top: 12px; padding: 13px 15px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); }
-.result p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.result p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
 .result p + p { margin-top: 5px; }
 .result strong { color: var(--ink); font-size: 15px; }
 .warning { font-size: 12.5px !important; }
 .fill { margin-top: 12px; }
-@media (max-width: 640px) { .row { flex-direction: column; } .fill { width: 100%; } }

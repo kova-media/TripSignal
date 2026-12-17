@@ -84,7 +84,7 @@ export default function PasteFlightsLink() {
 
   return (
     <details className={styles.paste}>
-      <summary>Already searching on Google Flights? <small>paste the link instead</small></summary>
+      <summary><span>Already searching on Google Flights? <small>paste the link instead</small></span></summary>
       <div className={styles.body}>
         <p>Copy the address from your Google Flights search or booking page. We&rsquo;ll read the route and dates out of it and fill the form — nothing gets searched, and we don&rsquo;t fetch Google.</p>
         <div className={styles.row}>

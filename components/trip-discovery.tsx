@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import TripExtras from '@/components/trip-extras';
 import DestinationWeather from '@/components/destination-weather';
+import PasteFlightsLink from '@/components/paste-flights-link';
 import DateModeToggle, { specificDatesError, todayUtc, type DateMode, type WatchTripType } from '@/components/date-mode-toggle';
 import type { AffiliateContext } from '@/lib/affiliates';
 
@@ -327,6 +328,7 @@ export default function TripDiscovery({ hideDestinationSearch = false, tripType 
 
       <div className="discovery-layout">
         <div className="discovery-controls">
+          <PasteFlightsLink />
           <AirportSearch label="From" value={originSearch} code={origin} onSelect={(airport) => { setOrigin(airport.iata_code); setOriginSearch(`${airport.municipality || airport.name} (${airport.iata_code})`); setOriginCoordinate(airport.latitude != null && airport.longitude != null ? [airport.longitude, airport.latitude] : undefined); }} placeholder="Search city or airport" />
           <div className="discovery-locate">
             <button type="button" className="discovery-locate-button" onClick={useMyLocation} disabled={locating}>{locating ? 'Finding your airport…' : '◎ Use my location'}</button>
