@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.",
   path: "/guides/last-minute-flights",
   type: 'article',
+  image: articleOgImage('last-minute-flights'),
 });
 
 const articleJsonLd = {
@@ -40,6 +44,7 @@ export default function LastMinuteFlightsGuidePage() {
           <h1>How to find last-minute flights</h1>
           <p>Last-minute fares are usually the most expensive ones. Here&rsquo;s when a late booking can work — and what actually helps.</p>
         </header>
+        <ArticleHero slug="last-minute-flights" />
         <div className="legal-body">
           <section>
             <h2>Why last-minute is usually expensive</h2>

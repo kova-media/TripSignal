@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Why flight prices change every day: seats sell, fare buckets close, and airlines reprice. What moves a fare, and how to catch the drop.",
   path: "/blog/why-flight-prices-change",
   type: 'article',
+  image: articleOgImage('why-flight-prices-change'),
 });
 
 const articleJsonLd = {
@@ -43,6 +47,7 @@ export default function WhyFlightPricesChangePage() {
           <p>The same seat can cost three different prices in a week. Here is what is moving it, and what you can actually do about it.</p>
           <p style={{ color: 'var(--muted)', fontSize: 13 }}>November 30, 2026 · Updated December 15, 2026</p>
         </header>
+        <ArticleHero slug="why-flight-prices-change" />
         <div className="legal-body">
           <section>
             <h2>Why flight prices change every day, in short</h2>

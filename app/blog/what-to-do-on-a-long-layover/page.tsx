@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "What to do on a long layover: when leaving the airport works, when to stay put, and layover guides for 104 airports with minimum times.",
   path: "/blog/what-to-do-on-a-long-layover",
   type: 'article',
+  image: articleOgImage('what-to-do-on-a-long-layover'),
 });
 
 const articleJsonLd = {
@@ -42,6 +46,7 @@ export default function WhatToDoOnALongLayoverPage() {
           <p>A long layover is either a free city visit or an expensive mistake. The difference is arithmetic, not enthusiasm.</p>
           <p style={{ color: 'var(--muted)', fontSize: 13 }}>December 15, 2026</p>
         </header>
+        <ArticleHero slug="what-to-do-on-a-long-layover" />
         <div className="legal-body">
           <section>
             <h2>Do the arithmetic first</h2>

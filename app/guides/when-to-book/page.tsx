@@ -5,6 +5,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
   description: "What actually matters when timing a flight booking: booking windows, seasonality, and why fare monitoring beats guessing.",
   path: "/guides/when-to-book",
   type: 'article',
+  image: articleOgImage('when-to-book'),
 });
 
 const articleJsonLd = {
@@ -41,6 +45,7 @@ export default function WhenToBookGuidePage() {
           <h1>When to book flights for the lowest fare</h1>
           <p>There&rsquo;s no magic day. But there are patterns worth knowing — and a way to stop guessing.</p>
         </header>
+        <ArticleHero slug="when-to-book" />
         <div className="legal-body">
           <section>
             <h2>The booking window matters more than the weekday</h2>

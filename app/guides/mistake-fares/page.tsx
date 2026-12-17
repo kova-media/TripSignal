@@ -5,6 +5,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
   description: "What a mistake fare is, why it disappears fast, and how to catch one before the airline fixes the price.",
   path: "/guides/mistake-fares",
   type: 'article',
+  image: articleOgImage('mistake-fares'),
 });
 
 const articleJsonLd = {
@@ -41,6 +45,7 @@ export default function MistakeFaresGuidePage() {
           <h1>Mistake fares: how they happen and how to catch one</h1>
           <p>Every so often an airline sells a ticket for a fraction of its real price. Here&rsquo;s what&rsquo;s going on — and how to be the one who gets it.</p>
         </header>
+        <ArticleHero slug="mistake-fares" />
         <div className="legal-body">
           <section>
             <h2>What a mistake fare is</h2>

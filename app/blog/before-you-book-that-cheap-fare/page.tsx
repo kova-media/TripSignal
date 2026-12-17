@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "A low fare is only a good deal if the ticket actually works for your trip. Five things worth checking before you pay.",
   path: "/blog/before-you-book-that-cheap-fare",
   type: 'article',
+  image: articleOgImage('before-you-book-that-cheap-fare'),
 });
 
 const articleJsonLd = {
@@ -42,6 +46,7 @@ export default function BeforeYouBookThatCheapFarePage() {
           <p>A low fare is only a good deal if the ticket actually works for your trip. Here are the five things worth checking before you pay.</p>
           <p style={{ color: 'var(--muted)', fontSize: 13 }}>December 7, 2026</p>
         </header>
+        <ArticleHero slug="before-you-book-that-cheap-fare" />
         <div className="legal-body">
           <section>
             <h2>1. What kind of fare is it?</h2>

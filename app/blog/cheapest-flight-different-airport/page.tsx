@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "If you only ever check your closest airport, you may be paying more than you need to. Here is how to check nearby airports without fooling yourself.",
   path: "/blog/cheapest-flight-different-airport",
   type: 'article',
+  image: articleOgImage('cheapest-flight-different-airport'),
 });
 
 const articleJsonLd = {
@@ -42,6 +46,7 @@ export default function CheapestFlightDifferentAirportPage() {
           <p>Most people search one airport: the closest one. Sometimes that is the right call. Sometimes the same trip costs noticeably less an hour down the road.</p>
           <p style={{ color: 'var(--muted)', fontSize: 13 }}>December 14, 2026</p>
         </header>
+        <ArticleHero slug="cheapest-flight-different-airport" />
         <div className="legal-body">
           <section>
             <h2>Why the same trip costs different amounts</h2>

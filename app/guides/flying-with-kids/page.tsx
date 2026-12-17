@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Family flights cost more than the fare: seats together, bags, and school-break prices. How to keep a family trip affordable.",
   path: "/guides/flying-with-kids",
   type: 'article',
+  image: articleOgImage('flying-with-kids'),
 });
 
 const articleJsonLd = {
@@ -40,6 +44,7 @@ export default function FlyingWithKidsGuidePage() {
           <h1>Flying with kids without overpaying</h1>
           <p>Family flights cost more than the fare. Seats together, bags, and school-break prices add up fast — here&rsquo;s how to keep them down.</p>
         </header>
+        <ArticleHero slug="flying-with-kids" />
         <div className="legal-body">
           <section>
             <h2>Book early if you need seats together</h2>

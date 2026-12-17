@@ -21,6 +21,7 @@ export function pageMetadata({
   robots,
   type = 'website',
   absoluteTitle = false,
+  image,
 }: {
   /** Page title without the brand suffix; the layout template adds it. */
   title: string;
@@ -31,6 +32,8 @@ export function pageMetadata({
   type?: 'website' | 'article';
   /** True when title already carries the brand (homepage). */
   absoluteTitle?: boolean;
+  /** Optional page photo for OG/Twitter; defaults to the brand image. */
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
   const cleanTitle = title
     .replace(/\s*\|\s*TripSignal( Blog)?\s*$/, '')
@@ -51,7 +54,7 @@ export function pageMetadata({
       locale: 'en_US',
       url,
       images: [
-        {
+        image ?? {
           url: '/og-image.png',
           width: 1200,
           height: 630,
@@ -63,7 +66,7 @@ export function pageMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description: desc,
-      images: ['/og-image.png'],
+      images: [image?.url ?? '/og-image.png'],
     },
   };
 }

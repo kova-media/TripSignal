@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that actually cut the price.",
   path: "/guides/cheap-flights-to-europe",
   type: 'article',
+  image: articleOgImage('cheap-flights-to-europe'),
 });
 
 const articleJsonLd = {
@@ -40,6 +44,7 @@ export default function CheapFlightsToEuropeGuidePage() {
           <h1>How to find cheap flights to Europe</h1>
           <p>Europe fares swing more than domestic ones. Here&rsquo;s what actually moves the price — and how to catch it low.</p>
         </header>
+        <ArticleHero slug="cheap-flights-to-europe" />
         <div className="legal-body">
           <section>
             <h2>Fly the shoulder season</h2>

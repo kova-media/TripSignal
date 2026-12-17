@@ -5,6 +5,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Practical advice on finding cheap flights: flexible dates, fare alerts, alternate airports, and booking directly with airlines.",
   path: "/guides/cheap-flights",
   type: 'article',
+  image: articleOgImage('cheap-flights'),
 });
 
 const articleJsonLd = {
@@ -41,6 +45,7 @@ export default function CheapFlightsGuidePage() {
           <h1>How to find cheap flights</h1>
           <p>The strategies that actually lower fares — no incognito-mode myths required.</p>
         </header>
+        <ArticleHero slug="cheap-flights" />
         <div className="legal-body">
           <section>
             <h2>Be flexible with dates</h2>

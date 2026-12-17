@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.",
   path: "/guides/points-vs-cash",
   type: 'article',
+  image: articleOgImage('points-vs-cash'),
 });
 
 const articleJsonLd = {
@@ -40,6 +44,7 @@ export default function PointsVsCashGuidePage() {
           <h1>Points vs. cash: how to decide</h1>
           <p>Points feel free, but they aren&rsquo;t. Here&rsquo;s how to work out what a point is actually worth — and when each way of paying wins.</p>
         </header>
+        <ArticleHero slug="points-vs-cash" />
         <div className="legal-body">
           <section>
             <h2>Work out the value of a point</h2>

@@ -5,6 +5,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
   description: "How a fare alert watches a route for you, what makes it fire, and how to set one up so you only hear about it when the price is right.",
   path: "/guides/how-fare-alerts-work",
   type: 'article',
+  image: articleOgImage('how-fare-alerts-work'),
 });
 
 const articleJsonLd = {
@@ -41,6 +45,7 @@ export default function HowFareAlertsWorkGuidePage() {
           <h1>How fare alerts work</h1>
           <p>Set a price once, and let something else do the checking. Here&rsquo;s what happens behind the scenes.</p>
         </header>
+        <ArticleHero slug="how-fare-alerts-work" />
         <div className="legal-body">
           <section>
             <h2>You describe the trip you want</h2>

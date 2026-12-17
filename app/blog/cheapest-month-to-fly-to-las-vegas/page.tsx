@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Cheapest month to fly to Las Vegas, from fares TripSignal actually checked: January leads from Kansas City so far. Live route data inside.",
   path: "/blog/cheapest-month-to-fly-to-las-vegas",
   type: 'article',
+  image: articleOgImage('cheapest-month-to-fly-to-las-vegas'),
 });
 
 const articleJsonLd = {
@@ -42,6 +46,7 @@ export default function CheapestMonthLasVegasPage() {
           <p>Short answer: it depends where you fly from, and anyone who gives one month for every city is guessing. Here is what our own fare checks show so far.</p>
           <p style={{ color: 'var(--muted)', fontSize: 13 }}>December 15, 2026</p>
         </header>
+        <ArticleHero slug="cheapest-month-to-fly-to-las-vegas" />
         <div className="legal-body">
           <section>
             <h2>What we have actually seen</h2>

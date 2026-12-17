@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Your flight price dropped after booking. When you can rebook for credit, when you cannot, and how to get emailed on the next drop.",
   path: "/blog/flight-price-dropped-after-booking",
   type: 'article',
+  image: articleOgImage('flight-price-dropped-after-booking'),
 });
 
 const articleJsonLd = {
@@ -42,6 +46,7 @@ export default function FlightPriceDroppedAfterBookingPage() {
           <p>You booked, then the fare fell. Sometimes that difference is yours to claim. Sometimes it is gone. Here is how to tell, fast.</p>
           <p style={{ color: 'var(--muted)', fontSize: 13 }}>December 15, 2026</p>
         </header>
+        <ArticleHero slug="flight-price-dropped-after-booking" />
         <div className="legal-body">
           <section>
             <h2>First, check what kind of ticket you hold</h2>

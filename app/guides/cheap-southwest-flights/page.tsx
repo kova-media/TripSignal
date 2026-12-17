@@ -5,6 +5,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Southwest changed its fares, bags, and seating in 2025–2026. Here is how the new system works and how to get the lowest fare on it.",
   path: "/guides/cheap-southwest-flights",
   type: 'article',
+  image: articleOgImage('cheap-southwest-flights'),
 });
 
 const articleJsonLd = {
@@ -41,6 +45,7 @@ export default function CheapSouthwestFlightsGuidePage() {
           <h1>How to find cheap Southwest flights</h1>
           <p>Southwest is not the airline it was two years ago. Here is how the new fares, bags, and seating work — and where the cheap seats are.</p>
         </header>
+        <ArticleHero slug="cheap-southwest-flights" />
         <div className="legal-body">
           <section>
             <h2>What changed</h2>

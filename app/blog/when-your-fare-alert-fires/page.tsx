@@ -4,6 +4,9 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../../legal.css';
+import '../../article-hero.css';
+import ArticleHero from '@/components/article-hero';
+import { articleOgImage } from '@/lib/article-heroes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Your alert just fired and the fare is under your target. Here\\u2019s how to turn that email into a booked ticket \\u2014 fast.",
   path: "/blog/when-your-fare-alert-fires",
   type: 'article',
+  image: articleOgImage('when-your-fare-alert-fires'),
 });
 
 const articleJsonLd = {
@@ -42,6 +46,7 @@ export default function WhenYourFareAlertFiresPage() {
           <p>Your alert just fired and the fare is under your target. Here&rsquo;s how to turn that email into a booked ticket &mdash; fast.</p>
           <p style={{ color: 'var(--muted)', fontSize: 13 }}>November 30, 2026</p>
         </header>
+        <ArticleHero slug="when-your-fare-alert-fires" />
         <div className="legal-body">
           <section>
             <h2>Don&rsquo;t wait</h2>
