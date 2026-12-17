@@ -76,7 +76,7 @@ export default function TripDiscoveryDirect({ children, accountEmail }: Discover
 
   useEffect(() => {
     const findControls = () => {
-      const host = document.querySelector<HTMLElement>('[data-trip-discovery-direct] .discovery-controls');
+      const host = document.querySelector<HTMLElement>('[data-trip-discovery-direct] .discovery-advanced-fields');
       if (host) setControlsHost(host);
     };
     const firstFrame = requestAnimationFrame(findControls);

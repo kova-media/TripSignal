@@ -152,16 +152,14 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
                   });
                   if (deal.destinationMode === 'airport') watchParams.set('destination', dest);
                   if (deal.cabin) watchParams.set('cabin', deal.cabin);
-                  const trend = deal.destinationMode === 'airport' ? trends.get(`${code}|${dest}`) : undefined;
                   return (
                     <div className="hub-row" key={`${deal.destination}-${deal.cabin}-${deal.tripType}-${deal.departureDate}`}>
                       <div>
                         <strong>{code} → {dest}</strong>
-                        {trend ? <TrendBadge trend={trend} /> : null}
                         <span>
                           {dep ? `${dep}${ret ? ` – ${ret}` : ''} · ` : ''}
                           seen {seenDate(deal.observedAt)}
-                          {deal.lowest30d ? ' · lowest in 30 days' : ''}
+                          {deal.airlines ? ` · ${deal.airlines}` : ''}{deal.stops != null ? (deal.stops === 0 ? ' · nonstop' : ` · ${deal.stops} stop${deal.stops === 1 ? '' : 's'}`) : ''}{deal.lowest30d ? ' · lowest in 30 days' : ''}
                         </span>
                       </div>
                       <div className="hub-price">

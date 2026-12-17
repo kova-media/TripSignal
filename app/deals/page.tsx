@@ -8,12 +8,9 @@ import JsonLd from '@/components/json-ld';
 import ShareDeal from '@/components/share-deal';
 import DealsSignup from '@/components/deals-signup';
 import { getDeals, getRecentDeals, getDealOrigins, type Deal } from '@/lib/deals';
-import { getFareTrends, type FareTrend } from '@/lib/fare-trends';
-import TrendBadge from '@/components/trend-badge';
 import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { compareAirportPopularity } from '@/lib/airport-popularity';
 import { findAirportByCode } from '@/lib/airports';
-import { getDestinationWeather, type DestinationWeather } from '@/lib/weather';
 import '../legal.css';
 import '../design-polish.css';
 import { CardThumb } from '@/components/photo-strip';
@@ -22,7 +19,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "Flight fare drops this week",
-  description: "The biggest flight fare drops TripSignal spotted in the last 7 days, from real live fare checks updated daily. Watch your route for alerts.",
+  description: "The biggest flight fare drops TripSignal spotted in the last 7 days, from real live fare checks with the date each fare was seen. Watch your route for alerts.",
   path: "/deals",
 });
 
@@ -101,9 +98,8 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
   let deals: Deal[] = [];
   let recentDeals: Deal[] = [];
   let origins: string[] = [];
-  let trends = new Map<string, FareTrend>();
   try {
-    [deals, origins, trends] = await Promise.all([getDeals({ origin, cabin }), getDealOrigins(), getFareTrends().catch(() => new Map<string, FareTrend>())]);
+    [deals, origins] = await Promise.all([getDeals({ origin, cabin }), getDealOrigins()]);
     if (!deals.length) recentDeals = await getRecentDeals({ origin, cabin });
   } catch {
     deals = [];
@@ -129,15 +125,8 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
   }
   const originLabel = origin ? (originLabels.get(origin) ?? origin) : null;
 
-  // Destination weather for the cards on show — fetched in parallel, and
-  // a missing forecast just omits the line instead of breaking the page.
+  
   const shownDeals = deals.length ? deals : recentDeals;
-  const weatherByKey = new Map<string, DestinationWeather>();
-  await Promise.all(shownDeals.map(async (deal) => {
-    const weather = await getDestinationWeather(deal.destinationMode ?? '', deal.destination);
-    if (weather) weatherByKey.set(dealKey(deal), weather);
-  }));
-
   const dealsJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -191,7 +180,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                 </>
               )}
               <div className="deal-list card-grid-2">
-                {shownDeals.map((deal) => { const weather = weatherByKey.get(dealKey(deal)); const watch = watchHref(deal); const dates = dateRangeLabel(deal); const trend = deal.destinationMode === 'airport' ? trends.get(`${deal.origin}|${deal.destination.toUpperCase()}`) : undefined; const destCode = deal.destinationMode === 'airport' ? deal.destination.toUpperCase() : ''; const destPhoto = destCode ? getCityPhoto(destCode) : null; return (
+                {shownDeals.map((deal) => { const watch = watchHref(deal); const dates = dateRangeLabel(deal); const destCode = deal.destinationMode === 'airport' ? deal.destination.toUpperCase() : ''; const destPhoto = destCode ? getCityPhoto(destCode) : null; return (
                   <article className="deal-card" key={dealKey(deal)}>
                     <CardThumb code={destCode || destinationLabel(deal)} badge={`−${deal.dropPercent}%`} caption={destPhoto ? `${destPhoto.city} (${destCode})` : null} />
                     <div className="deal-card-body">
@@ -201,12 +190,13 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
                       </div>
                       <div className="chip-row">
                         {deal.lowest30d ? <span className="deal-lowest">Lowest in 30 days</span> : null}
-                        {trend ? <TrendBadge trend={trend} /> : null}
                         <span className="chip">{cabinLabel(deal.cabin)}</span>
                         <span className="chip">{tripLabel(deal.tripType)}</span>
-                        {dates ? <span className="chip">{dates}</span> : null}
+                        {dates ? <span className="chip">Fly {dates}</span> : null}
+                        {deal.airlines ? <span className="chip">{deal.airlines}</span> : null}
+                        {deal.stops != null ? <span className="chip">{deal.stops === 0 ? 'Nonstop' : `${deal.stops} stop${deal.stops === 1 ? '' : 's'}`}</span> : null}
                       </div>
-                      <small className="deal-meta">Spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{weather ? ` · ${weather.city} right now: ${weather.tempF}°F, ${weather.label}` : null}</small>
+                      <small className="deal-meta">Spotted {new Date(deal.observedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</small>
                       <div className="deal-actions">
                         {watch ? <a className="deal-watch" href={watch}>Watch this fare</a> : null}
                         {deal.destinationMode === 'airport' && /^[A-Za-z]{3}$/.test(deal.destination) ? <a className="deal-history" href={`/routes/${deal.origin}/${deal.destination.toUpperCase()}`}>Price history</a> : null}

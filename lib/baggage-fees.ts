@@ -63,7 +63,7 @@ export const BAGGAGE_FEES: BaggageFeeRow[] = [
     notes:
       'Within the U.S. (incl. Puerto Rico/U.S. Virgin Islands) and between the U.S. and Canada, the Caribbean (excluding Cuba) or Mexico, for tickets purchased on/after April 8, 2026. There is no cheaper online price, unlike American and United. Long-haul international economy often includes a first checked bag, except on Main Basic to Europe.',
     freeBags:
-      "Medallion members get at least the first bag free, more by tier, up to 8 companions on the same reservation; we haven't verified the tier-by-tier counts, because Delta's table doesn't render as text. Delta SkyMiles Gold, Platinum and Reserve Amex, business versions too: first bag free for you plus up to 8 companions, and since June 4, 2026 a second bag free for the primary cardholder only on domestic flights. Add your SkyMiles number before check-in. Military: 2 free personal, 5 on orders.",
+      "Medallion, U.S. and Canada in Main including Basic and Comfort: Silver 1 free bag, Gold 2, Platinum 3, Diamond 3, 70 lb each, up to 8 companions on the same reservation (Delta's own table, checked December 17, 2026). Delta SkyMiles Gold, Platinum and Reserve Amex, business versions too: first bag free for you plus up to 8 companions, and since June 4, 2026 a second bag free for the primary cardholder only on domestic flights. Add your SkyMiles number before check-in. Military: 2 free personal, 5 on orders.",
     sources: [
       {
         label: 'Delta: baggage policy and fees',
@@ -101,13 +101,13 @@ export const BAGGAGE_FEES: BaggageFeeRow[] = [
   {
     airline: 'Southwest Airlines',
     carryOn: 'Free, plus a personal item (carry-on up to 24 × 16 × 10 in), on every fare',
-    firstChecked: 'Reported $45 on Basic, Choice and Choice Preferred; free on Choice Extra',
-    secondChecked: 'Reported $55 on Basic, Choice and Choice Preferred; free on Choice Extra',
+    firstChecked: '$45 on Basic, Choice and Choice Preferred; free on Choice Extra',
+    secondChecked: '$55 on Basic, Choice and Choice Preferred; free on Choice Extra',
     checkedLimit: '50 lb, 62 linear in',
     notes:
-      'U.S. mainland travel ticketed or voluntarily changed on/after April 9, 2026. “Bags fly free” ended for most fares in 2025. Southwest’s own fee tables don’t render as readable text, so we couldn’t confirm the dollar figures, the 2026 A-List second-bag price, or the April 9 cutoff from the airline itself; nothing official contradicts them. Interisland Hawaii has its own schedule (reported $30 / $40 for non-residents), and Hawaii residents still get two free bags between islands, surfboards included. Tiers change January 1, 2027: Platinum three free bags, Gold two, Silver one.',
+      'U.S. mainland travel ticketed or voluntarily changed on/after April 9, 2026. “Bags fly free” ended for most fares in 2025. Dollars confirmed on Southwest’s own fee table December 17, 2026. Interisland Hawaii has its own schedule (reported $30 / $40 for non-residents), and Hawaii residents still get two free bags between islands, surfboards included. Tiers change January 1, 2027, see the status note.',
     freeBags:
-      "A-List Preferred 2 free, A-List first free and second discounted, both covering up to 8 others on the reservation. Every Rapid Rewards card, Plus through Priority and business: first bag free for the primary cardmember plus up to 8 passengers. It doesn't stack with status or Choice Extra. From January 1, 2027: Platinum 3, Gold 2, Silver 1. Active-duty military: no bag fees at all, up to 100 lb a piece.",
+      "Southwest's official table: A-List Preferred both bags free, A-List first free and second $35, both covering up to 8 others on the reservation. Rapid Rewards cardmembers: first free, second $55, primary cardmember plus up to 8 passengers; it doesn't stack with status or Choice Extra. From January 1, 2027: Platinum both free, Gold both free, Silver first free and second $55, except Silver members who earned A-List in 2026 pay $35 for the second through December 31, 2027. Active-duty military: no bag fees at all, up to 100 lb a piece.",
     sources: [
       {
         label: 'Southwest: optional travel charges',
@@ -128,7 +128,7 @@ export const BAGGAGE_FEES: BaggageFeeRow[] = [
     notes:
       'North American flights ticketed on/after April 10, 2026; the old $5 online prepay discount ended with that increase, so the price is the same online or at the airport. Flights wholly within Hawaii are $30 / $40. First Class gets two free bags at 70 lb. Military travelers get two free, five on orders.',
     freeBags:
-      "Atmos Silver 1 free bag, higher tiers more, though we haven't verified the Gold and Platinum counts from an official table yet. Status works on Saver. Atmos Ascent, Summit and Business Visa cards: first bag free for you and up to 6 companions when you pay with the card. Club 49: 3 free within Alaska, 2 to or from. Military: 2 free, 5 on orders, spouse and kids included.",
+      "Atmos Silver 1 free bag, Gold 2, Platinum and Titanium 3, 50 lb each, for tickets on or after April 10, 2026 (Alaska's own fee page). Status works on Saver. Atmos Ascent, Summit and Business Visa cards: first bag free for you and up to 6 companions when you pay with the card. Club 49: 3 free within Alaska, 2 to or from. Military: 2 free, 5 on orders, spouse and kids included.",
     sources: [
       {
         label: 'Alaska: update on bag fees',
@@ -142,7 +142,7 @@ export const BAGGAGE_FEES: BaggageFeeRow[] = [
   },
   {
     airline: 'Hawaiian Airlines',
-    carryOn: 'Free, plus a personal item, including Saver fares (shared Alaska policy; we have not confirmed Hawaiian-specific dimensions on a Hawaiian page)',
+    carryOn: 'Free (22 × 14 × 9 in, 45 linear in), plus a personal item (17 × 11 × 9.5 in), including Saver fares. Hawaiian states no carry-on weight limit',
     firstChecked: '$45 between Hawaii and North America; $30 wholly within Hawaii',
     secondChecked: '$55 between Hawaii and North America; $40 wholly within Hawaii',
     checkedLimit: '50 lb, 62 linear in',

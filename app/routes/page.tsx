@@ -61,7 +61,7 @@ export default async function RoutesPage() {
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Flight price history by route</h1>
-          <p>Every route we check, with the latest fare we saw and the lowest fare in the last 30 days. Open a route to see its full price history and decide whether today&rsquo;s fare is actually good — these are real fares from live checks, not estimates.</p>
+          <p>Every route we check, with the latest fare we saw and the lowest fare in the last 30 days. Open a route to see its full price history and decide whether today&rsquo;s fare is actually good — these are real fares from live checks, not estimates. Each row says how many checks back it, because a low built on two sightings isn&rsquo;t the same as one built on twenty.</p>
         </header>
         <div className="legal-body">
           {routes.length === 0 ? (

@@ -19,7 +19,7 @@ export default function SampleAlert() {
           </div>
           <span className="sample-alert-cta">View signal</span>
         </div>
-        <p className="sample-alert-note">This is a sample. Real alerts land in your inbox the moment a fare matches your watch.</p>
+        <p className="sample-alert-note">This is a sample. Real alerts land in your inbox when a scheduled check finds a fare under your target.</p>
       </div>
     </div>
   );

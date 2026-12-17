@@ -8,9 +8,14 @@
   flex-direction: column;
 }
 
-.wrapper :global(.discovery-advanced-fields) {
-  display: contents;
-}
+.wrapper :global(.discovery-advanced) { order: 13; margin: 2px 0 20px; border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; }
+.wrapper :global(.discovery-advanced > summary) { cursor: pointer; list-style: none; min-height: 52px; display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 14px; color: var(--ink); }
+.wrapper :global(.discovery-advanced > summary::-webkit-details-marker) { display: none; }
+.wrapper :global(.discovery-advanced > summary::after) { content: '+'; margin-left: auto; color: var(--accent); font-size: 20px; font-weight: 400; }
+.wrapper :global(.discovery-advanced[open] > summary::after) { content: '−'; }
+.wrapper :global(.discovery-advanced > summary small) { color: var(--muted); font-weight: 400; font-size: 12px; }
+.wrapper :global(.discovery-advanced-fields) { display: flex; flex-direction: column; padding: 6px 0 4px; }
+.wrapper :global(.discovery-privacy) { order: 14; margin: -6px 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
 
 .tripType {
   position: static;

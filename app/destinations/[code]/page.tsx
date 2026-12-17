@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const city = record?.municipality ?? code;
   return pageMetadata({
     title: `Cheap flights to ${city} (${code})`,
-    description: `Fare drops into ${city} (${code}), the cheapest origins to fly in from on economy round-trip fares we have checked, and its airport lounges.`,
+    description: `Fare drops into ${city} (${code}), the cheapest origins to fly in from on economy round-trip fares we have checked.`,
     path: `/destinations/${code}`,
   });
 }
@@ -175,16 +175,14 @@ export default async function DestinationPage({ params }: { params: Promise<Para
                     cabin: 'economy',
                     price: String(Math.round(deal.latestPrice)),
                   });
-                  const trend = trends.get(`${origin}|${code}`);
                   return (
                     <div className="dest-row" key={`${origin}-${deal.departureDate}-${deal.returnDate}`}>
                       <div>
                         <strong>{originLabel(origin)} → {code}</strong>
-                        {trend ? <TrendBadge trend={trend} /> : null}
                         <span>
                           {dep ? `flying ${dep}${ret ? ` – ${ret}` : ''} · ` : ''}
                           seen {seenDate(deal.observedAt)}
-                          {deal.lowest30d ? ' · lowest in 30 days' : ''}
+                          {deal.airlines ? ` · ${deal.airlines}` : ''}{deal.stops != null ? (deal.stops === 0 ? ' · nonstop' : ` · ${deal.stops} stop${deal.stops === 1 ? '' : 's'}`) : ''}{deal.lowest30d ? ' · lowest in 30 days' : ''}
                         </span>
                       </div>
                       <div className="dest-price">
@@ -229,17 +227,6 @@ export default async function DestinationPage({ params }: { params: Promise<Para
                   </div>
                 ))}
               </div>
-            </>
-          ) : null}
-
-          {loungeCount > 0 ? (
-            <>
-              <h2>Lounges at {code}</h2>
-              <p>
-                {loungeCount} lounge{loungeCount === 1 ? '' : 's'} on record at {city} ({code}) —
-                locations, hours and how to get in.{' '}
-                <a href={`/lounges?airport=${code}`}>See {code} lounges</a>, or check <a href={`/lounge-access?airport=${code}`}>which ones you can get into</a>
-              </p>
             </>
           ) : null}
 

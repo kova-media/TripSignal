@@ -71,9 +71,11 @@ export default async function DealOfTheDay() {
         {deal.origin} → {destinationLabel(deal)} · {priceLabel(deal.latestPrice)}{' '}
         <s>{priceLabel(deal.previousPrice)}</s> <strong>−{deal.dropPercent}%</strong>
       </p>
-      {dates ? <p className="deal-day-dates">{dates} · {deal.tripType === 'one-way' ? 'One way' : 'Round trip'}</p> : null}
+      {dates ? <p className="deal-day-dates">Fly {dates} · {deal.tripType === 'one-way' ? 'One way' : 'Round trip'}{deal.airlines ? ` · ${deal.airlines}` : ''}{deal.stops != null ? (deal.stops === 0 ? ' · Nonstop' : ` · ${deal.stops} stop${deal.stops === 1 ? '' : 's'}`) : ''}</p> : null}
+      <p className="deal-day-dates">Spotted {new Date(deal.observedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}. A sighting, not a live quote, so it can be gone by the time you look.</p>
       <p className="deal-day-actions">
         {watch ? <a className="button button-primary" href={watch}>Watch this fare</a> : null}
+        {deal.destinationMode === 'airport' ? <a className="text-link" href={`/routes/${deal.origin}/${deal.destination.toUpperCase()}`}>Price history</a> : null}
         <a className="text-link" href="/deals">See all fare drops</a>
       </p>
       <style dangerouslySetInnerHTML={{ __html: `

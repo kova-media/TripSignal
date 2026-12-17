@@ -19,6 +19,7 @@ import FooterPlane from '@/components/footer-plane';
 const ESSENTIAL_LINKS: { href: string; label: string }[] = [
   { href: '/about', label: 'About' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/fare-data', label: 'Fare data' },
   { href: '/terms', label: 'Terms' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/refunds', label: 'Refunds' },

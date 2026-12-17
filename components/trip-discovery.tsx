@@ -150,7 +150,7 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
   const [stops, setStops] = useState('1');
   const [tripLength, setTripLength] = useState('1–3 weeks');
   const [dateRange, setDateRange] = useState('Next 9 months');
-  const [frequency, setFrequency] = useState<Frequency>('Monthly');
+  const [frequency, setFrequency] = useState<Frequency>('Weekly');
   const [nearby, setNearby] = useState<Array<{ code: string; city: string; miles: number; lat: number; lon: number }>>([]);
   const [locating, setLocating] = useState(false);
   const [locateError, setLocateError] = useState('');
@@ -289,7 +289,7 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
     <section className="discovery shell" id="explore">
       <div className="discovery-head">
         <div><p className="section-kicker">Find a trip</p><h2>Tell us where.<br /><em>Set the fare.</em></h2></div>
-        <p>Set the route, timing and fare you want. Advanced criteria are optional.</p>
+        <p>Four things and you&rsquo;re done: where from, where to, when, and what you&rsquo;ll pay. The rest is optional.</p>
       </div>
 
       <div className="discovery-layout">
@@ -302,16 +302,22 @@ export default function TripDiscovery({ hideDestinationSearch = false }: { hideD
           </div>
           <div className="discovery-field"><label>Where</label><div className="discovery-options"><button type="button" className={destinationMode === 'region' ? 'active' : ''} onClick={() => setDestinationMode('region')}>Region</button><button type="button" className={destinationMode === 'airport' ? 'active' : ''} onClick={() => setDestinationMode('airport')}>Specific airport</button></div></div>
           {!hideDestinationSearch && (destinationMode === 'region' ? <div className="discovery-field"><label htmlFor="discovery-region">Region</label><select id="discovery-region" value={region} onChange={(event) => setRegion(event.target.value)}>{regions.map((item) => <option key={item} value={item}>{item}</option>)}</select></div> : <AirportSearch label="To" value={destinationSearch} code={destinationAirport} onSelect={(airport) => { setDestinationAirport(airport.iata_code); setDestinationSearch(`${airport.municipality || airport.name} (${airport.iata_code})`); setDestinationCoordinate(airport.latitude != null && airport.longitude != null ? [airport.longitude, airport.latitude] : undefined); }} placeholder="Search city or airport" />)}
-          <div className="discovery-field"><label htmlFor="discovery-budget">Budget</label><div className="input-prefix"><b>$</b><input id="discovery-budget" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value.replace(/[^0-9]/g, ''))} /></div></div>
+          <div className="discovery-field"><label htmlFor="discovery-budget">Target price</label><div className="input-prefix"><b>$</b><input id="discovery-budget" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value.replace(/[^0-9]/g, ''))} /></div></div>
           <div className="discovery-field"><label>Travel window</label><select id="discovery-window" value={dateRange} onChange={(event) => setDateRange(event.target.value)}><option>Next 3 months</option><option>Next 6 months</option><option>Next 9 months</option></select></div>
+          <details className="discovery-advanced">
+            <summary>More options <small>cabin, stops, airline, dates</small></summary>
+            <div className="discovery-advanced-fields">
           <div className="discovery-field"><label>Specific date</label><input id="discovery-date" type="date" value={specificDate} onChange={(event) => setSpecificDate(event.target.value)} /></div>
           <div className="discovery-field"><label>Cabin</label><div className="discovery-options discovery-cabin-options">{cabinOptions.map((item) => <button key={item} type="button" className={cabin === item ? 'active' : ''} onClick={() => setCabin(item)}>{item}</button>)}</div></div>
           <div className="discovery-field"><label htmlFor="discovery-passengers">Passengers</label><select id="discovery-passengers" value={passengers} onChange={(event) => setPassengers(event.target.value)}><option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option><option value="5">5 passengers</option><option value="6">6 passengers</option><option value="7">7 passengers</option><option value="8">8 passengers</option><option value="9">9 passengers</option></select></div>
           <div className="discovery-field"><label htmlFor="discovery-airline">Airline</label><select id="discovery-airline" value={airlineMode} onChange={(event) => setAirlineMode(event.target.value)}>{airlines.map((airline) => <option key={airline.code} value={airline.code}>{airline.name}</option>)}</select></div>
           <div className="discovery-field"><label htmlFor="discovery-stops">Stops</label><select id="discovery-stops" value={stops} onChange={(event) => setStops(event.target.value)}><option value="0">Nonstop</option><option value="1">1 stop max</option><option value="2">2 stops max</option><option value="any">Any</option></select></div>
           <div className="discovery-field"><label htmlFor="discovery-trip-length">Trip length</label><select id="discovery-trip-length" value={tripLength} onChange={(event) => setTripLength(event.target.value)}><option>3–7 days</option><option>1–2 weeks</option><option>1–3 weeks</option><option>1–4 weeks</option></select></div>
-          <div className="discovery-field"><label htmlFor="discovery-frequency">Check frequency</label><select id="discovery-frequency" value={frequency} onChange={(event) => setFrequency(event.target.value as Frequency)}><option value="Daily">Daily (Pro)</option><option value="Weekly">Weekly (Pro)</option><option value="Monthly">Monthly</option></select></div>
+          <div className="discovery-field"><label htmlFor="discovery-frequency">Check frequency</label><select id="discovery-frequency" value={frequency} onChange={(event) => setFrequency(event.target.value as Frequency)}><option value="Daily">Daily</option><option value="Weekly">Weekly</option><option value="Monthly">Monthly</option></select></div>
+            </div>
+          </details>
           <div className="discovery-field discovery-email-field"><label htmlFor="discovery-email">Email</label><input id="discovery-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></div>
+          <p className="discovery-privacy">One email when a fare drops under your target. No noise, no selling your address, unsubscribe anytime.</p>
           <button type="button" className="button button-primary discovery-cta" onClick={buildWatch}>Start watching</button>
         </div>
         <DiscoveryMap originCoordinates={originCoordinates} destinationCoordinates={destinationCoordinates} />

@@ -37,22 +37,22 @@ export default function Home() {
       <section className="home-hero shell">
         <div className="home-hero-copy">
           <h1>Stop checking flight prices.</h1>
-          <p className="lede">Tell TripSignal where you want to go and what you want to pay. We monitor flight fares and send you a flight price alert when one matches your route, travel window and target price.</p>
+          <p className="lede">Set your destination and the price you&rsquo;re willing to pay. We&rsquo;ll watch the fares on the schedule you choose and let you know when it&rsquo;s time to book.</p>
           <div className="hero-actions"><a className="button button-primary" href="#explore">Start watching</a><a className="text-link" href="#how-it-works">How it works</a></div>
-          <p className="hero-note">You decide when to book. TripSignal keeps watching.</p>
+          <p className="hero-note">Free to start · No booking fees · We don&rsquo;t sell tickets</p>
           <DealOfTheDay />
         </div>
       </section>
       <InstallApp />
       <DiscoveryWithEmail />
-      <section className="home-difference shell" id="how-it-works"><div className="home-difference-copy"><p className="section-kicker">How it works</p><h2>Set it once. We do the checking.</h2><p><a href="/guides/how-fare-alerts-work">How fare alerts work</a> · <a href="/airports">Start from your airport</a> · <a href="/destinations">Cheap flights to popular destinations</a></p></div><div className="home-steps"><article><span>1</span><h3>Set your watch</h3><p>Choose your route, travel window, cabin and target price.</p></article><article><span>2</span><h3>We keep watching</h3><p>TripSignal checks your watch on the schedule you choose.</p></article><article><span>3</span><h3>Get alerted</h3><p>When a fare matches your criteria, we’ll tell you.</p></article></div></section>
+      <section className="home-difference shell" id="how-it-works"><div className="home-difference-copy"><p className="section-kicker">How it works</p><h2>Set it once. We do the checking.</h2><p><a href="/guides/how-fare-alerts-work">How fare alerts work</a> · <a href="/airports">Start from your airport</a> · <a href="/destinations">Cheap flights to popular destinations</a></p></div><div className="home-steps"><article><span>1</span><h3>Set your watch</h3><p>Choose your route, travel window, cabin and target price.</p></article><article><span>2</span><h3>We keep watching</h3><p>Daily, weekly or monthly checks, your choice on either plan. <a href="/fare-data">How the data works</a>.</p></article><article><span>3</span><h3>Get alerted</h3><p>When a check finds a fare under your target, one email with the price and dates.</p></article></div></section>
       <HomeDestinations />
       <section className="product-preview shell"><HomeDashboard /></section>
       <section className="pricing-preview shell" aria-label="TripSignal pricing"><div className="pricing-preview-card"><div className="pricing-tier"><span>Free</span><strong>$0</strong><small>1 new watch each month</small><a className="button button-light" href="#explore">Start watching</a></div><div className="pricing-tier pricing-tier-pro"><span>TripSignal Pro</span><strong>$19.99</strong><small>per year · unlimited watches</small><ProUpgrade /></div></div><p style={{ textAlign: 'center', marginTop: 16 }}><a href="/pricing">See full pricing</a></p></section>
-      <section className="sample-section shell" aria-label="Sample alert"><div className="sample-head"><h2>This is the whole email.</h2><p>One email, the moment a fare drops under your target. No noise, no spam.</p></div><SampleAlert /></section>
+      <section className="sample-section shell" aria-label="Sample alert"><div className="sample-head"><h2>This is the whole email.</h2><p>One email when a check finds a fare under your target. No noise, no spam. This one&rsquo;s a sample.</p></div><SampleAlert /></section>
       <Testimonials />
       <section className="home-cta shell"><div><h2>See where fares just dropped.</h2><p>Pins pulse where TripSignal spotted a real fare drop. Tap one, see the price and when we saw it.</p></div><a className="button button-primary" href="/deal-map">Open the Deal Map</a></section>
-      <section className="home-cta shell"><div><h2>Set a watch and get on with your life.</h2><p>Already booked? <a href="/rebooking">Watch your booked flight for a price drop</a>.</p></div><a className="button button-primary" href="#explore">Start watching</a></section>
+      <section className="home-cta shell"><div><p className="section-kicker">Rebooking alerts</p><h2>Already booked your flight? You might not be done saving.</h2><p>Tell us the flight and what you paid. We check the same route, dates and cabin every day, and email you if the fare drops at least $25 below your price. Whether you can rebook and keep the difference as credit depends on your airline and fare type, so check your ticket rules before counting on it.</p></div><a className="button button-primary" href="/rebooking">Watch my booked flight</a></section>
             <SiteFooter />
       <JsonLd data={tripSignalWebApplicationJsonLd()} />
     </main>

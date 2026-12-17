@@ -13,7 +13,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "Cheap flights to popular destinations",
-  description: "Cheap flights to every destination TripSignal tracks: cheapest economy round-trip fares we have actually checked, fare drops, and lounge counts.",
+  description: "Cheap flights to every destination TripSignal tracks: cheapest economy round-trip fares we have actually checked, fare drops.",
   path: "/destinations",
 });
 
@@ -97,11 +97,6 @@ export default async function DestinationsPage() {
                   ) : (
                     <span className="dest-meta">No fares checked into {destination.code} in the last 30 days yet.</span>
                   )}
-                  {destination.lounges > 0 ? (
-                    <span className="dest-meta">
-                      {destination.lounges} lounge{destination.lounges === 1 ? '' : 's'}
-                    </span>
-                  ) : null}
                 </a>
               );
             })}

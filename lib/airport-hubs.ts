@@ -64,6 +64,7 @@ export async function getCheapestDestinations(code: string, limit = 8): Promise<
      from fare_observations
      where origin = $1 and ${HUB_WHERE}
        and observed_at > now() - interval '30 days'
+       and (departure_date is null or departure_date >= current_date)
      order by destination, observed_at desc`,
     [code.trim().toUpperCase()],
   );
@@ -83,6 +84,7 @@ export async function getCheapestInto(code: string, limit = 8): Promise<HubFare[
      from fare_observations
      where destination = $1 and ${HUB_WHERE}
        and observed_at > now() - interval '30 days'
+       and (departure_date is null or departure_date >= current_date)
      order by origin, observed_at desc`,
     [code.trim().toUpperCase()],
   );

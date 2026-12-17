@@ -1,6 +1,6 @@
 import { getDb, ensureSchema } from '@/lib/db';
 import { TRACKED_AIRPORTS, type HubFare } from '@/lib/airport-hubs';
-import type { Deal } from '@/lib/deals';
+import { OFFER_AIRLINES, OFFER_STOPS, type Deal } from '@/lib/deals';
 
 // Destination pages (/destinations/[code]) are the "cheap flights to X"
 // mirror of the airport hubs (/airports/[code], "cheap flights from X").
@@ -65,6 +65,7 @@ export async function getDestinationSummaries(): Promise<DestinationSummary[]> {
      from fare_observations
      where destination = any($1) and ${DESTINATION_WHERE}
        and observed_at > now() - interval '30 days'
+       and (departure_date is null or departure_date >= current_date)
      order by destination, origin, observed_at desc`,
     [DESTINATION_CODES],
   );
@@ -99,7 +100,7 @@ function destinationDealsSql() {
   with ranked as (
     select id, origin, destination_mode, destination, trip_type, cabin,
            departure_date, return_date, destination_airport,
-           price::float as price, observed_at,
+           price::float as price, observed_at, offer,
            row_number() over (
              partition by origin, destination_mode, destination, trip_type, cabin,
                           departure_date, return_date, destination_airport
@@ -108,7 +109,7 @@ function destinationDealsSql() {
     from fare_observations
     where origin is not null and destination = $1 and ${DESTINATION_WHERE}
   ),
-  latest as (select * from ranked where rn = 1 and observed_at > now() - ($2::int * interval '1 day')),
+  latest as (select * from ranked where rn = 1 and observed_at > now() - ($2::int * interval '1 day') and (departure_date is null or departure_date >= current_date)),
   previous as (select * from ranked where rn = 2 and observed_at > now() - ($2::int * interval '1 day'))
   select l.origin,
          l.destination_mode as "destinationMode",
@@ -120,7 +121,9 @@ function destinationDealsSql() {
          round((((p.price - l.price) / nullif(p.price, 0)) * 100)::numeric, 1)::float as "dropPercent",
          l.observed_at as "observedAt",
          l.departure_date::text as "departureDate",
-         l.return_date::text as "returnDate"
+         l.return_date::text as "returnDate",
+         ${OFFER_AIRLINES('l')} as airlines,
+         ${OFFER_STOPS('l')} as stops
   from latest l
   join previous p
     on p.origin = l.origin
@@ -148,6 +151,7 @@ async function getLowest30dByOrigin(code: string): Promise<Map<string, { min: nu
      from fare_observations
      where destination = $1 and ${DESTINATION_WHERE}
        and observed_at > now() - interval '30 days'
+       and (departure_date is null or departure_date >= current_date)
      group by origin`,
     [code],
   );

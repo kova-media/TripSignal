@@ -25,11 +25,22 @@ const short = (v: string | null) => v ? new Date(`${v}T12:00:00`).toLocaleDateSt
 export default async function DealMapPage({ searchParams }: { searchParams?: Promise<{ origin?: string }> }) {
   const params = (await searchParams) ?? {};
   const origin = /^[A-Za-z]{3}$/.test(params.origin ?? '') ? params.origin!.toUpperCase() : 'ATL';
-  let pins: MapPin[] = []; let windowDays = 7; let origins: string[] = []; let cheapestMode = false;
+  let pins: MapPin[] = []; let windowDays = 7; let origins: string[] = []; let cheapestMode = false; let mixedMode = false;
   try {
     const [result, dealOrigins] = await Promise.all([getDealMapDeals(origin === 'ALL' ? undefined : origin), getDealOrigins()]);
     windowDays = result.windowDays; origins = dealOrigins;
-    if (!result.deals.length && origin !== 'ALL') { result.deals = await getCheapestObserved(origin); cheapestMode = result.deals.length > 0; }
+    // Top up thin origins with cheapest-spotted fares (Dec 17, 2026:
+    // ATL had exactly one qualifying drop, so the old all-or-nothing
+    // fallback left the map with one pin). Drops keep their drop
+    // labels; topped-up pins say "cheapest spotted" with their date.
+    if (origin !== 'ALL' && result.deals.length < 6) {
+      const cheapest = await getCheapestObserved(origin);
+      const have = new Set(result.deals.map((d) => d.destination.toUpperCase()));
+      const extra = cheapest.filter((d) => !have.has(d.destination.toUpperCase()));
+      cheapestMode = result.deals.length === 0 && extra.length > 0;
+      mixedMode = result.deals.length > 0 && extra.length > 0;
+      result.deals = [...result.deals, ...extra];
+    }
     const best = new Map<string, typeof result.deals[number]>();
     for (const d of result.deals) { const c = d.destination.toUpperCase(); const cur = best.get(c); if (!cur || d.dropPercent > cur.dropPercent) best.set(c, d); }
     const deals = [...best.values()].sort((a,b)=>b.dropPercent-a.dropPercent).slice(0,18);
@@ -59,7 +70,7 @@ export default async function DealMapPage({ searchParams }: { searchParams?: Pro
       <main className="shell legal-page dealmap-page">
         <p className="section-kicker">Deal Map</p>
         <h1>Where fares just dropped</h1>
-        <p className="dealmap-lede">{cheapestMode ? `No qualifying drops from ${origin} lately, so these pins are the cheapest fares we have spotted from ${origin} in the last 30 days, dated when we saw them.` : `Every pin is a real drop TripSignal spotted from ${originLabel} in the last ${windowDays} days, dated when we saw it.`} Bright pins are fresh, faded pins are older sightings. Prices only change when we spot a new fare, so a pin can sit unchanged for a few days.</p>
+        <p className="dealmap-lede">{cheapestMode ? `No qualifying drops from ${origin} lately, so these pins are the cheapest fares we have spotted from ${origin} lately, dated when we saw them. All of them still fly in the future.` : mixedMode ? `Real drops from ${origin} in the last ${windowDays} days, plus the cheapest fares we have spotted to other destinations so the map is not nearly empty. Every pin says which it is and when we saw it.` : `Every pin is a real drop TripSignal spotted from ${originLabel} in the last ${windowDays} days, dated when we saw it.`} Bright pins are fresh, faded pins are older sightings. Prices only change when we spot a new fare, so a pin can sit unchanged for a few days.</p>
         <div className="dealmap-picker">
           <span className="dealmap-picker-label">Flying from</span>
           <nav className="dealmap-origins" aria-label="Choose origin airport">

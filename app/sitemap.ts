@@ -122,6 +122,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     },
     {
+      url: `${base}/fare-data`,
+      lastModified: '2026-12-17',
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
       url: `${base}/kansas`,
       lastModified: CONTENT_LASTMOD,
       changeFrequency: 'monthly',

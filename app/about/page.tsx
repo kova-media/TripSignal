@@ -56,7 +56,7 @@ export default function AboutPage() {
             <p>
               Create a watch with your route, travel window or dates, cabin, stops, and target
               price. Each watch runs on the check frequency you choose — daily, weekly, or
-              monthly — and you get an email the moment a qualifying fare shows up. The free
+              monthly — and you get an email when a check finds a fare under your target. The free
               plan includes one new watch each month; TripSignal Pro is $19.99 per year with
               unlimited watches.
             </p>
@@ -70,7 +70,7 @@ export default function AboutPage() {
           </section>
           </div>
           <p style={{ marginTop: 36 }}>
-            <a href="/faq">Read the FAQ</a> for details, or <a href="/contact">contact us</a> with questions.
+            <a href="/fare-data">How our fare data works</a> covers where fares come from and how often routes get checked. <a href="/faq">Read the FAQ</a> for the rest, or <a href="/contact">contact us</a> with questions.
           </p>
         </div>
       </article>

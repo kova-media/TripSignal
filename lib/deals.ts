@@ -19,7 +19,19 @@ export type Deal = {
   // same cabin + trip type) has been in the last 30 days, on at least
   // 3 observations — so a single sighting can't claim the badge.
   lowest30d: boolean;
+  // From the stored offer of the latest sighting, when it holds them.
+  airlines?: string | null;
+  stops?: number | null;
 };
+
+// Public deal surfaces never show a fare whose departure has passed
+// (Dec 17, 2026 roast: the map showed ATL-MIA flying Dec 14-21 on
+// Dec 17). Sightings with no departure date stay eligible; everything
+// dated must be bookable, i.e. departing today or later.
+export const FUTURE_DEPARTURE = `(departure_date is null or departure_date >= current_date)`;
+export const OFFER_AIRLINES = (alias: string) => `(select string_agg(distinct s->>'marketingCarrier', ' + ') from jsonb_array_elements(coalesce(${alias}.offer->'segments', '[]'::jsonb)) s where coalesce(s->>'marketingCarrier','') not in ('', 'Unknown airline'))`;
+export const OFFER_STOPS = (alias: string) => `case when ${alias}.offer->>'stops' ~ '^[0-9]+$' then (${alias}.offer->>'stops')::int end`;
+
 
 function routeKey(d: { origin: string; destinationMode: string | null; destination: string; tripType: string | null; cabin: string | null }) {
   return [d.origin, d.destinationMode ?? '', d.destination, d.tripType ?? '', d.cabin ?? ''].join('|');
@@ -62,7 +74,7 @@ function dealsSql() {
   with base as (
     select id, origin, destination_mode, destination, trip_type, cabin,
            departure_date, return_date, destination_airport,
-           price::float as price, observed_at,
+           price::float as price, observed_at, offer,
            case when alert_id is null
              then origin || '|' || coalesce(destination_mode, '') || '|' || destination
                   || '|' || coalesce(trip_type, '') || '|' || coalesce(cabin, '') || '|seed'
@@ -84,7 +96,7 @@ function dealsSql() {
            ) as rn
     from base
   ),
-  latest as (select * from ranked where rn = 1 and observed_at > now() - ($3::int * interval '1 day')),
+  latest as (select * from ranked where rn = 1 and observed_at > now() - ($3::int * interval '1 day') and (departure_date is null or departure_date >= current_date)),
   -- Previous sighting may be up to 30 days old even in the 7-day view:
   -- the drop is fresh when the latest sighting is, and extra-origin seeds
   -- only recheck every sixth day, so their baseline is routinely >7 days.
@@ -100,7 +112,9 @@ function dealsSql() {
            round((((p.price - l.price) / nullif(p.price, 0)) * 100)::numeric, 1)::float as "dropPercent",
            l.observed_at as "observedAt",
            l.departure_date::text as "departureDate",
-           l.return_date::text as "returnDate"
+           l.return_date::text as "returnDate",
+           ${OFFER_AIRLINES('l')} as airlines,
+           ${OFFER_STOPS('l')} as stops
     from latest l
     join previous p on p.pkey = l.pkey
     where p.price > l.price and p.price > 0
@@ -172,18 +186,21 @@ export async function getCheapestObserved(origin: string): Promise<Deal[]> {
   const result = await getDb().query<Deal>(`
     with latest as (
       select distinct on (destination) origin, destination_mode, destination, trip_type, cabin,
-             departure_date, return_date, price::float as price, observed_at
+             departure_date, return_date, price::float as price, observed_at, offer
       from fare_observations
       where origin = $1 and destination is not null and destination_mode = 'airport'
         and (cabin = 'economy' or cabin is null)
         and observed_at > now() - interval '30 days'
+        and (departure_date is null or departure_date >= current_date)
       order by destination, observed_at desc, id desc
     )
     select origin, destination_mode as "destinationMode", destination,
            trip_type as "tripType", cabin, price as "latestPrice",
            price as "previousPrice", 0::float as "dropPercent",
            observed_at as "observedAt", departure_date::text as "departureDate",
-           return_date::text as "returnDate"
+           return_date::text as "returnDate",
+           ${OFFER_AIRLINES('latest')} as airlines,
+           ${OFFER_STOPS('latest')} as stops
     from latest order by price asc limit 12
   `, [origin]);
   return result.rows.map((r) => ({ ...r, lowest30d: false }));

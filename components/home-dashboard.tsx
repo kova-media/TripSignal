@@ -65,7 +65,7 @@ export default function HomeDashboard() {
     <>
       <div className="preview-heading">
         <p className="section-kicker">Your flight price watches</p>
-        <h2>Set it once.<br /><em>Let it run.</em></h2>
+        <h2>Your watches, <em>at a glance.</em></h2>
         <p>{headingCopy}</p>
       </div>
       {state === 'ready' ? (

@@ -100,7 +100,11 @@ export async function runSeedChecks(): Promise<SeedCheckSummary> {
   const db = getDb();
   const provider = getFlightProvider();
   const today = new Date().toISOString().slice(0, 10);
-  const departureEnd = addDays(today, 60);
+  // Dec 17, 2026: seeds used to search departures from today, so the
+  // cheapest hit usually flew the same day and was unbookable (past
+  // departure) within 24 hours. Two weeks out is the floor now.
+  const departureStart = addDays(today, 14);
+  const departureEnd = addDays(today, 75);
   const summary: SeedCheckSummary = { checked: 0, recorded: 0, errors: 0, failures: [] };
 
   // One third of the MCI routes plus one sixth of the extra origins per
@@ -130,7 +134,7 @@ export async function runSeedChecks(): Promise<SeedCheckSummary> {
         maxStops: null,
         minTripDays: 7,
         maxTripDays: 7,
-        departureStart: today,
+        departureStart,
         departureEnd,
         passengers: 1,
       };

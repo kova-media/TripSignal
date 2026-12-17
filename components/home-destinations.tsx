@@ -10,7 +10,7 @@ export default function HomeDestinations() {
       <div className="home-destinations-head">
         <div>
           <p className="section-kicker">Where to?</p>
-          <h2>Destinations we watch every day.</h2>
+          <h2>Destinations we keep checking.</h2>
           <p>
             Fare drops and cheapest origins for the places people actually fly. Pick one and set
             a target price.

@@ -29,11 +29,11 @@ const faqs: Array<{ q: string; a: string }> = [
   },
   {
     q: 'How much does TripSignal cost?',
-    a: 'The free plan includes one new watch each month. TripSignal Pro is $19.99 per year and includes unlimited watches.',
+    a: 'The free plan includes one new watch each month. TripSignal Pro is $19.99 per year and includes unlimited watches. That is the only difference today: check frequency, email alerts, rebooking alerts and price history work the same on both plans.',
   },
   {
     q: 'How often are fares checked?',
-    a: 'Each watch runs on the check frequency you select: daily, weekly, or monthly. You can change it any time from your account.',
+    a: 'Each watch runs on the check frequency you select, daily, weekly or monthly, on either plan. A daily watch gets one fare search a day, not a live feed, so the email comes when a check finds a fare under your target. You can change the frequency any time from your account.',
   },
   {
     q: 'Which routes and airlines are covered?',

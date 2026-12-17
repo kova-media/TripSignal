@@ -155,7 +155,7 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
   const watchHref = `/alerts?${watchParams.toString()}`;
 
   let verdict: string | null = null;
-  if (latest && stats && stats.count30d >= 3) {
+  if (latest && stats && stats.count30d >= 5) {
     if (stats.low30d !== null && latest.price <= stats.low30d) verdict = `Lowest we've seen in 30 days — a good time to book this route.`;
     else if (stats.avg30d !== null && latest.price <= stats.avg30d) verdict = `Below the 30-day average of ${priceLabel(stats.avg30d)} — a decent fare for this route.`;
     else if (stats.avg30d !== null) verdict = `Above the 30-day average of ${priceLabel(stats.avg30d)} — set a watch and we'll tell you when it drops.`;
@@ -186,6 +186,14 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
                 <div><span>30-day average</span><strong>{priceLabel(stats.avg30d)}</strong><small>high {priceLabel(stats.high30d)}</small></div>
                 <div><span>90-day low</span><strong>{priceLabel(stats.low90d)}</strong><small>lowest in the last 90 days</small></div>
               </div>
+              <p style={{ color: 'var(--muted)', fontSize: 13.5, lineHeight: 1.65 }}>
+                Based on {stats.history.length} check{stats.history.length === 1 ? '' : 's'} in the last 90 days
+                {stats.history.length ? ` (${seenDate(stats.history[0]!.observedAt)} to ${seenDate(stats.history[stats.history.length - 1]!.observedAt)})` : ''},
+                {' '}{stats.count30d} of them in the last 30. Checks sample different departure dates and trip lengths,
+                so two sightings aren&rsquo;t always the same trip at two prices.
+                {stats.count30d < 5 ? ' That is thin data, so treat the low and average as what we happened to see, not what this route costs.' : ''}
+                {' '}<a href="/fare-data">How our fare data works</a>.
+              </p>
               {verdict ? <p className="route-verdict">{verdict}</p> : null}
               {trend ? (
                 <p style={{ marginTop: 4 }}>
