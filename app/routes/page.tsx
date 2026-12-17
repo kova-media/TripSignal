@@ -7,6 +7,8 @@ import JsonLd from '@/components/json-ld';
 import { getRouteList, ROUTE_INDEX_MIN_OBSERVATIONS_90D, type RouteSummary } from '@/lib/route-history';
 import { findAirportByCode } from '@/lib/airports';
 import '../legal.css';
+import Image from 'next/image';
+import { getCityPhoto, cityPhotoUrl } from '@/lib/city-photos';
 import { pageMetadata } from '@/lib/seo';
 import { compareAirportPopularity } from '@/lib/airport-popularity';
 
@@ -71,7 +73,12 @@ export default async function RoutesPage() {
                 <div className="route-list">
                   {(byOrigin.get(origin) ?? []).map((route) => (
                     <a className="route-row-card" key={`${route.origin}-${route.destination}`} href={`/routes/${route.origin}/${route.destination}`}>
-                      <span>
+                      {(() => { const ph = getCityPhoto(route.destination); return ph ? (
+                        <span className="route-thumb"><Image src={cityPhotoUrl(ph, 320)} alt={ph.alt} width={320} height={180} sizes="96px" loading="lazy" style={{ objectPosition: ph.focal }} /></span>
+                      ) : (
+                        <span className="route-thumb route-thumb-fallback" aria-hidden="true">{route.destination}</span>
+                      ); })()}
+                      <span className="route-row-main">
                         <strong>{route.origin} → {route.destination}</strong>
                         <small>{cityLabel(route.destination, names)} · {route.count30d} check{route.count30d === 1 ? '' : 's'} in 30 days</small>
                       </span>
@@ -94,7 +101,7 @@ export default async function RoutesPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Routes', path: '/routes' }])} />
       <style dangerouslySetInnerHTML={{ __html: `
         .route-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-        .route-row-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}
+        .route-row-card{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}
         .route-row-card:hover{border-color:var(--accent)}
         .route-row-card strong{font-size:17px;letter-spacing:-.02em}
         .route-row-card small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
@@ -102,6 +109,11 @@ export default async function RoutesPage() {
         .route-row-prices small{color:var(--muted)}
         .legal-body section{margin-bottom:32px}
         .legal-body section h2{font-size:22px;margin:0 0 4px}
+        .route-thumb{flex:none;width:96px;height:64px;border-radius:12px;overflow:hidden}
+        .route-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+        .route-thumb-fallback{display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#0d2547,#1d4f9e 55%,#2f6fff 125%);color:rgba(255,255,255,.45);font-weight:700;letter-spacing:.04em}
+        .route-row-main{flex:1;min-width:0}
+        @media(max-width:640px){.route-thumb{width:64px;height:52px}.route-row-card{gap:12px;padding:12px 14px}}
       ` }} />
     </main>
   );

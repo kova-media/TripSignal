@@ -5,6 +5,7 @@ import SiteFooter from '@/components/site-footer';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import JsonLd from '@/components/json-ld';
 import '../legal.css';
+import '../listing-cards.css';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -62,19 +63,22 @@ export default function FaqPage() {
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell listing-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Frequently asked questions</h1>
           <p>How flight price alerts work, what TripSignal costs, and how to get the most out of your watches.</p>
         </header>
-        <div className="legal-body">
-          {faqs.map((faq) => (
-            <section key={faq.q}>
+        <div className="legal-body listing-body">
+          <div className="info-grid info-grid-2">
+          {faqs.map((faq, i) => (
+            <section className="info-card" key={faq.q}>
+              <span className="info-num" aria-hidden="true">{i + 1}</span>
               <h2>{faq.q}</h2>
               <p>{faq.a}</p>
             </section>
           ))}
+          </div>
           <p style={{ marginTop: 48 }}>
             Still stuck? <a href="/contact">Contact us</a> and we&rsquo;ll help. New here? Start with <a href="/guides/how-fare-alerts-work">how fare alerts work</a> or <a href="/pricing">pricing</a>.
           </p>

@@ -3,6 +3,9 @@ import Brand from '@/components/brand';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import '../legal.css';
+import '../listing-cards.css';
+import Image from 'next/image';
+import { TOPIC_PHOTOS, topicPhotoUrl } from '@/lib/topic-photos';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -27,14 +30,19 @@ export default function AboutPage() {
   return (
     <main className="legal-page">
       <SiteHeader />
-      <article className="legal-content shell">
+      <article className="legal-content shell listing-wide">
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>About TripSignal</h1>
           <p>Flight fares move constantly. TripSignal watches them so you don&rsquo;t have to.</p>
         </header>
-        <div className="legal-body">
-          <section>
+        <div className="legal-body listing-body">
+          <figure className="listing-banner" style={{ margin: '0 0 18px' }}>
+            <Image src={topicPhotoUrl(TOPIC_PHOTOS['mistake-fares'], 1440)} alt={TOPIC_PHOTOS['mistake-fares'].alt} width={1440} height={810} sizes="(max-width: 1240px) 100vw, 1240px" loading="lazy" />
+            <figcaption>Stop checking flight prices. We&rsquo;ll tell you when they drop.</figcaption>
+          </figure>
+          <div className="info-grid info-grid-3">
+          <section className="info-card">
             <h2>What TripSignal does</h2>
             <p>
               TripSignal is a flight price alert service. You tell it where you want to go, when,
@@ -43,7 +51,7 @@ export default function AboutPage() {
               doesn&rsquo;t sell tickets.
             </p>
           </section>
-          <section>
+          <section className="info-card">
             <h2>How it works</h2>
             <p>
               Create a watch with your route, travel window or dates, cabin, stops, and target
@@ -53,14 +61,15 @@ export default function AboutPage() {
               unlimited watches.
             </p>
           </section>
-          <section>
+          <section className="info-card">
             <h2>Why it exists</h2>
             <p>
               TripSignal started as a simple, honest fare monitor with no ads, no upsells,
               and no booking markup.
             </p>
           </section>
-          <p style={{ marginTop: 48 }}>
+          </div>
+          <p style={{ marginTop: 36 }}>
             <a href="/faq">Read the FAQ</a> for details, or <a href="/contact">contact us</a> with questions.
           </p>
         </div>
