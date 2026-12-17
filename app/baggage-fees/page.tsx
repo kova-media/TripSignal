@@ -62,7 +62,7 @@ export default function BaggageFeesPage() {
         <div className="legal-body" style={{ maxWidth: 'none' }}>
           <ul className="quick-lines">
             <li><strong>Per person, each way</strong><span>A round trip with one checked bag usually means paying the fee twice.</span></li>
-            <li><strong>Standard domestic ticket</strong><span>Economy or basic economy, no elite status, no airline credit card, no premium cabin.</span></li>
+            <li><strong>Standard domestic ticket</strong><span>Economy or basic economy, no premium cabin. Status and card free bags expand in each row.</span></li>
             <li><strong>Verify before you fly</strong><span>Fees change often, and several 2026 increases only apply to tickets issued on or after a specific date.</span></li>
           </ul>
           <details className="explain" style={{ marginBottom: 22 }}>
@@ -70,8 +70,7 @@ export default function BaggageFeesPage() {
             <p>
               The table assumes a standard domestic economy or basic-economy ticket with no elite
               status, no airline credit card and no premium cabin, and one standard-size checked
-              bag. Prices are per person, each way, so a round trip with one checked bag usually
-              means paying the fee twice. Bag fees change often, and several 2026 increases only
+              bag. Prices are per person, each way (Allegiant charges per segment), so a round trip with one checked bag usually means paying the fee twice. Each row also expands to show who checks bags free through elite status, an airline credit card, or military travel. Where an airline doesn't publish a fixed price, sample prices are labeled as third-party samples, not official fees. Bag fees change often, and several 2026 increases only
               apply to tickets issued on or after a specific date, so verify the fee with your
               airline before you book and again before you travel.
             </p>
@@ -93,7 +92,7 @@ export default function BaggageFeesPage() {
                   <th scope="col">1st checked bag</th>
                   <th scope="col">2nd checked bag</th>
                   <th scope="col">Standard checked limit</th>
-                  <th scope="col">Conditions &amp; sources</th>
+                  <th scope="col">Free bags, conditions &amp; sources</th>
                 </tr>
               </thead>
               <tbody>
@@ -119,6 +118,10 @@ export default function BaggageFeesPage() {
                       <span className={styles.limit}>{row.checkedLimit}</span>
                     </td>
                     <td data-label="Conditions and sources">
+                      <details className={styles.conditions}>
+                        <summary>Free with status or card</summary>
+                        <p>{row.freeBags}</p>
+                      </details>
                       <details className={styles.conditions}>
                         <summary>Conditions &amp; sources</summary>
                         <p>{row.notes}</p>
@@ -153,8 +156,7 @@ export default function BaggageFeesPage() {
 <details className="explain"><summary>Southwest no longer flies bags free for most people</summary>
 <p>
               The old two-free-bags policy ended for most fares in 2025. On Basic, Choice and
-              Choice Preferred fares Southwest now charges $45 for the first checked bag and $55
-              for the second on U.S. mainland travel. Choice Extra fares and A-List Preferred
+              Choice Preferred fares Southwest now reportedly charges $45 for the first checked bag and $55 for the second on U.S. mainland travel. Choice Extra fares and A-List Preferred
               members still get two free bags, and A-List members and Rapid Rewards credit
               cardmembers get the first bag free.
             </p>
@@ -171,9 +173,7 @@ export default function BaggageFeesPage() {
 </details>
 <details className="explain"><summary>Who still checks bags free</summary>
 <p>
-              Elite status, an eligible airline credit card, a premium cabin and active-duty
-              military travel waive some or all checked-bag fees at most of these airlines, and
-              the waiver sometimes covers companions on the same reservation. If you fly one
+              Each row above expands with the per-airline answer. The pattern: elite status and mid-tier airline cards waive at least the first bag at the big carriers, companions often included, while Allegiant and Sun Country give status and card holders no free checked bag at all. Payment rules differ too. United, Alaska and Frontier cards require buying the ticket with the card; American, Delta and Southwest just need your loyalty number in the reservation. If you fly one
               airline more than a couple of times a year with a checked bag, the card or status
               math is worth doing against the fees above. Long-haul international economy also
               often includes a first checked bag where domestic economy does not, with basic
