@@ -39,3 +39,17 @@ export function isAdminError(error: unknown) {
 export function isProUser(row: { plan: string }) {
   return row.plan !== 'free';
 }
+
+// "7 offers" alone reads as broken when no email follows (Dec 17, 2026:
+// lowest was $524 against a $200 target). Say what the run found.
+export function formatRunDetails(run:{status:string;error_message:string|null;offers_found:number;email_sent:boolean;lowest_price?:string|number|null;qualifying_found?:number|null;target_price?:string|number|null}) {
+  if (run.status==='error') return run.error_message || 'Unknown error';
+  const parts=[`${run.offers_found} offers`];
+  const low=run.lowest_price==null?null:Number(run.lowest_price);
+  const target=run.target_price==null?null:Number(run.target_price);
+  if (low) parts.push(`lowest $${Math.round(low).toLocaleString()}`);
+  const q=run.qualifying_found ?? (low && target && low>=target ? 0 : null);
+  if (q!=null && target) parts.push(`${q} under $${Math.round(target).toLocaleString()} target`);
+  if (run.email_sent) parts.push('email sent'); else if (q) parts.push('already emailed earlier');
+  return parts.join(' · ');
+}

@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import SiteHeader from '@/components/site-header';
 import { getDb, ensureSchema } from '@/lib/db';
-import { requireAdmin, isAdminError } from '@/lib/admin';
+import { requireAdmin, isAdminError, formatRunDetails } from '@/lib/admin';
 import AdminAlertActions from '../../admin-alert-actions';
 import { formatDateTimeCT as formatDate, formatDateCT } from '@/lib/format-date';
 import styles from '../../admin.module.css';
@@ -39,8 +39,8 @@ export default async function AdminAlertPage({ params }: { params: Promise<{ id:
         `select id, email, user_id, criteria, frequency, active, last_checked_at, created_at from alerts where id = $1 limit 1`,
         [id],
       ),
-      db.query<{ id: string; status: string; started_at: string; finished_at: string | null; offers_found: number; email_sent: boolean; error_message: string | null }>(
-        `select id, status, started_at, finished_at, offers_found, email_sent, error_message from alert_runs where alert_id = $1 order by started_at desc limit 50`,
+      db.query<{ id: string; status: string; started_at: string; finished_at: string | null; offers_found: number; email_sent: boolean; error_message: string | null; lowest_price: string | null; qualifying_found: number | null; target_price?: string | null }>(
+        `select id, status, started_at, finished_at, offers_found, email_sent, error_message, lowest_price::text, qualifying_found from alert_runs where alert_id = $1 order by started_at desc limit 50`,
         [id],
       ),
       db.query<{ id: string; offer_id: string; offer: Record<string, unknown>; sent_at: string }>(
@@ -95,7 +95,7 @@ export default async function AdminAlertPage({ params }: { params: Promise<{ id:
           <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Diagnostics</p><h2>Search history</h2></div><span className={styles.sectionNote}>Last {runsResult.rows.length}</span></div>
           <div className={styles.table}>
             <div className={styles.tableHead}><span>Run</span><span>Result</span><span>Started</span><span>Details</span></div>
-            {runsResult.rows.map((run) => <div className={styles.tableRow} key={run.id}><div><strong>{run.status === 'error' ? 'Search failed' : 'Search completed'}</strong><small>{run.id}</small></div><span className={run.status === 'error' ? styles.error : run.status === 'success' ? styles.success : ''}>{run.status}</span><span>{formatDate(run.started_at)}</span><span>{run.status === 'error' ? (run.error_message || 'Unknown error') : `${run.offers_found} offers${run.email_sent ? ' · email sent' : ''}`}</span></div>)}
+            {runsResult.rows.map((run) => <div className={styles.tableRow} key={run.id}><div><strong>{run.status === 'error' ? 'Search failed' : 'Search completed'}</strong><small>{run.id}</small></div><span className={run.status === 'error' ? styles.error : run.status === 'success' ? styles.success : ''}>{run.status}</span><span>{formatDate(run.started_at)}</span><span>{formatRunDetails({ ...run, target_price: Number(alert.criteria.maxPrice ?? 0) || null })}</span></div>)}
             {!runsResult.rows.length && <div className={styles.empty}>No search runs recorded for this alert.</div>}
           </div>
         </section>

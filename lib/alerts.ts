@@ -107,9 +107,9 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
   // Stamping it before the email send used to lose the notification until
   // the next due interval when the send failed; the signals dedup check
   // makes a re-send on the next run safe.
-  const markChecked = async (offersFound: number, emailSent: boolean) => {
+  const markChecked = async (offersFound: number, emailSent: boolean, lowestPrice?: number, qualifyingFound?: number) => {
     await db.query('update alerts set last_checked_at = now() where id = $1', [alertId]);
-    if (runId) await db.query('update alert_runs set status = $1, finished_at = now(), offers_found = $2, email_sent = $3 where id = $4', ['success', offersFound, emailSent, runId]);
+    if (runId) await db.query('update alert_runs set status = $1, finished_at = now(), offers_found = $2, email_sent = $3, lowest_price = $4, qualifying_found = $5 where id = $6', ['success', offersFound, emailSent, lowestPrice ?? null, qualifyingFound ?? null, runId]);
   };
   const runStartedAt = Date.now();
   try {
@@ -125,14 +125,20 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     // full coverage over a 6-day cycle. Region/country alerts still do
     // one search over up to 6 airports, now 1 return date instead of 2.
     const day = Math.floor(Date.now() / 86_400_000);
-    const salts = criteria.destinationMode === 'airport' ? [day % 2 === 0 ? 0 : 3] : [0];
+    // Rotate through ALL FOUR departure samples (Dec 17, 2026). The trim
+    // alternated only earliest/latest, so a flexible 9-month watch never
+    // checked the middle of its window — Damian's MCI-FLL first check
+    // sampled a same-day holiday departure ($524) and the spring fares
+    // his $200 target was aimed at were unreachable. day % 4 cycles
+    // fully for daily and weekly (7 mod 4) alike, same one fetch.
+    const salts = criteria.destinationMode === 'airport' ? [day % 4] : [0];
     const results: FlightOffer[] = [];
     for (const salt of salts) results.push(...await provider.search(buildCriteria(criteria, salt)));
     const lowest = results.filter((offer) => Number.isFinite(offer.price) && offer.price > 0).sort((a, b) => a.price - b.price)[0];
     const tripType = criteria.tripType === 'one-way' ? 'one-way' : 'round-trip';
     if (lowest) await db.query('insert into fare_observations (alert_id, price, offer, origin, destination_mode, destination, trip_type, cabin, departure_date, return_date, destination_airport) values ($1, $2, $3::jsonb, $4, $5, $6, $7, $8, $9, $10, $11)', [alertId, lowest.price, JSON.stringify(lowest), criteria.origin, criteria.destinationMode, criteria.destination.toUpperCase(), tripType, criteria.cabin, lowest.departureDate, tripType === 'one-way' ? null : lowest.returnDate, lowest.destination]);
     const qualifying = results.filter((offer) => offer.price < criteria.maxPrice).sort((a, b) => a.price - b.price).filter((offer, index, array) => index === array.findIndex((candidate) => candidate.id === offer.id)).slice(0, 10);
-    if (qualifying.length === 0) { await markChecked(results.length, false); return { offers: [], emailed: false }; }
+    if (qualifying.length === 0) { await markChecked(results.length, false, lowest?.price, 0); return { offers: [], emailed: false }; }
     const ids = qualifying.map((offer) => offer.id);
     const existing = await db.query<{ offer_id: string; sent_at: string; reminder_sent_at: string | null }>('select offer_id, sent_at::text, reminder_sent_at::text from signals where alert_id = $1 and offer_id = any($2::text[])', [alertId, ids]);
     const sentById = new Map(existing.rows.map((row) => [row.offer_id, row]));
@@ -157,10 +163,10 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
       if (reminders.length) {
         await sendFareSignalEmail(email, reminders, criteria as Parameters<typeof sendFareSignalEmail>[2], { reminder: true });
         await db.query('update signals set reminder_sent_at = now() where alert_id = $1 and offer_id = any($2::text[]) and reminder_sent_at is null', [alertId, reminders.map((offer) => offer.id)]);
-        await markChecked(results.length, true);
+        await markChecked(results.length, true, lowest?.price, qualifying.length);
         return { offers: reminders, emailed: true };
       }
-      await markChecked(results.length, false); return { offers: qualifying, emailed: false };
+      await markChecked(results.length, false, lowest?.price, qualifying.length); return { offers: qualifying, emailed: false };
     }
     await sendFareSignalEmail(email, newOffers, criteria as Parameters<typeof sendFareSignalEmail>[2]);
     const cheapestOffer = newOffers[0];
@@ -175,7 +181,7 @@ export async function runAlertSearch(alertId: string, email: string, criteria: A
     }
     const smsFailed = !(await sendSmsSignal(alertId, newOffers[0]));
     for (const offer of newOffers) await db.query('insert into signals (alert_id, offer_id, offer, sms_failed) values ($1, $2, $3::jsonb, $4) on conflict (alert_id, offer_id) do nothing', [alertId, offer.id, JSON.stringify(offer), smsFailed]);
-    await markChecked(results.length, true);
+    await markChecked(results.length, true, lowest?.price, qualifying.length);
     return { offers: newOffers, emailed: true };
   } catch (error) { const message = error instanceof Error ? error.message : 'Alert search failed.';
     // The provider's generic "rate-limited" message hides the real cause.

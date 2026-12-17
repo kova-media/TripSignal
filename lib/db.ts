@@ -161,6 +161,12 @@ export async function ensureSchema() {
         error_message text
       );
 
+      alter table alert_runs add column if not exists lowest_price numeric(10,2);
+      alter table alert_runs add column if not exists qualifying_found integer;
+      -- Backfill Dec 17, 2026: each successful run stored its lowest
+      -- offer as an observation inside the run window, so old rows can
+      -- say what they found instead of just "7 offers".
+      update alert_runs r set lowest_price = o.price from fare_observations o where r.lowest_price is null and r.status='success' and o.alert_id=r.alert_id and o.observed_at >= r.started_at - interval '1 minute' and o.observed_at <= coalesce(r.finished_at, r.started_at) + interval '1 minute';
       create index if not exists alert_runs_alert_idx on alert_runs (alert_id, started_at desc);
       create index if not exists alert_runs_status_idx on alert_runs (status, started_at desc);
 
