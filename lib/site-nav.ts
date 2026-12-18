@@ -41,6 +41,7 @@ export const SITE_NAV_COLUMNS: SiteNavColumn[] = [
     heading: 'Explore',
     links: [
       { href: '/airports', label: 'Airports' },
+      { href: '/airports/small', label: 'Small airport guides' },
       { href: '/destinations', label: 'Destinations' },
       { href: '/lounges', label: 'Lounges' },
       { href: '/layovers', label: 'Layover guides' },

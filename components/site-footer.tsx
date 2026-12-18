@@ -16,16 +16,16 @@ import FooterPlane from '@/components/footer-plane';
  * single-row .footer rules in the patch-stack stylesheets).
  */
 
+/* Damian, Dec 18, 2026: Fare data, Refunds, Credits, and About came out
+ * of the footer. The pages stay live and in the sitemap; About, Refunds,
+ * and Credits are still in the header Menu's Company section, and Fare
+ * data is linked from the homepage, pricing, about, and route pages. */
 const ESSENTIAL_LINKS: { href: string; label: string }[] = [
-  { href: '/about', label: 'About' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/fare-data', label: 'Fare data' },
   { href: '/terms', label: 'Terms' },
   { href: '/privacy', label: 'Privacy' },
-  { href: '/refunds', label: 'Refunds' },
   { href: '/contact', label: 'Contact' },
   { href: '/advertise', label: 'Advertise' },
-  { href: '/credits', label: 'Credits' },
 ];
 
 export default function SiteFooter({ className = '' }: { className?: string }) {
