@@ -57,12 +57,17 @@ export function factIcon(label: string): string {
   return 'pin';
 }
 
+// Vending-only wording counts as no restaurant too (Dec 18, 2026 batch 2:
+// "Vending machines only" and "Restaurant space in transition" were earning
+// a Food on site badge they had not earned).
+const NO_RESTAURANT = /no (?:\w+ )?restaurant|lists no|vending (?:machines )?only|restaurant space in transition|^(?:snack and drink )?vending\b/i;
+
 /** Badge earned by the fact's own wording, or null. */
 export function factBadge(label: string, value: string): { text: string; tone: 'good' | 'warn' } | null {
   const l = label.toLowerCase();
   if (/parking/.test(l) && /^(always\s+)?free\b/i.test(value.trim())) return { text: 'Free', tone: 'good' };
   if (/food/.test(l)) {
-    if (/no restaurant|vending only|lists no/i.test(value)) return { text: 'No restaurant', tone: 'warn' };
+    if (NO_RESTAURANT.test(value)) return { text: 'No restaurant', tone: 'warn' };
     return { text: 'Food on site', tone: 'good' };
   }
   if (/wi-fi/.test(l) && /^free/i.test(value.trim())) return { text: 'Free', tone: 'good' };
@@ -78,7 +83,7 @@ export function parkingIsFree(g: GuideSlim): boolean {
 export function foodState(g: GuideSlim): 'none' | 'yes' | 'unknown' {
   const f = g.quickFacts.find((x) => /food/i.test(x.label));
   if (!f) return 'unknown';
-  return /no restaurant|vending only|lists no/i.test(f.value) ? 'none' : 'yes';
+  return NO_RESTAURANT.test(f.value) ? 'none' : 'yes';
 }
 
 // Designed treatment for fields with no honest photo: a deep teal panel,
