@@ -201,3 +201,5 @@
 .sa-art-pin{position:absolute;left:22px;top:20px;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgba(244,243,237,.14);color:#f4f3ed}
 .sa-art-card .sa-art-pin{width:36px;height:36px;left:14px;top:14px}
 .sa-index-hero{background:linear-gradient(125deg,var(--dark) 55%,#223b38)}
+
+.sa-art>.sa-art{position:absolute;inset:0;height:100%}

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import AirportPhoto from './airport-photo';
 import { SMALL_AIRPORT_PHOTOS } from '@/lib/small-airport-photos';
 import type { SmallAirportGuide } from '@/lib/small-airport-guides';
 
@@ -90,25 +90,7 @@ function hueFor(code: string): number {
   return 165 + (h % 55) - 18; // stay in the teal/slate family
 }
 
-export function AirportArt({ guide, variant }: { guide: GuideSlim; variant: 'hero' | 'card' }) {
-  const photo = SMALL_AIRPORT_PHOTOS[guide.code];
-  if (photo) {
-    return (
-      <span className={`sa-art sa-art-${variant}`}>
-        <Image
-          src={photo.image}
-          alt={photo.alt}
-          width={variant === 'hero' ? 1100 : 640}
-          height={variant === 'hero' ? 700 : 400}
-          sizes={variant === 'hero' ? '(max-width: 860px) 100vw, 580px' : '(max-width: 640px) 100vw, 380px'}
-          loading={variant === 'hero' ? 'eager' : 'lazy'}
-          quality={88}
-          style={{ objectPosition: photo.focal }}
-        />
-        {variant === 'card' ? <span className="sa-art-code">{guide.code}</span> : <a className="sa-art-credit" href={photo.source} target="_blank" rel="noopener noreferrer">Photo: {photo.photographer}, {photo.license}</a>}
-      </span>
-    );
-  }
+function DesignedPanel({ guide, variant }: { guide: GuideSlim; variant: 'hero' | 'card' }) {
   const h = hueFor(guide.code);
   return (
     <span
@@ -120,6 +102,27 @@ export function AirportArt({ guide, variant }: { guide: GuideSlim; variant: 'her
       <span className="sa-art-pin"><GuideIcon name="pin" size={variant === 'hero' ? 30 : 20} /></span>
       <span className="sa-art-bigcode">{guide.code}</span>
       <span className="sa-art-place">{guide.city}, {guide.state}</span>
+    </span>
+  );
+}
+
+export function AirportArt({ guide, variant }: { guide: GuideSlim; variant: 'hero' | 'card' }) {
+  const photo = SMALL_AIRPORT_PHOTOS[guide.code];
+  if (!photo) return <DesignedPanel guide={guide} variant={variant} />;
+  return (
+    <span className={`sa-art sa-art-${variant}`}>
+      <AirportPhoto
+        src={photo.image}
+        alt={photo.alt}
+        width={variant === 'hero' ? 1100 : 640}
+        height={variant === 'hero' ? 700 : 400}
+        sizes={variant === 'hero' ? '(max-width: 860px) 100vw, 580px' : '(max-width: 640px) 100vw, 380px'}
+        eager={variant === 'hero'}
+        focal={photo.focal}
+        fallback={<DesignedPanel guide={guide} variant={variant} />}
+      >
+        {variant === 'card' ? <span className="sa-art-code">{guide.code}</span> : <a className="sa-art-credit" href={photo.source} target="_blank" rel="noopener noreferrer">Photo: {photo.photographer}, {photo.license}</a>}
+      </AirportPhoto>
     </span>
   );
 }
