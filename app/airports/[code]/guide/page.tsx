@@ -29,6 +29,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: `${guide.name} (${guide.code}): food, parking, airlines and when to arrive`,
     description: `${hooks} What ${guide.code} in ${guide.city}, ${guide.state} actually has, checked against the airport's own site.`.trim(),
     path: `/airports/${guide.code}/guide`,
+    image: {
+      url: `/og/airports/${guide.code}.jpg`,
+      width: 1200,
+      height: 630,
+      alt: `${guide.name} (${guide.code}) in ${guide.city}, ${guide.state}. ${hooks}`.trim(),
+    },
   });
 }
 
@@ -134,7 +140,6 @@ export default async function SmallAirportGuidePage({ params }: { params: Promis
             {chips.length > 0 ? (
               <div className="sa-routes" aria-label={`Nonstop destinations from ${guide.code}`}>
                 <span className="sa-routes-origin"><b>{guide.code}</b><span>Nonstop to</span></span>
-                <span className="sa-routes-line" aria-hidden="true" />
                 <span className="sa-routes-list">
                   {chips.map((c) => <span className="sa-route-chip" key={c}><GuideIcon name="plane" size={15} />{c}</span>)}
                 </span>
@@ -181,24 +186,31 @@ export default async function SmallAirportGuidePage({ params }: { params: Promis
         </div>
 
         <section className="sa-watch">
-          <svg className="sa-watch-arc" viewBox="0 0 420 200" aria-hidden="true">
-            <path d="M0 190 Q 190 0 420 70" fill="none" stroke="rgba(136,173,167,.5)" strokeWidth="1.6" strokeDasharray="3 6" />
-            <path d="M0 215 Q 230 30 420 130" fill="none" stroke="rgba(136,173,167,.22)" strokeWidth="1.4" />
-            <circle cx="330" cy="48" r="4" fill="#88ada7" />
-          </svg>
-          <h2>Fares from {guide.code}</h2>
-          <p>
-            Small airports mean fewer flights and prices that move quietly. Set a watch and
-            TripSignal checks fares from {guide.code} on a schedule, then emails you when one
-            drops under your target. We don&rsquo;t sell tickets, so the email just tells you
-            when to book.
-          </p>
-          <div className="sa-watch-actions">
-            <a className="button button-light" href={`/alerts?origin=${guide.code}`}>Watch fares from {guide.code}</a>
-            {covered ? <a className="sa-watch-link" href={`/airports/${guide.code}`}>Fare drops from {guide.code}</a> : null}
-            {covered ? <a className="sa-watch-link" href={`/destinations/${guide.code}`}>Cheap flights into {guide.code}</a> : null}
-            {covered ? <a className="sa-watch-link" href={`/layovers/${guide.code}`}>Layover guide</a> : null}
-            <a className="sa-watch-link" href="/airports/small">More small airport guides</a>
+          <div className="sa-watch-text">
+            <p className="sa-watch-kicker">Fare watch</p>
+            <h2>Fares from {guide.code}</h2>
+            <p>
+              Small airports mean fewer flights and prices that move quietly. Set a watch and
+              TripSignal checks fares from {guide.code} on a schedule, then emails you when one
+              drops under your target. We don&rsquo;t sell tickets, so the email just tells you
+              when to book.
+            </p>
+            <div className="sa-watch-actions">
+              <a className="button button-primary" href={`/alerts?origin=${guide.code}`}>Watch fares from {guide.code}</a>
+              {covered ? <a className="sa-watch-link" href={`/airports/${guide.code}`}>Fare drops from {guide.code}</a> : null}
+              {covered ? <a className="sa-watch-link" href={`/destinations/${guide.code}`}>Cheap flights into {guide.code}</a> : null}
+              {covered ? <a className="sa-watch-link" href={`/layovers/${guide.code}`}>Layover guide</a> : null}
+              <a className="sa-watch-link" href="/airports/small">More small airport guides</a>
+            </div>
+          </div>
+          <div className="sa-watch-visual">
+            <AirportArt guide={guide} variant="card" />
+            <div className="sa-alert-mock" aria-label={`Example of a TripSignal fare alert from ${guide.code}`}>
+              <span className="sa-alert-head"><span className="sa-alert-dot" />TripSignal fare alert<span>Example</span></span>
+              <strong>{guide.code} &rarr; {chips[0] ?? 'wherever you set'}</strong>
+              <span className="sa-alert-line">A fare dropped under your target.</span>
+              <span className="sa-alert-foot">We email you the flight. You book it direct.</span>
+            </div>
           </div>
         </section>
 

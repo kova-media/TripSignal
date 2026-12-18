@@ -82,7 +82,7 @@ export function foodState(g: GuideSlim): 'none' | 'yes' | 'unknown' {
 }
 
 // Designed treatment for fields with no honest photo: a deep teal panel,
-// the route arc from the logo, and the code set big. Hue shifts a little
+// the code set big over a ghosted repeat of itself. Hue shifts a little
 // per code so a grid of them doesn't look stamped out.
 function hueFor(code: string): number {
   let h = 0;
@@ -102,6 +102,7 @@ export function AirportArt({ guide, variant }: { guide: GuideSlim; variant: 'her
           height={variant === 'hero' ? 700 : 400}
           sizes={variant === 'hero' ? '(max-width: 860px) 100vw, 580px' : '(max-width: 640px) 100vw, 380px'}
           loading={variant === 'hero' ? 'eager' : 'lazy'}
+          quality={88}
           style={{ objectPosition: photo.focal }}
         />
         {variant === 'card' ? <span className="sa-art-code">{guide.code}</span> : <a className="sa-art-credit" href={photo.source} target="_blank" rel="noopener noreferrer">Photo: {photo.photographer}, {photo.license}</a>}
@@ -115,13 +116,8 @@ export function AirportArt({ guide, variant }: { guide: GuideSlim; variant: 'her
       style={{ background: `linear-gradient(135deg, hsl(${h} 32% 16%) 0%, hsl(${h + 14} 28% 26%) 58%, hsl(${h - 22} 30% 34%) 100%)` }}
       aria-hidden="true"
     >
-      <svg className="sa-art-arc" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
-        <path d="M-10 165 Q 130 10 330 60" fill="none" stroke="rgba(255,255,255,.34)" strokeWidth="1.6" strokeDasharray="3 6" />
-        <path d="M-10 190 Q 170 40 330 120" fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="1.4" />
-        <circle cx="46" cy="128" r="4" fill="#fff" />
-        <circle cx="46" cy="128" r="10" fill="none" stroke="rgba(255,255,255,.45)" />
-        <circle cx="268" cy="52" r="3" fill="rgba(255,255,255,.8)" />
-      </svg>
+      <span className="sa-art-ghost" aria-hidden="true">{guide.code}</span>
+      <span className="sa-art-pin"><GuideIcon name="pin" size={variant === 'hero' ? 30 : 20} /></span>
       <span className="sa-art-bigcode">{guide.code}</span>
       <span className="sa-art-place">{guide.city}, {guide.state}</span>
     </span>

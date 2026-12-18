@@ -55,10 +55,10 @@ export function pageMetadata({
       url,
       images: [
         image ?? {
-          url: '/og-image.png',
+          url: '/og-card.jpg',
           width: 1200,
           height: 630,
-          alt: 'TripSignal — flight price alerts and fare monitoring',
+          alt: 'TripSignal: stop checking flight prices, get alerted when a fare drops under your target',
         },
       ],
     },
@@ -66,7 +66,7 @@ export function pageMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description: desc,
-      images: [image?.url ?? '/og-image.png'],
+      images: [image?.url ?? '/og-card.jpg'],
     },
   };
 }

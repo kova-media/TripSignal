@@ -53,15 +53,13 @@ export default function SmallAirportIndex({ guides }: { guides: GuideSlim[] }) {
           </button>
         ))}
       </div>
-      <p className="sa-count" aria-live="polite">
-        {shown.length === guides.length ? `${guides.length} guides across ${new Set(guides.map((g) => g.state)).size} states.` : `${shown.length} of ${guides.length} guides match.`}
-      </p>
+      {shown.length !== guides.length && shown.length > 0 ? <p className="sa-count" aria-live="polite">Showing the guides that match.</p> : null}
 
       {states.length === 0 ? (
         <p className="sa-empty">No guide matches that yet. Try a city or a three-letter code, or clear the filter.</p>
       ) : states.map(([state, list]) => (
         <section className="sa-state" key={state}>
-          <div className="sa-state-head"><h2>{state}</h2><span>{list.length} {list.length === 1 ? 'airport' : 'airports'}</span></div>
+          <div className="sa-state-head"><h2>{state}</h2></div>
           <div className="sa-grid">
             {list.map((g) => {
               const food = g.quickFacts.find((f) => /food/i.test(f.label));

@@ -39,8 +39,8 @@ const baseMetadata: Metadata = {
   keywords: ['flight price alerts','flight fare alerts','flight price tracker','airfare price tracker','cheap flight alerts','flight fare monitoring','airfare alerts','track flight prices','flight deal alerts'],
   applicationName: 'TripSignal', category: 'travel', creator: 'TripSignal', publisher: 'TripSignal',
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
-  openGraph: { type: 'website', siteName: 'TripSignal', title: 'TripSignal | Flight Price Alerts & Fare Monitoring', description: 'Set your route, dates and target price. TripSignal keeps watching flight fares and alerts you when a fare matches.', locale: 'en_US', url: siteUrl?.toString(), images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'TripSignal — flight price alerts and fare monitoring' }] },
-  twitter: { card: 'summary_large_image', title: 'TripSignal | Flight Price Alerts & Fare Monitoring', description: 'Track flight prices and get alerted when fares match your criteria.', images: ['/og-image.png'] },
+  openGraph: { type: 'website', siteName: 'TripSignal', title: 'TripSignal | Flight Price Alerts & Fare Monitoring', description: 'Set your route, dates and target price. TripSignal keeps watching flight fares and alerts you when a fare matches.', locale: 'en_US', url: siteUrl?.toString(), images: [{ url: '/og-card.jpg', width: 1200, height: 630, alt: 'TripSignal: stop checking flight prices, get alerted when a fare drops under your target' }] },
+  twitter: { card: 'summary_large_image', title: 'TripSignal | Flight Price Alerts & Fare Monitoring', description: 'Track flight prices and get alerted when fares match your criteria.', images: ['/og-card.jpg'] },
   manifest: '/manifest.webmanifest', themeColor: '#0B0F14',
   icons: { icon: '/favicon.svg', shortcut: '/favicon.svg', apple: '/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: 'TripSignal', statusBarStyle: 'black-translucent' },
@@ -68,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': 'https://tripsignal.travel/#organization', name: 'TripSignal', description: 'Flight fare monitoring and price alert service.', url: 'https://tripsignal.travel/', logo: 'https://tripsignal.travel/og-image.png', sameAs: ['https://www.instagram.com/tripsignal.travel/'] },
+    { '@type': 'Organization', '@id': 'https://tripsignal.travel/#organization', name: 'TripSignal', description: 'Flight fare monitoring and price alert service.', url: 'https://tripsignal.travel/', logo: 'https://tripsignal.travel/icon-512.png', sameAs: ['https://www.instagram.com/tripsignal.travel/'] },
     { '@type': 'WebSite', '@id': 'https://tripsignal.travel/#website', name: 'TripSignal', url: 'https://tripsignal.travel/', description: 'Flight fare monitoring that alerts travelers when fares match their route, dates and target price.', publisher: { '@id': 'https://tripsignal.travel/#organization' }, inLanguage: 'en-US' },
     { '@type': 'Service', '@id': 'https://tripsignal.travel/#service', name: 'TripSignal Flight Fare Monitoring', serviceType: 'Flight fare monitoring and price alerts', provider: { '@id': 'https://tripsignal.travel/#organization' }, areaServed: 'Worldwide', description: 'A flight fare monitoring service that checks selected routes and alerts users when fares meet their criteria. TripSignal does not book flights.', offers: [{ '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', description: 'One new watch each month.' }, { '@type': 'Offer', name: 'TripSignal Pro', price: '19.99', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '19.99', priceCurrency: 'USD', unitText: 'YEAR' }, description: 'Unlimited flight fare watches.' }] },
   ],

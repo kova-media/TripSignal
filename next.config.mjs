@@ -5,6 +5,8 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'images.pexels.com' },
       { protocol: 'https', hostname: 'upload.wikimedia.org' },
+      { protocol: 'https', hostname: 'd1ldvf68ux039x.cloudfront.net' },
+      { protocol: 'https', hostname: 'live.staticflickr.com' },
     ],
   },
   async redirects() {

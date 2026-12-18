@@ -33,7 +33,6 @@
 .sa-art-code{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;background:rgba(8,14,14,.74);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;backdrop-filter:blur(4px)}
 .sa-art-credit{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:999px;background:rgba(8,14,14,.62);color:rgba(255,255,255,.86);font-size:10px;font-weight:600;text-decoration:none}
 .sa-art-designed{isolation:isolate}
-.sa-art-arc{position:absolute;inset:0;width:100%;height:100%}
 .sa-art-bigcode{position:absolute;left:22px;bottom:38px;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;color:#f4f3ed;line-height:.9;font-size:64px}
 .sa-art-hero .sa-art-bigcode{font-size:clamp(84px,10vw,148px);left:34px;bottom:58px}
 .sa-art-place{position:absolute;left:24px;bottom:16px;color:rgba(244,243,237,.78);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
@@ -61,7 +60,6 @@
 .sa-routes-origin{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}
 .sa-routes-origin b{display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:58px;padding:0 10px;border-radius:50%;background:var(--dark);color:#f4f3ed;font-family:'Space Grotesk',sans-serif;font-size:16px;letter-spacing:.04em}
 .sa-routes-origin span{color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.sa-routes-line{flex:0 1 56px;min-width:26px;border-top:2px dashed var(--line-strong);position:relative}
 .sa-routes-list{display:flex;flex-wrap:wrap;gap:9px;flex:1;min-width:200px}
 .sa-route-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.3}
 .sa-route-chip svg{color:var(--accent);flex:none}
@@ -92,14 +90,31 @@
 .sa-sources a:hover{color:var(--accent)}
 
 /* ---- watch + faq + others ---- */
-.sa-watch{position:relative;overflow:hidden;margin-top:26px;background:var(--dark);border:1px solid var(--dark-line);border-radius:22px;padding:clamp(24px,4vw,40px);color:#e9eae4}
-.sa-watch-arc{position:absolute;right:-30px;top:-20px;width:420px;opacity:.8;pointer-events:none}
-.sa-watch h2{position:relative;margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3vw,32px);letter-spacing:-.018em;color:#f4f3ed}
-.sa-watch p{position:relative;max-width:620px;margin:13px 0 0;color:#c6cbc6;font-size:15px;line-height:1.7}
-.sa-watch-actions{position:relative;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
-.sa-watch-actions .button{min-height:46px;padding:12px 20px;border-radius:12px}
-.sa-watch-link{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border:1px solid var(--dark-line);border-radius:999px;color:#dfe3dd;font-size:13px;font-weight:600;text-decoration:none}
-.sa-watch-link:hover{border-color:var(--dark-accent);color:#fff}
+/* Watch panel, redone Dec 18: Damian called the dark version a slab with
+   two-thirds empty, and he was right. Warm panel, the terminal photo doing
+   the visual work, and a mock of the alert itself. The mock carries no
+   price, because an invented fare is worse than no fare. */
+.sa-watch{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:linear-gradient(135deg,var(--accent-soft),var(--surface) 72%);border:1px solid var(--line-strong);border-radius:22px;overflow:hidden}
+.sa-watch-text{padding:clamp(24px,3.5vw,38px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.sa-watch-kicker{margin:0 0 10px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.sa-watch h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3vw,34px);letter-spacing:-.018em;color:var(--ink)}
+.sa-watch-text>p:not(.sa-watch-kicker){max-width:520px;margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.68}
+.sa-watch-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.sa-watch-actions .button{min-height:50px;padding:13px 22px;border-radius:12px;font-size:14.5px;box-shadow:0 10px 24px rgba(52,92,88,.28)}
+.sa-watch-link{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
+.sa-watch-link:hover{border-color:var(--accent);color:var(--accent)}
+.sa-watch-visual{position:relative;min-height:300px;isolation:isolate}
+.sa-watch-visual .sa-art{position:absolute;inset:0;height:100%}
+.sa-watch-visual .sa-art-code{display:none}
+.sa-watch-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,26,26,.28),rgba(21,26,26,0) 42%,rgba(21,26,26,.16));z-index:1}
+.sa-alert-mock{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.2deg);width:min(360px,86%);display:flex;flex-direction:column;gap:7px;background:#fffefa;color:#151817;border-radius:18px;padding:20px 22px;box-shadow:0 24px 55px rgba(10,16,16,.38)}
+.sa-alert-head{display:flex;align-items:center;gap:8px;color:#527f7a;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.sa-alert-head span:last-child{margin-left:auto;color:#969b98;letter-spacing:.04em}
+.sa-alert-dot{width:9px;height:9px;border-radius:50%;background:#557b64;box-shadow:0 0 0 4px #dce8e5}
+.sa-alert-mock strong{font-family:'Space Grotesk',sans-serif;font-size:21px;letter-spacing:-.015em;line-height:1.2}
+.sa-alert-line{color:#3d4542;font-size:14.5px;font-weight:600}
+.sa-alert-foot{color:#6f7471;font-size:12.5px;line-height:1.5}
+@media(max-width:860px){.sa-watch{grid-template-columns:1fr}.sa-watch-visual{min-height:260px;order:-1}}
 .sa-subhead{margin:44px 2px 14px;font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-.018em}
 .sa-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .sa-faq{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
@@ -112,13 +127,11 @@
 
 /* ---- index ---- */
 .sa-index-hero{position:relative;overflow:hidden;background:var(--dark);border:1px solid var(--dark-line);border-radius:24px;padding:clamp(28px,4.5vw,52px);box-shadow:var(--shadow)}
-.sa-index-hero .sa-watch-arc{width:640px;right:-80px;top:-40px}
-.sa-index-hero h1{position:relative;margin:0;max-width:640px;font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.023em;color:#f4f3ed}
+.sa-index-hero .sa-index-hero h1{position:relative;margin:0;max-width:640px;font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.023em;color:#f4f3ed}
 .sa-index-hero>p{position:relative;max-width:640px;margin:18px 0 0;color:#c6cbc6;font-size:16px;line-height:1.7}
-.sa-stats{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.sa-stat{display:flex;flex-direction:column;gap:2px;min-width:138px;padding:14px 18px;border:1px solid var(--dark-line);border-radius:16px;background:rgba(255,255,255,.03)}
-.sa-stat b{font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-.02em;color:#f4f3ed}
-.sa-stat span{color:var(--dark-muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sa-questions{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.sa-questions span{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid var(--dark-line);border-radius:999px;background:rgba(255,255,255,.05);color:#e9eae4;font-size:14px;font-weight:650}
+.sa-questions svg{color:var(--dark-accent);flex:none}
 .sa-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 6px}
 .sa-search{flex:1 1 260px;max-width:420px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:48px;color:var(--muted)}
 .sa-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;outline:none}
@@ -178,7 +191,13 @@
   .sa-card .sa-art-place{left:15px;bottom:12px;font-size:9.5px;max-width:92px;line-height:1.35}
   .sa-card-body{padding:14px 15px}
   .sa-routes{gap:12px}
-  .sa-routes-line{display:none}
-  .sa-stat{flex:1 1 120px;min-width:0}
   .sa-search{max-width:none;flex-basis:100%}
 }
+
+/* Designed panel without the dotted arc (Damian, Dec 18): big code
+   typography carries it, with a ghosted repeat behind and a pin. */
+.sa-art-ghost{position:absolute;right:-18px;top:-34px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:190px;letter-spacing:-.05em;line-height:1;color:rgba(255,255,255,.10)}
+.sa-art-card .sa-art-ghost{font-size:110px;top:-20px}
+.sa-art-pin{position:absolute;left:22px;top:20px;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgba(244,243,237,.14);color:#f4f3ed}
+.sa-art-card .sa-art-pin{width:36px;height:36px;left:14px;top:14px}
+.sa-index-hero{background:linear-gradient(125deg,var(--dark) 55%,#223b38)}
