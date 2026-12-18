@@ -60,7 +60,8 @@ export default async function AirportsPage() {
             ))}
           </CollapsibleGrid>
           <p>
-            Flying from somewhere else? Set a <a href="/alerts">fare watch</a> from any airport,
+            Flying from a small field instead? Our <a href="/airports/small">small airport guides</a> cover
+            food, parking prices and how early you really need to arrive. Flying from somewhere else? Set a <a href="/alerts">fare watch</a> from any airport,
             browse this week&rsquo;s <a href="/deals">fare drops</a>, or flip it around and see
             the cheapest ways into a place on the <a href="/destinations">destination pages</a>.
           </p>

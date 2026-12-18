@@ -6,6 +6,7 @@ import {
   CHEAPEST_MONTH_INDEX_MIN_RANKED_MONTHS,
 } from '@/lib/cheapest-month';
 import { LAYOVER_GUIDES } from '@/lib/layovers';
+import { SMALL_AIRPORT_GUIDES } from '@/lib/small-airport-guides';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
@@ -310,6 +311,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: CONTENT_LASTMOD,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
+    })),
+    {
+      url: `${base}/airports/small`,
+      lastModified: '2026-12-18',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    // Practical small-airport guides (Dec 18, 2026 strategy).
+    ...SMALL_AIRPORT_GUIDES.map((g) => ({
+      url: `${base}/airports/${g.code}/guide`,
+      lastModified: '2026-12-18',
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
     })),
     {
       url: `${base}/destinations`,

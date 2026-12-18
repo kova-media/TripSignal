@@ -15,6 +15,7 @@ import { CityHero } from '@/components/city-photo';
 import SponsorSlot from '@/components/sponsor-slot';
 import '../../legal.css';
 import { pageMetadata } from '@/lib/seo';
+import { getSmallAirportGuide } from '@/lib/small-airport-guides';
 
 type Params = { code: string };
 
@@ -125,6 +126,9 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
             ) : null}
             <a className="text-link" href={`/destinations/${code}`}>Cheap flights into {code}</a>
             <a className="text-link" href={`/lounge-access?airport=${code}`}>Lounge access at {code}</a>
+            {getSmallAirportGuide(code) ? (
+              <a className="text-link" href={`/airports/${code}/guide`}>Food, parking and when to arrive at {code}</a>
+            ) : null}
             <a className="text-link" href={`/layovers/${code}`}>Layover guide for {code}</a>
             <a className="text-link" href="/cheapest-month">Cheapest month by route</a>
             <a className="text-link" href={`/deals?origin=${code}`}>Fare drops from {code}</a>
