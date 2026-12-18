@@ -36,7 +36,34 @@ export default async function SmallAirportGuidePage({ params }: { params: Promis
   const guide = getSmallAirportGuide(code);
   if (!guide) notFound();
   const covered = COVERED_AIRPORTS.includes(guide.code);
-  const others = SMALL_AIRPORT_GUIDES.filter((g) => g.code !== guide.code).slice(0, 6);
+  // Link to the guides a traveler might actually compare: same state
+  // first, then neighboring states, never the same first six everywhere.
+  const NEIGHBORS: Record<string, string[]> = {
+    Kansas: ['Nebraska', 'Missouri', 'Oklahoma', 'Colorado'],
+    Nebraska: ['Kansas', 'South Dakota', 'Iowa', 'Wyoming', 'Missouri'],
+    Missouri: ['Kansas', 'Iowa', 'Illinois', 'Nebraska'],
+    Iowa: ['Missouri', 'Nebraska', 'Minnesota', 'Wisconsin', 'South Dakota'],
+    Minnesota: ['Iowa', 'Wisconsin', 'North Dakota', 'South Dakota'],
+    'South Dakota': ['North Dakota', 'Nebraska', 'Minnesota', 'Iowa', 'Wyoming', 'Montana'],
+    'North Dakota': ['South Dakota', 'Minnesota', 'Montana'],
+    Montana: ['North Dakota', 'South Dakota', 'Wyoming', 'Idaho'],
+    Wyoming: ['Montana', 'South Dakota', 'Nebraska', 'Idaho', 'Utah'],
+    Idaho: ['Montana', 'Wyoming', 'Utah', 'Washington', 'Oregon'],
+    Wisconsin: ['Michigan', 'Minnesota', 'Iowa', 'Illinois'],
+    Michigan: ['Wisconsin', 'Ohio', 'Indiana'],
+    Maine: ['New Hampshire', 'Vermont'],
+    Mississippi: ['Alabama', 'Tennessee', 'Louisiana'],
+    Kentucky: ['Ohio', 'Indiana', 'Tennessee', 'Missouri'],
+    'South Carolina': ['North Carolina', 'Georgia'],
+    Pennsylvania: ['Ohio', 'New York', 'Maryland'],
+    Texas: ['Oklahoma', 'New Mexico', 'Kansas'],
+  };
+  const nearbyStates = NEIGHBORS[guide.state] ?? [];
+  const rank = (g: (typeof SMALL_AIRPORT_GUIDES)[number]) =>
+    g.state === guide.state ? 0 : nearbyStates.indexOf(g.state) >= 0 ? 1 + nearbyStates.indexOf(g.state) : 99;
+  const others = SMALL_AIRPORT_GUIDES.filter((g) => g.code !== guide.code)
+    .sort((a, b) => rank(a) - rank(b) || a.city.localeCompare(b.city))
+    .slice(0, 8);
 
   const faqJsonLd = guide.faqs.length
     ? {
