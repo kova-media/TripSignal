@@ -6,7 +6,8 @@ import JsonLd from '@/components/json-ld';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { getSmallAirportGuide, SMALL_AIRPORT_GUIDES } from '@/lib/small-airport-guides';
 import { COVERED_AIRPORTS } from '@/lib/covered-airports';
-import '../../../legal.css';
+import '../../../small-airport.css';
+import { AirportArt, GuideIcon, factBadge, factIcon, nonstopChips, parkingIsFree, sectionIcon } from '@/components/small-airport-visuals';
 import { pageMetadata } from '@/lib/seo';
 
 type Params = { code: string };
@@ -77,103 +78,162 @@ export default async function SmallAirportGuidePage({ params }: { params: Promis
       }
     : null;
 
+  const chips = nonstopChips(guide);
+  const foodSection = guide.sections.find((x) => x.id === 'food');
+  const jump = foodSection ?? guide.sections[0];
+
   return (
-    <main className="legal-page">
+    <main>
       <SiteHeader />
-      <article className="legal-content shell">
-        <header className="legal-heading">
-          <p className="section-kicker">TripSignal · Small airport guide</p>
-          <h1>{guide.name} ({guide.code})</h1>
-          <p>{guide.tagline}</p>
-          <p className="guide-checked">
-            {guide.address ? `${guide.address}. ` : ''}
-            Checked against the airport&rsquo;s own site, {guide.checked}. Prices and hours can
-            change; the sources under each section are where they came from.
-          </p>
+      <article className="sa-page shell">
+        <nav className="sa-crumbs" aria-label="Breadcrumb">
+          <a href="/airports">Airports</a><span aria-hidden="true">/</span>
+          <a href="/airports/small">Small airport guides</a><span aria-hidden="true">/</span>
+          <span>{guide.city} ({guide.code})</span>
+        </nav>
+
+        <header className="sa-hero">
+          <div className="sa-hero-text">
+            <p className="sa-hero-kicker"><b>{guide.code}</b> Small airport guide</p>
+            <h1>{guide.name}</h1>
+            <p className="sa-hero-place">{guide.city}, {guide.state}{guide.address ? ` · ${guide.address}` : ''}</p>
+            <p className="sa-hero-tag">{guide.tagline}</p>
+            <div className="sa-hero-actions">
+              <a className="button button-light" href={`/alerts?origin=${guide.code}`}>Watch fares from {guide.code}</a>
+              {jump ? <a className="sa-hero-jump" href={`#${jump.id}`}>{jump.id === 'food' ? 'Food and parking, answered' : 'Start with the basics'}</a> : null}
+            </div>
+            <p className="sa-hero-checked">
+              Checked against the airport&rsquo;s own site, {guide.checked}. Prices and hours can
+              change; the sources under each section are where they came from.
+            </p>
+          </div>
+          <AirportArt guide={guide} variant="hero" />
         </header>
 
-        <div className="legal-body">
-          {guide.quickFacts.length > 0 ? (
-            <div className="guide-facts" aria-label={`${guide.code} quick facts`}>
-              {guide.quickFacts.map((fact) => (
-                <div className="guide-fact" key={fact.label}>
-                  <span>{fact.label}</span>
-                  <strong>{fact.value}</strong>
-                </div>
-              ))}
+        {guide.quickFacts.length > 0 ? (
+          <section className="sa-board" aria-label={`${guide.code} quick facts`}>
+            <div className="sa-board-head">
+              <h2>The short version</h2>
+              <p>Verified {guide.checked}</p>
             </div>
-          ) : null}
-
-          <nav className="guide-toc" aria-label="On this page">
-            {guide.sections.map((s) => (
-              <a key={s.id} href={`#${s.id}`}>{s.id.replace(/-/g, ' ')}</a>
-            ))}
-          </nav>
-
-          {guide.sections.map((section) => (
-            <section key={section.id} id={section.id} className="guide-section">
-              <h2>{section.heading}</h2>
-              <p className="guide-answer">{section.shortAnswer}</p>
-              {section.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-              {section.bullets.length > 0 ? (
-                <ul>
-                  {section.bullets.map((b, i) => <li key={i}>{b}</li>)}
-                </ul>
-              ) : null}
-              {section.sources.length > 0 ? (
-                <p className="guide-sources">
-                  Sources:{' '}
-                  {section.sources.map((s, i) => (
-                    <span key={s.url}>
-                      {i > 0 ? ' · ' : ''}
-                      <a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a>
+            <div className="sa-facts">
+              {guide.quickFacts.map((fact) => {
+                const badge = factBadge(fact.label, fact.value);
+                const free = /parking/i.test(fact.label) && parkingIsFree(guide);
+                return (
+                  <div className={`sa-fact${free ? ' sa-fact-free' : ''}`} key={fact.label}>
+                    <span className="sa-fact-icon"><GuideIcon name={factIcon(fact.label)} size={21} /></span>
+                    <span className="sa-fact-body">
+                      <span className="sa-fact-label">{fact.label}{badge ? <span className={`sa-badge sa-badge-${badge.tone}`}>{badge.text}</span> : null}</span>
+                      <span className="sa-fact-value">{fact.value}</span>
                     </span>
-                  ))}
-                </p>
-              ) : null}
+                  </div>
+                );
+              })}
+            </div>
+            {chips.length > 0 ? (
+              <div className="sa-routes" aria-label={`Nonstop destinations from ${guide.code}`}>
+                <span className="sa-routes-origin"><b>{guide.code}</b><span>Nonstop to</span></span>
+                <span className="sa-routes-line" aria-hidden="true" />
+                <span className="sa-routes-list">
+                  {chips.map((c) => <span className="sa-route-chip" key={c}><GuideIcon name="plane" size={15} />{c}</span>)}
+                </span>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
+        <nav className="sa-toc" aria-label="On this page">
+          {guide.sections.map((s) => (
+            <a key={s.id} href={`#${s.id}`}><GuideIcon name={sectionIcon(s.id)} size={15} />{s.id.replace(/-/g, ' ')}</a>
+          ))}
+        </nav>
+
+        <div className="sa-sections">
+          {guide.sections.map((section) => (
+            <section key={section.id} id={section.id} className={`sa-section${['food','parking'].includes(section.id) ? ' sa-section-key' : ''}`}>
+              <div className="sa-section-side">
+                <span className="sa-section-icon"><GuideIcon name={sectionIcon(section.id)} size={24} /></span>
+                <h2>{section.heading}</h2>
+              </div>
+              <div className="sa-section-main">
+                <p className="sa-answer">{section.shortAnswer}</p>
+                {section.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+                {section.bullets.length > 0 ? (
+                  <ul className="sa-bullets">
+                    {section.bullets.map((b, i) => <li key={i}><GuideIcon name="check" size={16} /><span>{b}</span></li>)}
+                  </ul>
+                ) : null}
+                {section.sources.length > 0 ? (
+                  <p className="sa-sources">
+                    Sources:{' '}
+                    {section.sources.map((s, i) => (
+                      <span key={s.url}>
+                        {i > 0 ? ' · ' : ''}
+                        <a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a>
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
+              </div>
             </section>
           ))}
-
-          <section className="guide-watch">
-            <h2>Fares from {guide.code}</h2>
-            <p>
-              Small airports mean fewer flights and prices that move quietly. Set a watch and
-              TripSignal checks fares from {guide.code} on a schedule, then emails you when one
-              drops under your target. We don&rsquo;t sell tickets, so the email just tells you
-              when to book.
-            </p>
-            <div className="hub-actions">
-              <a className="button button-primary" href={`/alerts?origin=${guide.code}`}>Watch fares from {guide.code}</a>
-              {covered ? <a className="text-link" href={`/airports/${guide.code}`}>Fare drops from {guide.code}</a> : null}
-              {covered ? <a className="text-link" href={`/destinations/${guide.code}`}>Cheap flights into {guide.code}</a> : null}
-              {covered ? <a className="text-link" href={`/layovers/${guide.code}`}>Layover guide</a> : null}
-              <a className="text-link" href="/airports/small">More small airport guides</a>
-            </div>
-          </section>
-
-          {guide.faqs.length > 0 ? (
-            <section>
-              <h2>Quick answers</h2>
-              {guide.faqs.map((f) => (
-                <div key={f.q} className="guide-faq">
-                  <h3>{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </section>
-          ) : null}
-
-          <section>
-            <h2>Other small airports</h2>
-            <div className="guide-others">
-              {others.map((g) => (
-                <a key={g.code} href={`/airports/${g.code}/guide`}>
-                  {g.city} ({g.code})
-                </a>
-              ))}
-            </div>
-          </section>
         </div>
+
+        <section className="sa-watch">
+          <svg className="sa-watch-arc" viewBox="0 0 420 200" aria-hidden="true">
+            <path d="M0 190 Q 190 0 420 70" fill="none" stroke="rgba(136,173,167,.5)" strokeWidth="1.6" strokeDasharray="3 6" />
+            <path d="M0 215 Q 230 30 420 130" fill="none" stroke="rgba(136,173,167,.22)" strokeWidth="1.4" />
+            <circle cx="330" cy="48" r="4" fill="#88ada7" />
+          </svg>
+          <h2>Fares from {guide.code}</h2>
+          <p>
+            Small airports mean fewer flights and prices that move quietly. Set a watch and
+            TripSignal checks fares from {guide.code} on a schedule, then emails you when one
+            drops under your target. We don&rsquo;t sell tickets, so the email just tells you
+            when to book.
+          </p>
+          <div className="sa-watch-actions">
+            <a className="button button-light" href={`/alerts?origin=${guide.code}`}>Watch fares from {guide.code}</a>
+            {covered ? <a className="sa-watch-link" href={`/airports/${guide.code}`}>Fare drops from {guide.code}</a> : null}
+            {covered ? <a className="sa-watch-link" href={`/destinations/${guide.code}`}>Cheap flights into {guide.code}</a> : null}
+            {covered ? <a className="sa-watch-link" href={`/layovers/${guide.code}`}>Layover guide</a> : null}
+            <a className="sa-watch-link" href="/airports/small">More small airport guides</a>
+          </div>
+        </section>
+
+        {guide.faqs.length > 0 ? (
+          <section>
+            <h2 className="sa-subhead">Quick answers</h2>
+            <div className="sa-faqs">
+              {guide.faqs.map((f) => (
+                <details key={f.q} className="sa-faq">
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <section>
+          <h2 className="sa-subhead">Other small airports</h2>
+          <div className="sa-others">
+            {others.map((g) => {
+              const parking = g.quickFacts.find((f) => /parking/i.test(f.label));
+              return (
+                <a className="sa-card" href={`/airports/${g.code}/guide`} key={g.code}>
+                  <AirportArt guide={g} variant="card" />
+                  <span className="sa-card-body">
+                    <strong>{g.city}, {g.state}</strong>
+                    <span className="sa-card-name">{g.name} ({g.code})</span>
+                    {parking ? <span className="sa-card-facts"><span className="sa-card-fact"><GuideIcon name="parking" size={15} /><span>{parkingIsFree(g) ? <b>Free parking. </b> : null}{parking.value}</span></span></span> : null}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
       </article>
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([
@@ -183,23 +243,6 @@ export default async function SmallAirportGuidePage({ params }: { params: Promis
         { name: `${guide.city} (${guide.code})`, path: `/airports/${guide.code}/guide` },
       ])} />
       {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
-      <style dangerouslySetInnerHTML={{ __html: `
-        .guide-checked{color:var(--muted);font-size:13px}
-        .guide-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 20px}
-        .guide-fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-        .guide-fact span{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-        .guide-fact strong{display:block;margin-top:4px;font-size:15px;line-height:1.4}
-        .guide-toc{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 8px;text-transform:capitalize}
-        .guide-section{scroll-margin-top:90px}
-        .guide-answer{font-size:17px;line-height:1.6}
-        .guide-sources{color:var(--muted);font-size:12.5px}
-        .guide-watch{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:32px 0}
-        .guide-watch h2{margin-top:0}
-        .hub-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
-        .guide-faq h3{font-size:16px;margin:18px 0 4px}
-        .guide-others{display:flex;flex-wrap:wrap;gap:10px 20px}
-        .legal-body h2{font-size:22px;margin:30px 0 8px}
-      ` }} />
     </main>
   );
 }

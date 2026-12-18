@@ -8,6 +8,8 @@ import { CITY_PHOTOS, cityPhotoUrl } from '@/lib/city-photos';
 import '../legal.css';
 import '../listing-cards.css';
 import { TOPIC_PHOTOS, topicPhotoUrl } from '@/lib/topic-photos';
+import { SMALL_AIRPORT_PHOTOS } from '@/lib/small-airport-photos';
+import { SMALL_AIRPORT_GUIDES } from '@/lib/small-airport-guides';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -29,8 +31,9 @@ export default function CreditsPage() {
           <p className="section-kicker">TripSignal · Credits</p>
           <h1>Photo credits</h1>
           <p>
-            The photos across TripSignal come from Pexels photographers. Here is every photo we
-            use, with credit to the person who took it.
+            The city photos across TripSignal come from Pexels photographers, and the small-airport
+            terminal photos come from Wikimedia Commons. Here is every photo we use, with credit
+            to the person who took it.
           </p>
         </header>
         <div className="legal-body listing-body">
@@ -62,6 +65,23 @@ export default function CreditsPage() {
                 </span>
               </li>
             ))}
+          </ul>
+          <h2 style={{ marginTop: 44 }}>Small airport terminals</h2>
+          <ul className="credits-list">
+            {Object.entries(SMALL_AIRPORT_PHOTOS).map(([code, photo]) => {
+              const g = SMALL_AIRPORT_GUIDES.find((x) => x.code === code);
+              return (
+                <li key={code} className="credits-item">
+                  <span className="credits-thumb">
+                    <Image src={photo.image} alt={photo.alt} width={128} height={96} sizes="64px" loading="lazy" style={{ objectPosition: photo.focal }} />
+                  </span>
+                  <span>
+                    <strong>{g ? `${g.city}, ${g.state}` : code} ({code})</strong>
+                    <span className="credits-meta">Photo by <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.photographer}</a> · {photo.license} · Wikimedia Commons</span>
+                  </span>
+                </li>
+              );
+            })}
           </ul>
           <h2 style={{ marginTop: 44 }}>Guides and blog</h2>
           <ul className="credits-list">

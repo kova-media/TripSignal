@@ -1,9 +1,11 @@
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import JsonLd from '@/components/json-ld';
+import SmallAirportIndex from '@/components/small-airport-index';
+import { foodState, parkingIsFree } from '@/components/small-airport-visuals';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { SMALL_AIRPORT_GUIDES } from '@/lib/small-airport-guides';
-import '../../legal.css';
+import '../../small-airport.css';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -14,13 +16,22 @@ export const metadata = pageMetadata({
 });
 
 export default function SmallAirportsPage() {
-  const guides = [...SMALL_AIRPORT_GUIDES].sort((a, b) => a.city.localeCompare(b.city));
+  const guides = SMALL_AIRPORT_GUIDES;
+  const slim = guides.map(({ code, name, city, state, quickFacts }) => ({ code, name, city, state, quickFacts }));
+  const freeParking = guides.filter(parkingIsFree).length;
+  const noRestaurant = guides.filter((g) => foodState(g) === 'none').length;
   return (
-    <main className="legal-page">
+    <main>
       <SiteHeader />
-      <article className="legal-content shell">
-        <header className="legal-heading">
-          <p className="section-kicker">TripSignal · Airports</p>
+      <article className="sa-page shell">
+        <header className="sa-index-hero">
+          <svg className="sa-watch-arc" viewBox="0 0 420 200" aria-hidden="true">
+            <path d="M0 190 Q 190 0 420 70" fill="none" stroke="rgba(136,173,167,.55)" strokeWidth="1.6" strokeDasharray="3 6" />
+            <path d="M0 215 Q 230 30 420 130" fill="none" stroke="rgba(136,173,167,.24)" strokeWidth="1.4" />
+            <circle cx="330" cy="48" r="4" fill="#88ada7" />
+            <circle cx="120" cy="108" r="3" fill="rgba(244,243,237,.8)" />
+          </svg>
+          <p className="sa-hero-kicker">TripSignal · Airports</p>
           <h1>Small airport guides</h1>
           <p>
             The big travel sites write about Atlanta and Denver. Nobody tells you whether
@@ -28,28 +39,18 @@ export default function SmallAirportsPage() {
             Joplin. These guides do, checked against each airport&rsquo;s own site, with sources
             under every section.
           </p>
-        </header>
-        <div className="legal-body">
-          <div className="small-grid">
-            {guides.map((g) => {
-              const food = g.quickFacts.find((f) => /food/i.test(f.label));
-              const parking = g.quickFacts.find((f) => /parking/i.test(f.label));
-              return (
-                <a className="small-card" href={`/airports/${g.code}/guide`} key={g.code}>
-                  <span className="small-code">{g.code}</span>
-                  <strong>{g.city}, {g.state}</strong>
-                  <span className="small-name">{g.name}</span>
-                  {food ? <span className="small-fact">Food: {food.value}</span> : null}
-                  {parking ? <span className="small-fact">Parking: {parking.value}</span> : null}
-                </a>
-              );
-            })}
+          <div className="sa-stats">
+            <span className="sa-stat"><b>{guides.length}</b><span>Guides</span></span>
+            <span className="sa-stat"><b>{new Set(guides.map((g) => g.state)).size}</b><span>States</span></span>
+            <span className="sa-stat"><b>{freeParking}</b><span>Free parking</span></span>
+            <span className="sa-stat"><b>{noRestaurant}</b><span>No restaurant</span></span>
           </div>
-          <p>
-            Flying from a bigger field? See <a href="/airports">every airport we track fares for</a>,
-            or set a <a href="/alerts">fare watch</a> from any airport at all.
-          </p>
-        </div>
+        </header>
+        <SmallAirportIndex guides={slim} />
+        <p className="sa-footnote">
+          Flying from a bigger field? See <a href="/airports">every airport we track fares for</a>,
+          or set a <a href="/alerts">fare watch</a> from any airport at all.
+        </p>
       </article>
       <SiteFooter />
       <JsonLd data={breadcrumbJsonLd([
@@ -57,16 +58,6 @@ export default function SmallAirportsPage() {
         { name: 'Airports', path: '/airports' },
         { name: 'Small airport guides', path: '/airports/small' },
       ])} />
-      <style dangerouslySetInnerHTML={{ __html: `
-        .legal-body{max-width:none}
-        .small-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:8px 0 28px}
-        .small-card{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
-        .small-card:hover{border-color:var(--accent)}
-        .small-code{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}
-        .small-card strong{font-size:18px}
-        .small-name{color:var(--muted);font-size:13px}
-        .small-fact{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.45}
-      ` }} />
     </main>
   );
 }
