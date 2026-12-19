@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AnalyticsRange, SeriesPoint } from '@/lib/analytics-types';
 import styles from './analytics.module.css';
 
@@ -16,11 +16,26 @@ import styles from './analytics.module.css';
 // The 24-hour view gets straight line segments between whole hours. No
 // curve smoothing anywhere; every corner is a real bucket.
 
-const W = 980;
-const H = 330;
-const PAD = { top: 18, right: 14, bottom: 34, left: 46 };
-const PLOT_W = W - PAD.left - PAD.right;
-const PLOT_H = H - PAD.top - PAD.bottom;
+// The chart draws at the card's measured width rather than scaling a
+// fixed 980px viewBox down, which shrank axis labels to about 5px on a
+// phone. Small cards get fewer date labels, not smaller ones.
+function useMeasuredWidth(fallback: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(fallback);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const w = Math.round(el.getBoundingClientRect().width);
+      if (w > 0) setWidth((prev) => (Math.abs(prev - w) > 1 ? w : prev));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return { ref, width };
+}
 
 export function formatBucket(t: string, range: AnalyticsRange) {
   if (range === '24h' && t.includes(' ')) {
@@ -93,23 +108,39 @@ export default function AnalyticsChart({
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const hourly = range === '24h';
+  const { ref: wrapRef, width: measured } = useMeasuredWidth(980);
+  const W = Math.max(260, measured);
+  const small = W < 520;
+  const H = small ? 292 : 330;
 
-  const { max, ticks, slot } = useMemo(() => {
+  const { max, ticks } = useMemo(() => {
     const values = [
       ...series.map((p) => p.pageviews ?? 0),
       ...(showPrevious ? previous.map((p) => p.pageviews ?? 0) : []),
     ];
     const top = niceMax(Math.max(1, ...values));
-    return {
-      max: top,
-      ticks: [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(top * f)),
-      slot: PLOT_W / Math.max(1, series.length),
-    };
+    return { max: top, ticks: [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(top * f)) };
   }, [series, previous, showPrevious]);
+
+  // Left padding fits the widest tick label at its real 11px size.
+  const PAD = {
+    top: 18, right: 12, bottom: 32,
+    left: Math.max(...ticks.map((t) => t.toLocaleString().length)) * 7 + 16,
+  };
+  const PLOT_W = W - PAD.left - PAD.right;
+  const PLOT_H = H - PAD.top - PAD.bottom;
+  const slot = PLOT_W / Math.max(1, series.length);
 
   const x = (i: number) => PAD.left + slot * i + slot / 2;
   const y = (value: number) => PAD.top + PLOT_H - (value / max) * PLOT_H;
-  const labelEvery = series.length <= 8 ? 1 : series.length <= 24 ? 3 : series.length <= 31 ? 3 : 10;
+  // Date labels need about 40px each. Walk back from the last bucket so
+  // today always keeps its label and neighbours never collide.
+  const labelled = useMemo(() => {
+    const step = Math.max(1, Math.ceil(40 / Math.max(1, slot)));
+    const keep = new Set<number>();
+    for (let i = series.length - 1; i >= 0; i -= step) keep.add(i);
+    return keep;
+  }, [series.length, slot]);
   const active = hover === null ? null : series[hover];
   const activePrevious = hover === null ? null : previous[hover];
 
@@ -118,10 +149,10 @@ export default function AnalyticsChart({
     : [];
 
   return (
-    <div className={styles.chartWrap} onMouseLeave={() => setHover(null)}>
+    <div ref={wrapRef} className={styles.chartWrap} onMouseLeave={() => setHover(null)}>
       <svg
         className={styles.chart}
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={`0 0 ${W} ${H}`} width={W} height={H}
         role="img"
         aria-label={hourly ? 'Hourly pageviews and visitors, last 24 hours' : 'Daily pageviews and visitors'}
       >
@@ -144,8 +175,8 @@ export default function AnalyticsChart({
             );
           }
           const vercel = point.source === 'vercel';
-          const pvWidth = Math.max(3, Math.min(46, slot * 0.66));
-          const visitorWidth = Math.max(2, pvWidth * 0.46);
+          const pvWidth = Math.max(1.5, Math.min(46, slot * 0.7));
+          const visitorWidth = Math.max(1, pvWidth * 0.46);
           return (
             <g key={point.t} className={hover === i ? styles.barActive : undefined}>
               <rect
@@ -208,12 +239,12 @@ export default function AnalyticsChart({
               {/* Dec 19 is the last bar for a while, so the label sits
                   left of the seam until there's room for it on the right. */}
               <text
-                x={PAD.left + slot * i > W - 190 ? PAD.left + slot * i - 6 : PAD.left + slot * i + 6}
+                x={W - (PAD.left + slot * i) < (small ? 96 : 150) ? PAD.left + slot * i - 6 : PAD.left + slot * i + 6}
                 y={PAD.top + 2}
-                textAnchor={PAD.left + slot * i > W - 190 ? 'end' : 'start'}
+                textAnchor={W - (PAD.left + slot * i) < (small ? 96 : 150) ? 'end' : 'start'}
                 className={styles.seamText}
               >
-                OUR COLLECTION →
+                {small ? 'OUR DATA →' : 'OUR COLLECTION →'}
               </text>
             </g>
           ) : null
@@ -225,8 +256,8 @@ export default function AnalyticsChart({
 
         <line x1={PAD.left} x2={W - PAD.right} y1={y(0)} y2={y(0)} className={styles.baseline} />
         {series.map((point, i) => (
-          i % labelEvery === 0 || i === series.length - 1 ? (
-            <text key={`x-${point.t}`} x={x(i)} y={H - 10} textAnchor="middle" className={styles.axisText}>
+          labelled.has(i) ? (
+            <text key={`x-${point.t}`} x={Math.min(Math.max(x(i), 20), W - 20)} y={H - 10} textAnchor="middle" className={styles.axisText}>
               {shortLabel(point.t, range)}
             </text>
           ) : null
@@ -252,7 +283,7 @@ export default function AnalyticsChart({
         <div
           className={styles.tooltip}
           style={{
-            left: `${Math.min(86, Math.max(14, (x(hover) / W) * 100))}%`,
+            left: Math.min(Math.max(x(hover), small ? 118 : 146), Math.max(small ? 118 : 146, W - (small ? 118 : 146))),
           }}
         >
           <strong>{formatBucket(active.t, range)}</strong>
@@ -293,12 +324,14 @@ export function MiniBars({
   label: string;
   color: 'blue' | 'teal' | 'amber';
 }) {
-  const width = 460;
+  const { ref, width: measured } = useMeasuredWidth(460);
+  const width = Math.max(200, measured);
   const height = 96;
   const max = Math.max(1, ...points.map((p) => p.value));
   const slot = width / Math.max(1, points.length);
   return (
-    <svg className={styles.miniChart} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label} per day, full history`}>
+    <div ref={ref}>
+    <svg className={styles.miniChart} viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={`${label} per day, full history`}>
       <line x1={0} x2={width} y1={height - 16} y2={height - 16} className={styles.baseline} />
       {points.map((point, i) => {
         const barHeight = (point.value / max) * (height - 30);
@@ -323,5 +356,6 @@ export function MiniBars({
       </text>
       <text x={width} y={10} textAnchor="end" className={styles.axisText}>peak {max}/day</text>
     </svg>
+    </div>
   );
 }

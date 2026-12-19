@@ -24,7 +24,7 @@ export default function AdminAppChrome() {
 
   const dismiss = () => { setDismissed(true); try { localStorage.setItem('ts-admin-install-dismissed', '1'); } catch { /* ignore */ } };
   const tabs = [
-    { href: '/admin', label: 'Operations', active: pathname === '/admin' },
+    { href: '/admin', label: 'Operations', short: 'Ops', active: pathname === '/admin' },
     { href: '/admin/analytics', label: 'Analytics', active: pathname.startsWith('/admin/analytics') },
     { href: '/admin/health', label: 'Health', active: pathname.startsWith('/admin/health') },
     { href: '/admin/users', label: 'Users', active: pathname.startsWith('/admin/users') },
@@ -39,7 +39,7 @@ export default function AdminAppChrome() {
       </div>
     )}
     <nav className={styles.adminTabBar} aria-label="Admin">
-      {tabs.map((tab) => <Link key={tab.href} href={tab.href} className={tab.active ? styles.tabActive : ''}>{tab.label}</Link>)}
+      {tabs.map((tab) => <Link key={tab.href} href={tab.href} aria-label={tab.label} aria-current={tab.active ? 'page' : undefined} className={tab.active ? styles.tabActive : ''}>{'short' in tab ? <><span className={styles.tabFull}>{tab.label}</span><span className={styles.tabShort}>{tab.short}</span></> : tab.label}</Link>)}
     </nav>
   </>;
 }

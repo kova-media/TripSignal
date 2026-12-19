@@ -129,7 +129,7 @@
 .chart { display: block; width: 100%; height: auto; }
 .gridLine { stroke: var(--line); stroke-width: 1; opacity: .65; }
 .baseline { stroke: var(--muted); stroke-width: 1; opacity: .7; }
-.axisText { fill: var(--muted); font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.axisText { fill: var(--muted); font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
 .barPageviews { fill: rgba(63, 134, 255, .5); stroke: #3f86ff; stroke-width: .6; }
 .barVisitors { fill: #2fbf9a; }
 .barVercelPageviews { fill: rgba(119, 130, 143, .42); stroke: rgba(119, 130, 143, .8); stroke-width: .6; }
@@ -276,8 +276,8 @@
   .feedCard, .panel { padding: 16px 13px; }
   .feed { max-height: 360px; }
   .feedRow { grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; }
-  .axisText { font-size: 15px; }
-  .seamText { font-size: 12px; }
+  /* Axis type stays 11px: the SVG now draws at measured width, so
+     phone labels are real size and need no compensation. */
   .tooltip { min-width: 160px; max-width: 230px; }
   .legendHint { margin-left: 0; flex-basis: 100%; }
   .guideStats div { padding-right: 10px; }
