@@ -25,6 +25,7 @@ export default function AdminAppChrome() {
   const dismiss = () => { setDismissed(true); try { localStorage.setItem('ts-admin-install-dismissed', '1'); } catch { /* ignore */ } };
   const tabs = [
     { href: '/admin', label: 'Operations', active: pathname === '/admin' },
+    { href: '/admin/analytics', label: 'Analytics', active: pathname.startsWith('/admin/analytics') },
     { href: '/admin/health', label: 'Health', active: pathname.startsWith('/admin/health') },
     { href: '/admin/users', label: 'Users', active: pathname.startsWith('/admin/users') },
     { href: '/admin/alerts', label: 'Alerts', active: pathname.startsWith('/admin/alerts') },

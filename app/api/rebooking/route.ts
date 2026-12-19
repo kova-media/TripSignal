@@ -4,6 +4,7 @@ import { createMagicLink, getCurrentUser } from '@/lib/auth';
 import { sendMagicLinkEmail, sendRebookingWatchCreatedEmail } from '@/lib/email';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { isProAccount } from '@/lib/entitlements';
+import { recordEvent } from '@/lib/analytics';
 
 type RebookingInput = {
   origin?: string;
@@ -77,6 +78,11 @@ export async function POST(request: Request) {
       await sendMagicLinkEmail(email, account.url);
       userId = account.userId;
       signInEmailSent = true;
+      // Same as fare watches: a signed-out rebooking watch creates the
+      // account, so it counts as the signup it is.
+      if (account.isNewUser) {
+        await recordEvent({ eventType: 'signup', request, props: { source: 'rebooking_watch', method: 'magic_link' } });
+      }
     }
 
     const db = getDb();
@@ -94,6 +100,24 @@ export async function POST(request: Request) {
     );
     const watchId = inserted.rows[0]?.id ?? '';
     if (!watchId) throw new Error('Could not create rebooking watch.');
+
+    // One watch_created type for both kinds, split by props.kind. The
+    // price they paid stays out of analytics; it's their ticket, not a
+    // target they picked for us to watch.
+    await recordEvent({
+      eventType: 'watch_created',
+      request,
+      props: {
+        kind: 'rebooking',
+        origin,
+        destination,
+        cabin,
+        check_frequency: checkFrequency,
+        round_trip: returnDate !== null,
+        anonymous: isAnonymous,
+        pending_verification: isAnonymous,
+      },
+    });
 
     if (isAnonymous) {
       return NextResponse.json({ watchId, active: false, pendingVerification: true, accountCreated: true, signInEmailSent, confirmationSent: false, checkFrequency });

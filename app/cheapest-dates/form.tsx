@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import AirportInput from '@/components/airport-input';
+import { trackEvent } from '@/components/analytics-beacon';
 
 type SampledDate = {
   date: string;
@@ -70,6 +71,10 @@ export default function CheapestDatesForm({ initialOrigin, initialDestination, i
     setLoading(true);
     setError('');
     setResult(null);
+    // Codes only — the picker never carries typed text. Recorded on
+    // submit rather than success, because a scan that times out was
+    // still somebody trying to use the tool.
+    trackEvent('tool_use', { tool: 'cheapest_dates', origin, destination, month, trip_days: Number(tripDays) });
     try {
       const response = await fetch('/api/cheapest-dates', {
         method: 'POST',

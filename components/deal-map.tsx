@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { US_STATE_PATHS } from '@/lib/us-map-paths';
+import { trackEvent } from '@/components/analytics-beacon';
 
 export type MapPin = {
   key: string; x: number; y: number; code: string; city: string;
@@ -10,6 +11,11 @@ export type MapPin = {
 
 export default function DealMap({ pins, showOrigin = false }: { pins: MapPin[]; showOrigin?: boolean }) {
   const [sel, setSel] = useState<MapPin | null>(pins[0] ?? null);
+  // A pin somebody chose, not the one the map opens on.
+  const choose = (pin: MapPin) => {
+    setSel(pin);
+    trackEvent('tool_use', { tool: 'deal_map', action: 'pin_select', origin: pin.origin, destination: pin.code });
+  };
   return (
     <div className="dealmap-wrap">
       <div className="dealmap-stage">
@@ -42,9 +48,9 @@ export default function DealMap({ pins, showOrigin = false }: { pins: MapPin[]; 
             const flip = pin.x > 860;
             return (
               <g key={pin.key} transform={`translate(${pin.x},${pin.y})`} className={pin.ageDays >= 3 ? 'dealmap-pin is-stale' : 'dealmap-pin'}
-                onClick={() => setSel(pin)} role="button" tabIndex={0}
+                onClick={() => choose(pin)} role="button" tabIndex={0}
                 aria-label={`${pin.city} ${pin.code} ${label}, down ${pin.drop}%`}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(pin); } }}>
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(pin); } }}>
                 <circle r="26" fill="transparent" />
                 <circle r="10" className="dealmap-pulse" style={{ animationDelay: `${(i % 5) * 0.45}s` }} />
                 <circle r={active ? 8 : 6.5} className={active ? 'dealmap-dot is-sel' : 'dealmap-dot'} filter="url(#dm-pin-glow)" />

@@ -70,7 +70,10 @@
  .detailCard strong{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
  .installBanner{width:calc(100% - 32px);margin-top:12px;align-items:flex-start;line-height:1.45}
  .installBanner button{min-height:44px}
- .adminTabBar a{padding:15px 2px 13px}
+ .adminTabBar a{padding:15px 1px 13px;font-size:10px;letter-spacing:.02em}
 }
 .statusEmail:before,.statusSuccess:before{content:' · '}
 @media(max-width:820px){.statusEmail:before,.statusSuccess:before{content:none}}
+
+/* Two masthead actions since Analytics landed (Dec 19, 2026) */
+.mastheadActions{display:flex;align-items:center;gap:10px}

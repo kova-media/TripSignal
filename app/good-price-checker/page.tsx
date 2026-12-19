@@ -16,6 +16,7 @@ import {
 import '../legal.css';
 import '../design-polish.css';
 import { PhotoStrip } from '@/components/photo-strip';
+import { TrackEventOnce } from '@/components/analytics-beacon';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -124,6 +125,15 @@ export default async function GoodPriceCheckerPage({
             <button className="button button-primary" type="submit">Check this price</button>
           </form>
 
+          {/* A real check ran. Reported from the browser rather than
+              here on the server, so Do Not Track and bot filtering
+              apply; the price somebody typed stays out of it. */}
+          {!error && origin && destination && price !== null ? (
+            <TrackEventOnce
+              type="tool_use"
+              props={{ tool: 'good_price_checker', origin, destination, verdict: result?.verdict ?? (checkFailed ? 'error' : 'not_enough_data') }}
+            />
+          ) : null}
           {error && <p className="gp-error" role="alert">{error}</p>}
           {checkFailed && (
             <p className="gp-error" role="alert">

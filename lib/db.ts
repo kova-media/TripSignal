@@ -356,6 +356,37 @@ export async function ensureSchema() {
 
       create index if not exists rebooking_watches_due_idx on rebooking_watches (active, departure_date);
       create index if not exists rebooking_watches_user_idx on rebooking_watches (user_id, created_at desc);
+
+      -- First-party analytics (Dec 19, 2026). Visitor ids arrive
+      -- already hashed, IP addresses are never stored, and location
+      -- is the coarse city/region/country from Vercel's headers.
+      -- Heartbeats (one a minute while a page is visible) are their
+      -- own event type so "visitors right now" is real without
+      -- inflating pageviews.
+      create table if not exists analytics_events (
+        id uuid primary key default gen_random_uuid(),
+        created_at timestamptz not null default now(),
+        event_type text not null,
+        path text,
+        visitor_hash text,
+        session_id text,
+        referrer_host text,
+        utm_source text,
+        utm_medium text,
+        utm_campaign text,
+        device text,
+        browser text,
+        os text,
+        country text,
+        region text,
+        city text,
+        screen_width int,
+        props jsonb not null default '{}'::jsonb
+      );
+
+      create index if not exists analytics_events_created_idx on analytics_events (created_at desc);
+      create index if not exists analytics_events_type_created_idx on analytics_events (event_type, created_at desc);
+      create index if not exists analytics_events_path_created_idx on analytics_events (path, created_at);
     `).then(() => undefined);
     globalForDb.tripsignalSchemaReady = schemaPromise;
     schemaPromise.catch(() => {

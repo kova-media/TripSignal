@@ -30,6 +30,7 @@ export default function PrivacyPage() {
             <li>Alert and service history, such as when a watch was checked and when a qualifying signal was sent.</li>
             <li>Subscription and billing information needed to manage paid access. Payment card details are handled by the payment provider rather than stored directly by TripSignal.</li>
             <li>Technical information needed to operate and secure the service, such as session information and limited request or device information.</li>
+            <li>Analytics about how the site gets used, which we collect ourselves: the pages you view, the tools you use, the site or campaign that sent you, your device type, browser and screen size, and approximate location. Section 8 explains exactly how this works and how to turn it off.</li>
             <li>Approximate location (city, region and country) derived from your IP address, stored when you sign up, sign in or create a watch, for operations and analytics. TripSignal does not store precise GPS location; the optional "Use my location" airport finder runs in your browser and your coordinates are not sent to or stored by TripSignal.</li>
           </ul>
 
@@ -44,6 +45,7 @@ export default function PrivacyPage() {
 
           <h2>5. Service providers</h2>
           <p>TripSignal uses third-party providers to operate parts of the service, including payment processing, transactional email, hosting and infrastructure, and flight or fare data. Those providers may process information as necessary to provide their services to TripSignal.</p>
+          <p>Pages also load Google Analytics 4, Vercel Analytics, and a Travelpayouts script that handles travel affiliate links. Those are other companies&rsquo; scripts running in your browser, and what they collect is governed by their own privacy policies. We mention them here rather than pretending our own analytics are the only thing on the page.</p>
 
           <h2>6. Data retention</h2>
           <p>We retain account, watch and service information for as long as reasonably necessary to provide the service, maintain records, resolve disputes, enforce our terms, and meet legal or security requirements. You may request deletion of your account information, subject to information we are required or permitted to retain.</p>
@@ -51,8 +53,16 @@ export default function PrivacyPage() {
           <h2>7. Security</h2>
           <p>TripSignal uses reasonable technical and organizational measures intended to protect account and service information. No internet service can guarantee absolute security.</p>
 
-          <h2>8. Cookies and sessions</h2>
+          <h2>8. Cookies, sessions and analytics</h2>
           <p>TripSignal may use cookies or similar browser storage mechanisms that are necessary to keep you signed in, maintain sessions, remember service preferences, and protect the service. Disabling required browser storage may prevent parts of the service from working correctly.</p>
+          <p>We also run our own analytics, on our own server, so we can tell which pages and tools people actually use without handing that question to an ad company. Here is what it does, plainly:</p>
+          <ul>
+            <li>Your browser invents a random anonymous id and keeps it in browser storage, along with a second id for the current visit that disappears when you close the tab. We store only a one-way hash of the anonymous id, so the value in our database can&rsquo;t be turned back into the id in your browser. Clearing your browser storage erases it, and the next visit simply looks like a new visitor.</li>
+            <li>We record the page path, the tool or filter you used, the referring site or campaign tags that brought you in, your device type, browser, operating system and screen width, and whether a watch, account or subscription was created. A quiet once-a-minute signal while a page is visible tells us how many people are on the site right now.</li>
+            <li>We do not store your IP address. Location is approximate only — city, region and country, worked out by our host from the connection — never coordinates and never GPS.</li>
+            <li>Page paths are stored without their query strings, and analytics records don&rsquo;t carry your email address, name, or payment details. The price you type into a tool and the text you type into a search box aren&rsquo;t recorded either.</li>
+          </ul>
+          <p>If your browser sends Do Not Track or Global Privacy Control, our analytics respect it completely: nothing is recorded, and the anonymous id isn&rsquo;t even created. That promise covers the analytics we run ourselves. Google Analytics and the other third-party scripts named in section 5 make their own decisions about those signals, and a browser or extension that blocks trackers is the reliable way to stop them.</p>
 
           <h2>9. Your choices</h2>
           <p>You can stop using TripSignal at any time. You may also contact us to request access to, correction of, or deletion of personal information associated with your account, subject to applicable law and legitimate retention requirements.</p>

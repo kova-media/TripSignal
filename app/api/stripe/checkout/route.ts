@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { getDb, ensureSchema } from '@/lib/db';
 import { getStripe, getStripePriceId } from '@/lib/stripe';
+import { recordEvent } from '@/lib/analytics';
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Sign in before subscribing.' }, { status: 401 });
@@ -48,6 +49,18 @@ export async function POST() {
     );
 
     if (!session.url) throw new Error('Stripe did not return a checkout URL.');
+    // Stripe made the session, so checkout really started. Amount is
+    // what Stripe says the session is for, in cents; it can be null
+    // before the subscription prices out, and cleanProps drops it then.
+    await recordEvent({
+      eventType: 'checkout_started',
+      request,
+      props: {
+        plan: 'pro',
+        amount_cents: session.amount_total ?? undefined,
+        currency: session.currency ?? undefined,
+      },
+    });
     return NextResponse.json({ url: session.url });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Could not start checkout.';

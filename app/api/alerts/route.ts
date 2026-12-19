@@ -8,6 +8,7 @@ import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { recordUserLocation } from '@/lib/location';
 import { DAILY_PRO_ERROR, isProAccount } from '@/lib/entitlements';
 import { getFareGuidance } from '@/lib/fare-guidance';
+import { recordEvent } from '@/lib/analytics';
 
 // The first fare check runs after the response (see below) and a region
 // search can take minutes, so give this route the full Hobby window.
@@ -109,6 +110,12 @@ export async function POST(request: Request) {
       await sendMagicLinkEmail(email, account.url);
       userId = account.userId;
       signInEmailSent = true;
+      // A signed-out watch creates the account too. Counting it here is
+      // what keeps the signup number honest — the signup form alone
+      // would miss everyone who arrived through a watch.
+      if (account.isNewUser) {
+        await recordEvent({ eventType: 'signup', request, props: { source: 'fare_watch', method: 'magic_link' } });
+      }
     }
 
     const db = getDb();
@@ -162,6 +169,26 @@ export async function POST(request: Request) {
       throw error;
     } finally { client.release(); }
 
+    // The transaction committed, so the watch is real. recordEvent
+    // never throws, and it takes the page from the Referer, which is
+    // how a watch started from a route page or a guide gets credited.
+    await recordEvent({
+      eventType: 'watch_created',
+      request,
+      props: {
+        kind: 'fare_watch',
+        origin: criteria.origin,
+        destination: criteria.destination,
+        destination_mode: criteria.destinationMode,
+        trip_type: criteria.tripType,
+        cabin: criteria.cabin,
+        frequency: criteria.frequency,
+        max_price: criteria.maxPrice,
+        passengers: criteria.passengers,
+        anonymous: isAnonymous,
+        pending_verification: isAnonymous,
+      },
+    });
     if (!isAnonymous && userId) await recordUserLocation(userId);
     // Instant first look (Dec 17, 2026): what we've already observed
     // for this route, so creating a watch gives something back right

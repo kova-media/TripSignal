@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { AirportArt, GuideIcon, foodState, parkingIsFree, type GuideSlim } from './small-airport-visuals';
+import { trackEvent } from './analytics-beacon';
 
 type Filter = 'all' | 'free-parking' | 'food' | 'no-restaurant';
 
@@ -48,7 +49,7 @@ export default function SmallAirportIndex({ guides }: { guides: GuideSlim[] }) {
           />
         </label>
         {FILTERS.map((f) => (
-          <button key={f.id} type="button" className="sa-filter" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+          <button key={f.id} type="button" className="sa-filter" aria-pressed={filter === f.id} onClick={() => { if (filter !== f.id) trackEvent('guide_filter', { filter: f.id }); setFilter(f.id); }}>
             <GuideIcon name={f.icon} size={15} />{f.label}
           </button>
         ))}

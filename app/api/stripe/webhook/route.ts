@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getDb, ensureSchema } from '@/lib/db';
 import { getStripe } from '@/lib/stripe';
 import Stripe from 'stripe';
+import { recordEvent } from '@/lib/analytics';
 
 export async function POST(request: Request) {
   try {
@@ -29,6 +30,38 @@ export async function POST(request: Request) {
            where id = $3`,
           [customerId || null, subscriptionId || null, userId],
         );
+        // pro_purchased, from the signed webhook and nowhere else.
+        // No request is passed: Stripe's user agent and IP would only
+        // pollute the device and location stats. No email or Stripe
+        // customer id either — the event id is there purely so a
+        // webhook retry (Stripe does retry, and can deliver the same
+        // event twice) can't count the same $19.99 again. An unpaid
+        // session isn't a purchase yet, so it records nothing.
+        if (session.payment_status === 'paid' || session.payment_status === 'no_payment_required') {
+          try {
+            const seen = await db.query(
+              `select 1 from analytics_events
+               where event_type = 'pro_purchased' and props->>'stripe_event_id' = $1 limit 1`,
+              [event.id],
+            );
+            if (seen.rows.length === 0) {
+              await recordEvent({
+                eventType: 'pro_purchased',
+                props: {
+                  plan: 'pro',
+                  amount_cents: session.amount_total ?? undefined,
+                  currency: session.currency ?? undefined,
+                  payment_status: session.payment_status,
+                  stripe_event_id: event.id,
+                },
+              });
+            }
+          } catch (error) {
+            // The plan update above already landed. Analytics trouble
+            // must not turn into a 400 that makes Stripe retry forever.
+            console.error('TripSignal analytics pro_purchased error:', error);
+          }
+        }
       }
     }
 

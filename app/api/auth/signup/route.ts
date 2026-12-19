@@ -3,6 +3,7 @@ import { createMagicLink } from '@/lib/auth';
 import { storePendingReferral } from '@/lib/referrals';
 import { sendMagicLinkEmail } from '@/lib/email';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { recordEvent } from '@/lib/analytics';
 
 function validEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -44,6 +45,17 @@ export async function POST(request: Request) {
       } catch (error) {
         console.error('TripSignal signup referral error:', error);
       }
+    }
+    // Recorded before the email goes out: if the send fails the
+    // account still exists, and a retry won't look new anymore.
+    // isNewUser is the guard that keeps a re-signup of an existing
+    // account from counting twice.
+    if (isNewUser) {
+      await recordEvent({
+        eventType: 'signup',
+        request,
+        props: { source: 'signup_form', method: 'magic_link', has_referral: /^[A-Z0-9]{8}$/.test(referralCode) },
+      });
     }
     await sendMagicLinkEmail(email, url);
     return NextResponse.json({ sent: true });
