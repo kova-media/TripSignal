@@ -206,6 +206,29 @@ export default function SmallAirportStudyPage() {
           </p>
           <p><a href="/airports/small">Read the guides</a> or <a href="/alerts">set a fare watch</a> from your airport.</p>
         </section>
+
+        <section className="study-card">
+          <h2>Download the data</h2>
+          <p>
+            The counts above come from one table, and you can have the table. Each of the 100 airports gets a
+            row with its parking prices, what food is in the terminal, how early the airport asks you to arrive,
+            when the ticket counter and checked bags close, its airlines and nonstop destinations, and its rental
+            cars. The source pages we checked and the date we checked them are in the row too.
+          </p>
+          <p>
+            <a href="/data/small-airports.csv">small-airports.csv</a>
+            {' · '}<a href="/data/small-airports.json">small-airports.json</a>
+            {' · '}<a href="/data/small-airports-README.txt">README and column definitions</a>
+          </p>
+          <p>
+            A blank cell means the airport doesn&rsquo;t publish that detail. It doesn&rsquo;t mean zero, so leave blanks
+            out of a count rather than counting them as no. The README says which counts each field can support.
+          </p>
+          <p>
+            Use the data however you like, including commercially. Credit TripSignal and link back to this page.
+            That&rsquo;s the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> license.
+          </p>
+        </section>
       </article>
       <SiteFooter />
       <JsonLd data={{
@@ -232,9 +255,19 @@ export default function SmallAirportStudyPage() {
           'Number of airlines and nonstop destinations',
           'Rental cars at the terminal',
         ],
-        // No license and no distribution here. Damian hasn't chosen a
-        // license yet and the CSV isn't published, so the markup claims
-        // neither. Add both when he decides.
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        distribution: [
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'text/csv',
+            contentUrl: 'https://tripsignal.travel/data/small-airports.csv',
+          },
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'application/json',
+            contentUrl: 'https://tripsignal.travel/data/small-airports.json',
+          },
+        ],
       }} />
       <JsonLd data={breadcrumbJsonLd([
         { name: 'Home', path: '/' },
