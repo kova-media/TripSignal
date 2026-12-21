@@ -88,7 +88,7 @@ export default async function DealOfTheDay() {
         .deal-day-route s{color:var(--quiet);font-weight:400}
         .deal-day-route strong{color:#2e7d4f}
         .deal-day-dates{margin:6px 0 0;color:var(--muted);font-size:13px}
-        .deal-day-actions{margin:14px 0 0;display:flex;gap:16px;align-items:center}
+        .deal-day-actions{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
       ` }} />
     </div>
   );
