@@ -7,9 +7,9 @@ import '../../../small-airport.css';
 import '../../../study.css';
 
 export const metadata = pageMetadata({
-  title: "Small airports: parking is free at 52 of 98, restaurants are scarce",
+  title: "Parking, food, and ticket counter hours at 100 small airports",
   description:
-    'Parking is free at 52 of 98 small airports we could price, and not one one-airline airport has a verified restaurant past security. Every figure checked against the airport\'s own site in December 2026.',
+    'We checked 100 small airports in December 2026. Parking is free at 52 of the 98 that publish a price. Only 23 have a restaurant past security, and all 23 have more than one airline.',
   path: '/airports/small/study',
   type: 'article',
   image: { url: '/og/airports/small.jpg', width: 1200, height: 630, alt: 'Small airport parking, food and arrival times' },
@@ -34,59 +34,59 @@ export default function SmallAirportStudyPage() {
         <nav className="sa-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/airports/small">Small airport guides</a><span aria-hidden="true">/</span><span>Parking and food</span></nav>
         <header className="study-hero">
           <p className="sa-hero-kicker">Small airport guides · December 2026</p>
-          <h1>No one-airline airport we checked has a restaurant past security</h1>
+          <h1>Parking, food, and ticket counter hours at 100 small airports</h1>
           <p>
-            We read the websites of 100 small airports in December 2026 and wrote down what parking costs,
-            whether you can get a meal, and when the ticket counter closes. Parking is free at 52 of the 98 airports
-            that publish a price. Food is harder to count on. At a lot of these airports, lunch needs to happen
-            before you leave town.
+            We read the websites of 100 small airports in December 2026. Parking is free at 52 of the 98
+            that publish a price. Restaurants past security are rare: we could confirm one at 23 airports, and
+            every one of those 23 has more than one airline.
           </p>
         </header>
 
         <section className="study-stats" aria-label="Headline findings">
           <div className="study-stat"><b>52</b><span>Parking is free at 52 of these airports.</span></div>
-          <div className="study-stat"><b>0</b><span>No one-airline airport has a restaurant past security.</span></div>
+          <div className="study-stat"><b>0</b><span>None of the airports with a single airline has a restaurant past security.</span></div>
           <div className="study-stat"><b>66</b><span>Sixty-six of the 100 airports have only one airline.</span></div>
-          <div className="study-stat"><b>1 hour</b><span>At 26 airports, that&rsquo;s all the time they ask for before departure.</span></div>
+          <div className="study-stat"><b>1 hour</b><span>26 airports ask you to arrive an hour before your flight.</span></div>
         </section>
 
         <section className="study-card">
-          <h2>Parking is usually free in one-airline towns</h2>
+          <h2>Parking is usually free where one airline flies</h2>
           <p>
-            At the 46 airports that charge, the cheapest lot costs $9 a day at the median. Eighty-three airports charge $10 or less, including the free ones. <G code="MEI">Meridian, Mississippi</G> is the cheapest paid lot in the set at $2 a
-            night, free by day, with an envelope on your windshield if you&rsquo;d rather pay by check. At the other
-            end, <G code="DLH">Duluth</G> and <G code="FCA">Kalispell</G> have the most expensive cheapest lots, at $15 a day.
+            The other 46 airports charge for parking. Half of them charge $9 a day or less for their cheapest
+            lot. <G code="MEI">Meridian, Mississippi</G> charges the least: parking is free during the day and $2
+            overnight, and they leave an envelope on your windshield if you want to pay by check.
+            {' '}<G code="DLH">Duluth</G> and <G code="FCA">Kalispell</G> charge the most. Their cheapest lots are $15 a day.
           </p>
           <div className="study-bars">
-            <Bar label="One-airline airports with free parking " value={47} max={65} tone="good" />
-            <Bar label="Multi-airline airports with free parking " value={5} max={65} />
-            <Bar label="Parking costs $10 a day or less" value={83} max={98} tone="good" />
+            <Bar label="Free parking, one airline (47 of 65)" value={47} max={65} tone="good" />
+            <Bar label="Free parking, more than one airline (5 of 33)" value={5} max={65} />
+            <Bar label="$10 a day or less, free lots included (83 of 98)" value={83} max={98} tone="good" />
           </div>
           <p>
-            Some free lots have time limits. <G code="OGS">Ogdensburg</G> is free only
-            &ldquo;until further notice&rdquo; during its expansion, <G code="CDC">Cedar City</G> allows 90 days. Several airports ask for a form or a phone call if the car will stay more than two weeks.
+            Some free lots have time limits. <G code="CDC">Cedar City</G> allows 90 days.
+            {' '}<G code="OGS">Ogdensburg</G> says parking is free &ldquo;until further notice&rdquo; while the airport is being expanded. Several airports want a form or a phone call if your car will stay more than two weeks.
           </p>
         </section>
 
         <section className="study-card">
           <h2>Eat before security</h2>
           <p>
-            Our guides could confirm a restaurant past security at 23 airports and rule one out at 45. Smaller towns still have some good places to eat. <G code="GCK">Garden
+            23 airports have a restaurant or café past security. 45 definitely don't. The rest either don't say, or they mention food without saying which side of security it's on. <G code="GCK">Garden
             City&rsquo;s</G> Flight Deck, <G code="BFF">Scottsbluff&rsquo;s</G> ROMA Italian, and
             {' '}<G code="LEB">Lebanon&rsquo;s</G> brewpub all serve sit-down meals. You eat before you check in.
           </p>
           <div className="study-bars">
             <Bar label="Restaurant or café past security" value={23} max={100} tone="good" />
-            <Bar label="Food in the terminal, location not stated" value={22} max={100} />
-            <Bar label="Airport lists no food" value={14} max={100} tone="warm" />
+            <Bar label="Food somewhere, side not stated" value={22} max={100} />
+            <Bar label="No food listed" value={14} max={100} tone="warm" />
             <Bar label="Vending only" value={13} max={100} tone="warm" />
-            <Bar label="Food counter before security only" value={10} max={100} />
-            <Bar label="Airport site doesn't say" value={10} max={100} />
-            <Bar label="Grab-and-go only past security" value={5} max={100} />
+            <Bar label="Food counter, before security" value={10} max={100} />
+            <Bar label="Website says nothing about food" value={10} max={100} />
+            <Bar label="Grab-and-go past security, nothing else" value={5} max={100} />
           </div>
           <p className="study-note">
-            The remaining three are Meridian&rsquo;s free coffee, slushies and donuts, snacks for purchase at Moab,
-            and Escanaba, the only airport where the airport says there is no food for sale at all. At 22 airports, the website mentions food without saying which side of security it is on.
+            That leaves three airports. Meridian gives away coffee, slushies and donuts. Moab sells snacks.
+            Escanaba is the only airport that says outright that there's no food for sale.
           </p>
           <p>
             Two airports have free parking and a restaurant past security:
@@ -96,7 +96,7 @@ export default function SmallAirportStudyPage() {
         </section>
 
         <section className="study-card">
-          <h2>Watch the ticket-counter cutoff</h2>
+          <h2>Watch when the ticket counter closes</h2>
           <div className="study-bars">
             <Bar label="Arrive 60 minutes before departure" value={26} max={71} tone="good" />
             <Bar label="Arrive 75 minutes before" value={2} max={71} />
@@ -104,15 +104,18 @@ export default function SmallAirportStudyPage() {
             <Bar label="Arrive two hours before" value={14} max={71} />
           </div>
           <p>
-            No airport in the group recommends less than an hour. The two-hour airports are mostly the busier ones, with a few exceptions: at <G code="PQI">Presque Isle</G> a 140-seat JetBlue A220 boards
-            through a small old terminal, and at <G code="OGS">Ogdensburg</G> the same agents work the counter and
-            then boarding.
+            None of them suggests arriving less than an hour ahead. The airports that ask for two hours are
+            mostly the busier ones. There are exceptions. <G code="PQI">Presque Isle</G> boards a 140-seat JetBlue
+            A220 through a small old terminal. At <G code="OGS">Ogdensburg</G>, the same agents work the ticket
+            counter and then move to the gate.
           </p>
           <p>
-            Thirty-six airports publish a ticket-counter cutoff. It is 30 minutes before departure at 14 of them and 45 minutes at 21. Checked bags sometimes close before check-in does.
-            {' '}<G code="HYS">Hays</G> and <G code="LBL">Liberal</G> in Kansas both run check-in to 30 minutes
-            while checked bags close at 45. <G code="LBF">North Platte</G> publishes the most detailed schedule we found: counter and bag screening 90 to 45 minutes out, TSA opens 60 out and closes 15 out, boarding 25
-            out from Gate 1.
+            36 airports say when the ticket counter closes. At 14 of them it closes 30 minutes before departure.
+            At 21 it closes 45 minutes before. Checked bags sometimes stop earlier than check-in does.
+            {' '}<G code="HYS">Hays</G> and <G code="LBL">Liberal</G> in Kansas will check you in until 30 minutes
+            before the flight, but they stop taking bags at 45 minutes. <G code="LBF">North Platte</G> publishes
+            the most detailed schedule we found. The counter and bag screening run from 90 to 45 minutes before
+            departure. Security opens an hour ahead and closes 15 minutes ahead. Boarding starts 25 minutes ahead at Gate 1.
           </p>
         </section>
 
@@ -147,7 +150,7 @@ export default function SmallAirportStudyPage() {
             <div className="study-mini"><h3><G code="EKO">Elko</G></h3><p>If nobody&rsquo;s at the ticket counter, the instruction is to ring the bell.</p></div>
           </div>
           <p>
-            Rental cars are at the airport in 79 towns. At six airports the car has to be delivered, so reserve ahead: Parkersburg, Ogdensburg, Rutland, Alpena, Hattiesburg-Laurel and Riverton.
+            You can pick up a rental car at 79 of these airports. At six of them the car has to be delivered to you, so reserve ahead: Parkersburg, Ogdensburg, Rutland, Alpena, Hattiesburg-Laurel and Riverton.
           </p>
         </section>
 
@@ -183,9 +186,17 @@ export default function SmallAirportStudyPage() {
             guide. We chose those airports ourselves. They aren't a random sample of every small airport in the country, so we didn't rank states or regions.
           </p>
           <p>
-            When an airport site didn't answer a question, we left that airport out: Page has no parking section and Marquette publishes a rate table that contradicts
-            itself, so neither got a parking price. Parking prices were available for 98 airports. We could confirm or rule out a restaurant past security at 68. Seventy-one airports give an arrival time based on departure, 36 publish a counter cutoff, and 77 had a complete nonstop count; 43 of those 77 have one nonstop destination. Airport sites don't report Wi-Fi, gate counts, or security wait times consistently enough for a percentage. Airlines are
-            the brands listed in December 2026, seasonal flying included and flagged in the guides.
+            When an airport's website didn't answer a question, we left that airport out of that count. Page,
+            Arizona has no parking section at all. Marquette publishes a rate table that contradicts itself.
+            Neither one got a parking price.
+          </p>
+          <p>
+            That gives us parking prices for 98 airports. We could settle whether there's a restaurant past
+            security at 68. 71 airports tell you how early to arrive, and 36 say when the ticket counter closes.
+            For 77 airports we could count every nonstop destination, and 43 of those 77 have just one. Airport
+            websites don't cover Wi-Fi, gate counts, or security waits often enough to turn into a percentage.
+            We counted airlines by the brand name on the ticket in December 2026, seasonal flights included. The
+            guides say which flights are seasonal.
           </p>
           <p>
             These details change. Restaurant hours change often. DuBois and Bradford both

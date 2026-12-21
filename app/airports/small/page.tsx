@@ -45,9 +45,8 @@ export default function SmallAirportsPage() {
           </div>
         </header>
         <p className="sa-footnote" style={{ marginTop: 18 }}>
-          <strong>New:</strong> <a href="/airports/small/study">what we found when we checked them all</a> —
-          free parking at most of them, an hour often plenty, and not one one-airline airport with a
-          restaurant past security.
+          <strong>New:</strong> <a href="/airports/small/study">parking, food, and ticket counter hours at 100 small airports</a>.
+          Parking is free at 52 of them. Restaurants past security are rare.
         </p>
         <SmallAirportIndex guides={slim} />
         <p className="sa-footnote">
