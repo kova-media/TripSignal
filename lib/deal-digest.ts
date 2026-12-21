@@ -10,6 +10,7 @@ import { findAirportByCode } from '@/lib/airports';
 import { getDeals, getRecentDeals, type Deal } from '@/lib/deals';
 
 const FROM = 'TripSignal Alerts <alerts@tripsignal.travel>';
+const DIGEST_DEAL_LIMIT = 3;
 
 export function validEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
@@ -270,7 +271,9 @@ ${options.body}
 // the email really does leave from there.
 export function digestSubject(deals: DigestDeal[], windowDays: 7 | 30): string {
   const lead = deals[0];
-  const when = windowDays === 7 ? "This week's fare drops" : 'The latest fare drops';
+  const when = deals.length === 1
+    ? windowDays === 7 ? "This week's fare drop" : 'The latest fare drop'
+    : windowDays === 7 ? "This week's fare drops" : 'The latest fare drops';
   const rest = deals.length > 1 ? `, plus ${deals.length - 1} more` : '';
   const oneOrigin = deals.every((deal) => deal.origin === lead.origin);
   if (oneOrigin && deals.length > 1) {
@@ -281,10 +284,17 @@ export function digestSubject(deals: DigestDeal[], windowDays: 7 | 30): string {
 
 export function renderWeeklyDealsDigest(deals: DigestDeal[], windowDays: 7 | 30, unsubscribe: string): { subject: string; html: string; text: string } {
   const subject = digestSubject(deals, windowDays);
-  const headline = windowDays === 7 ? 'Fares that fell this week.' : 'The latest fares that fell.';
-  const intro = windowDays === 7
-    ? 'The biggest drops TripSignal spotted in the last 7 days. Every one is a real fare from a live check, with the dates you would fly and the day we saw it.'
-    : 'Nothing dropped in the last 7 days, so these are the latest drops TripSignal has spotted. Every one is a real fare from a live check, with the dates you would fly and the day we saw it.';
+  const single = deals.length === 1;
+  const headline = single
+    ? windowDays === 7 ? 'The fare that fell this week.' : 'The latest fare that fell.'
+    : windowDays === 7 ? 'Fares that fell this week.' : 'The latest fares that fell.';
+  const intro = single
+    ? windowDays === 7
+      ? 'The biggest drop TripSignal spotted in the last 7 days. It is a real fare from a live check, with the dates you would fly and the day we saw it.'
+      : 'Nothing dropped in the last 7 days, so this is the latest drop TripSignal has spotted. It is a real fare from a live check, with the dates you would fly and the day we saw it.'
+    : windowDays === 7
+      ? 'The biggest drops TripSignal spotted in the last 7 days. Every one is a real fare from a live check, with the dates you would fly and the day we saw it.'
+      : 'Nothing dropped in the last 7 days, so these are the latest drops TripSignal has spotted. Every one is a real fare from a live check, with the dates you would fly and the day we saw it.';
   const cards = deals
     .map((deal, index) => `<tr><td style="padding-bottom:14px">${dealCard(deal, index === 0)}</td></tr>`)
     .join('');
@@ -305,7 +315,7 @@ export function renderWeeklyDealsDigest(deals: DigestDeal[], windowDays: 7 | 30,
       <tr><td style="padding:26px 2px 30px">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#10161d;border:1px solid ${CARD_LINE};border-radius:20px"><tr><td style="padding:22px 24px">
           <div style="color:${TEXT};font-size:18px;line-height:24px;font-weight:800;letter-spacing:-.02em">Stop checking flight prices.</div>
-          <p style="margin:9px 0 0;color:${SOFT};font-size:14px;line-height:22px">These are the drops we happened to spot. Set a watch for the trip you actually want, with the price you would pay, and TripSignal keeps checking it for you.</p>
+          <p style="margin:9px 0 0;color:${SOFT};font-size:14px;line-height:22px">${single ? 'This is the drop we happened to spot.' : 'These are the drops we happened to spot.'} Set a watch for the trip you actually want, with the price you would pay, and TripSignal keeps checking it for you.</p>
           <div style="margin-top:16px"><a href="https://tripsignal.travel/alerts" style="color:${BLUE};text-decoration:none;font-size:14px;line-height:19px;font-weight:700">Watch a route free&nbsp;&nbsp;→</a></div>
         </td></tr></table>
       </td></tr>`,
@@ -376,7 +386,13 @@ async function loadDigestDeals(): Promise<{ deals: DigestDeal[]; windowDays: 7 |
     windowDays = 30;
   }
   if (rows.length === 0) return null;
-  return { deals: await withCities(rows), windowDays };
+  // Three fares, tops (Damian, Dec 21, 2026: ten was too many). The cap
+  // lives here, in the email's own loader, on purpose: getDeals() also
+  // feeds /deals, the airport hubs, RSS, the embed and the per-airport
+  // feeds, and none of those should shrink because the email did. The
+  // query already sorts by drop percentage, so slicing keeps the three
+  // biggest drops in whichever window we landed in.
+  return { deals: await withCities(rows.slice(0, DIGEST_DEAL_LIMIT)), windowDays };
 }
 
 export async function sendWeeklyDealsDigest(): Promise<{ sent: number; deals: number }> {
