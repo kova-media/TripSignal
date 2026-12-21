@@ -4354,7 +4354,7 @@
     "q": "Can I take a bus to Liberal Mid-America Regional Airport?"
    },
    {
-    "a": "At least one hour before departure, with checked bags by 45 minutes before and check-in complete 30 minutes before, per the December 2026 timetable. The terminal opens at 4:00 a.m. Central. TSA opens one hour before the first departure and closes one hour before the last departure.",
+    "a": "At least one hour before departure, with checked bags by 45 minutes before and check-in complete 30 minutes before, per the December 2026 timetable. Airport Director Chance Plett confirmed on December 21, 2026 that they advise arriving at least one hour before the flight.",
     "q": "How early should I arrive at LBL?"
    },
    {
@@ -4422,7 +4422,7 @@
     "heading": "How much is parking at Liberal Mid-America Regional Airport (LBL)?",
     "id": "parking",
     "paragraphs": [
-     "Just navigate by the signs rather than an old aerial photo. A May 2026 city update recorded a new terminal parking lot immediately east of the previous location, so a saved pin may point at the old spot. Call 620-626-0188 before you leave a car for an unusually long trip."
+     "Just navigate by the signs rather than an old aerial photo. A May 2026 city update recorded a new terminal parking lot immediately east of the previous location, so a saved pin may point at the old spot. Call 620-626-0188 before you leave a car for an unusually long trip. Airport Director Chance Plett confirmed on December 21, 2026 that parking is free."
     ],
     "shortAnswer": "Free, and near the terminal, so the car can sit there the whole trip without a bill waiting.",
     "sources": [
@@ -4463,14 +4463,12 @@
     "bullets": [
      "Arrive: at least 60 minutes before departure",
      "Checked bags: 45 minutes before departure",
-     "Check-in complete: 30 minutes before departure",
-     "Terminal opens: 4:00 a.m. Central",
-     "TSA: opens one hour before the first departure, closes one hour before the last departure"
+     "Check-in complete: 30 minutes before departure"
     ],
     "heading": "How early should you arrive at Liberal Mid-America Regional Airport (LBL)?",
     "id": "arrival",
     "paragraphs": [
-     "Work that backwards for the 6:15 a.m. flight and you're in the Glenn L. Martin Air Terminal by 5:15 a.m., bags handled by 5:30. The terminal building opens at 4:00 a.m. Central. TSA opens one hour before the first departure and closes one hour before the last departure, so on the last flight of the day, get through security before TSA closes instead of counting on the 45-minute bag deadline. If the flight's delayed, ask United whether the counter still closes on the original clock before you decide to wait it out in town. Airport Director Chance Plett checked this guide on December 21, 2026 and gave us the TSA and terminal hours."
+     "Work that backwards for the 6:15 a.m. flight and you're in the Glenn L. Martin Air Terminal by 5:15 a.m., bags handled by 5:30. If the flight's delayed, ask United whether the counter still closes on the original clock before you decide to wait it out in town. Airport Director Chance Plett confirmed on December 21, 2026 that they advise arriving at least one hour before the flight."
     ],
     "shortAnswer": "Be inside at least an hour before departure. Bags by 45 minutes out, check-in complete 30 minutes out, per the December 2026 timetable, so the morning stays simple.",
     "sources": [
@@ -4493,7 +4491,7 @@
     "heading": "How do you get to Liberal Mid-America Regional Airport (LBL) without a car?",
     "id": "getting-there",
     "paragraphs": [
-     "For a 6:15 a.m. departure, a late evening arrival or a weekend trip, you'll want a car or a ride from someone, since the bus runs weekday daytime hours. The museum has its own stop two minutes later, so be clear about which one you need. Service also stops on New Year's Day, Good Friday, Memorial Day, the 4th of July, Labor Day, Thanksgiving, Black Friday and Christmas Day."
+     "For a 6:15 a.m. departure, a late evening arrival or a weekend trip, you'll want a car or a ride from someone, since the bus runs weekday daytime hours. The museum has its own stop two minutes later, so be clear about which one you need. Service also stops on New Year's Day, Good Friday, Memorial Day, the 4th of July, Labor Day, Thanksgiving, Black Friday and Christmas Day. Airport Director Chance Plett confirmed the weekday hours and the :36 airport stop on December 21, 2026 and sent the city's bus schedule page, linked below."
     ],
     "shortAnswer": "Weekdays, yes, for a dollar. The CityBus Orange Route stops at the terminal at :36 past the hour, Monday through Friday 6 a.m. to 6 p.m.",
     "sources": [
@@ -4504,6 +4502,10 @@
      {
       "label": "Liberal City Bus Orange schedule",
       "url": "http://sites.gtfs.zone/liberal-city-bus/orange/"
+     },
+     {
+      "label": "City of Liberal bus schedule",
+      "url": "https://cityofliberal.org/595/Bus-Schedule-Webpage"
      }
     ]
    },
