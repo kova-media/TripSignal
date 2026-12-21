@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { subscribeDealsEmail, validEmail } from '@/lib/deal-digest';
+import { subscribeDealsEmail, validEmail, renderDealsWelcome } from '@/lib/deal-digest';
 import { getResend } from '@/lib/email';
 
 // Sign up for the weekly deals email. No account needed — just an email.
@@ -21,13 +21,7 @@ export async function POST(request: NextRequest) {
         await getResend().emails.send({
           from: 'TripSignal Alerts <alerts@tripsignal.travel>',
           to: email.trim().toLowerCase(),
-          subject: "You're on the TripSignal deals list",
-          html: `<div style="font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:24px">
-            <h1 style="font-size:22px;margin:0 0 8px">TripSignal</h1>
-            <p style="font-size:15px;line-height:1.6">You're on the list. Every Monday we'll email you the biggest fare drops we spotted — real fares from live checks, no made-up deals.</p>
-            <p><a href="https://tripsignal.travel/deals">See this week's deals</a></p>
-          </div>`,
-          text: `You're on the TripSignal deals list. Every Monday we'll email you the biggest fare drops we spotted.\n\nSee this week's deals: https://tripsignal.travel/deals`,
+          ...renderDealsWelcome(),
         });
       } catch {
         // The signup counts even if the welcome email fails.
