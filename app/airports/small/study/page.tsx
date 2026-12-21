@@ -208,6 +208,34 @@ export default function SmallAirportStudyPage() {
         </section>
       </article>
       <SiteFooter />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: 'Parking, food, and ticket counter hours at 100 small U.S. airports',
+        description:
+          "TripSignal read the websites of 100 small commercial airports in the United States in December 2026 and counted what they publish. The study covers daily parking prices and whether parking is free, food in the terminal and whether there's a restaurant past security, recommended arrival times, ticket counter and checked bag cutoffs, the number of airlines and nonstop destinations, and rental cars. Parking is free at 52 of the 98 airports that publish a price, 66 of the 100 have only one airline, and none of those single-airline airports has a restaurant past security that we could confirm. When an airport's website didn't answer a question, that airport stayed out of that count, so the denominators differ by field and the page states each one. The airports were chosen by TripSignal and aren't a random sample. Facts for each airport sit in its linked guide, with the date it was checked and sources under each section.",
+        url: 'https://tripsignal.travel/airports/small/study',
+        creator: { '@type': 'Organization', name: 'TripSignal', url: 'https://tripsignal.travel/' },
+        publisher: { '@id': 'https://tripsignal.travel/#organization' },
+        keywords: ['small airports', 'airport parking prices', 'Essential Air Service', 'regional airports', 'ticket counter hours', 'United States'],
+        spatialCoverage: { '@type': 'Place', name: 'United States' },
+        temporalCoverage: '2026-12',
+        datePublished: '2026-12-21',
+        isAccessibleForFree: true,
+        measurementTechnique:
+          "Each airport was checked against its own website first, on December 18, 2026, with sources recorded under each section of its guide. Fields an airport doesn't publish were left out of that field's count rather than estimated.",
+        variableMeasured: [
+          'Daily parking price and whether parking is free',
+          'Food in the terminal, including restaurants past security',
+          'Recommended arrival time before departure',
+          'Ticket counter and checked bag cutoffs',
+          'Number of airlines and nonstop destinations',
+          'Rental cars at the terminal',
+        ],
+        // No license and no distribution here. Damian hasn't chosen a
+        // license yet and the CSV isn't published, so the markup claims
+        // neither. Add both when he decides.
+      }} />
       <JsonLd data={breadcrumbJsonLd([
         { name: 'Home', path: '/' },
         { name: 'Small airport guides', path: '/airports/small' },

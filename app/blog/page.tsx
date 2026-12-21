@@ -9,6 +9,7 @@ import Image from 'next/image';
 import { TOPIC_PHOTOS, topicPhotoUrl } from '@/lib/topic-photos';
 import { CITY_PHOTOS, cityPhotoUrl } from '@/lib/city-photos';
 import { pageMetadata } from '@/lib/seo';
+import { BLOG_POSTS } from '@/lib/blog-posts';
 
 export const metadata: Metadata = pageMetadata({
   title: "Blog",
@@ -16,65 +17,18 @@ export const metadata: Metadata = pageMetadata({
   path: "/blog",
   type: 'article',
 });
+metadata.alternates = {
+  ...metadata.alternates,
+  types: { 'application/rss+xml': [{ url: '/blog/rss.xml', title: 'TripSignal blog and airport guide updates' }] },
+};
 
-const posts = [
-  {
-    href: '/blog/how-to-set-a-target-price',
-    photo: 'how-to-set-a-target-price',
-    title: 'How to set a target price for your fare alert',
-    description: 'Too low and the alert never fires. Too high and it fires on an ordinary fare. How to pick the number in between.',
-    date: 'December 21, 2026',
-  },
-  {
-    href: '/blog/cheapest-month-to-fly-to-las-vegas',
-    photo: null,
-    title: 'Cheapest month to fly to Las Vegas',
-    description: 'It depends where you fly from. What our own fare checks show so far, with sample sizes, and where to see the live data.',
-    date: 'December 15, 2026',
-  },
-  {
-    href: '/blog/flight-price-dropped-after-booking',
-    photo: 'flight-price-dropped-after-booking',
-    title: 'Flight price dropped after booking? Do this',
-    description: 'Sometimes the difference is yours to claim as credit. Sometimes it is gone. How to tell, fast.',
-    date: 'December 15, 2026',
-  },
-  {
-    href: '/blog/what-to-do-on-a-long-layover',
-    photo: 'what-to-do-on-a-long-layover',
-    title: 'What to do on a long layover',
-    description: 'A long layover is either a free city visit or an expensive mistake. The arithmetic that decides which.',
-    date: 'December 15, 2026',
-  },
-  {
-    href: '/blog/cheapest-flight-different-airport',
-    photo: 'cheapest-flight-different-airport',
-    title: 'The cheapest flight might leave from a different airport',
-    description: 'If you only ever check your closest airport, you may be paying more than you need to. Here is how to check nearby airports without fooling yourself.',
-    date: 'December 14, 2026',
-  },
-  {
-    href: '/blog/before-you-book-that-cheap-fare',
-    photo: 'before-you-book-that-cheap-fare',
-    title: 'Before you book that cheap fare, check these five things',
-    description: 'A low fare is only a good deal if the ticket actually works for your trip. Five things worth checking before you pay.',
-    date: 'December 7, 2026',
-  },
-  {
-    href: '/blog/why-flight-prices-change',
-    photo: 'why-flight-prices-change',
-    title: 'Why flight prices change every day',
-    description: 'The same seat can cost three different prices in a week. Here\u2019s what\u2019s moving it, and what you can actually do about it.',
-    date: 'November 30, 2026',
-  },
-  {
-    href: '/blog/when-your-fare-alert-fires',
-    photo: 'when-your-fare-alert-fires',
-    title: 'What to do when your fare alert fires',
-    description: 'Your alert just fired and the fare is under your target. Here\u2019s how to turn that email into a booked ticket, fast.',
-    date: 'November 30, 2026',
-  },
-];
+const posts = BLOG_POSTS.map((post) => ({
+  href: `/blog/${post.slug}`,
+  photo: post.photo,
+  title: post.title,
+  description: post.description,
+  date: new Date(`${post.date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
+}));
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
@@ -97,7 +51,7 @@ export default function BlogPage() {
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Blog</h1>
-          <p>Notes on flight prices, fare alerts, and booking smarter.</p>
+          <p>Notes on flight prices, fare alerts, and booking smarter. <a href="/blog/rss.xml">Subscribe by RSS</a> for new posts and airport guide updates.</p>
         </header>
         <div className="legal-body listing-body">
           {(() => {

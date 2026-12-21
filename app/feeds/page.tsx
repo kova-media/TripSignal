@@ -66,7 +66,9 @@ export default async function FeedsPage() {
           </CollapsibleGrid>
           <p>
             Want every airport at once? The <a href="/rss.xml">main fare-drop feed</a> covers
-            all of them. Prefer email? <a href="/alerts">Create a watch</a> and we will email
+            all of them. There's also a{' '}
+            <a href="/blog/rss.xml">blog and airport guide feed</a> for new posts and guide
+            updates, if you'd rather read than watch prices. Prefer email? <a href="/alerts">Create a watch</a> and we will email
             you when a fare drops under your target. Browse the{' '}
             <a href="/deals">full deals list</a> or the <a href="/deal-map">Deal Map</a>.
           </p>

@@ -91,6 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="toolfound-domain-verification" content="toolfound-verify=35fd548e50873c65e8a68197fad21edd4eed91fb18a9a81e" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <link rel="alternate" type="application/rss+xml" title="TripSignal fare drops" href="/rss.xml" />
+        <link rel="alternate" type="application/rss+xml" title="TripSignal blog and airport guide updates" href="/blog/rss.xml" />
         {/* Google Analytics 4 (Dec 7, Damian approved) — Measurement ID G-V8SS8BQLME */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-V8SS8BQLME" />
         <script
