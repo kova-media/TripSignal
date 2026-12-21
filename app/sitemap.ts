@@ -324,6 +324,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
+    {
+      url: `${base}/airports/small/study`,
+      lastModified: '2026-12-21',
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
     // Practical small-airport guides (Dec 18, 2026 strategy).
     ...SMALL_AIRPORT_GUIDES.map((g) => ({
       url: `${base}/airports/${g.code}/guide`,

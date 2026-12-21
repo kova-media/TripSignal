@@ -44,6 +44,11 @@ export default function SmallAirportsPage() {
             <span><GuideIcon name="plane" size={19} />Who actually flies there?</span>
           </div>
         </header>
+        <p className="sa-footnote" style={{ marginTop: 18 }}>
+          <strong>New:</strong> <a href="/airports/small/study">what we found when we checked them all</a> —
+          free parking at most of them, an hour often plenty, and not one one-airline airport with a
+          restaurant past security.
+        </p>
         <SmallAirportIndex guides={slim} />
         <p className="sa-footnote">
           Flying from a bigger field? See <a href="/airports">every airport we track fares for</a>,
