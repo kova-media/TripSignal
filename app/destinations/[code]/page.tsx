@@ -137,7 +137,7 @@ export default async function DestinationPage({ params }: { params: Promise<Para
           <p>
             {record?.name ? `${record.name}. ` : ''}
             Fare drops into {code} and the cheapest origins to fly in from — every fare below is
-            an economy round trip TripSignal actually checked, with the date we saw it. We
+            an economy round trip TripSignal checked, with the date we saw it. We
             don&rsquo;t sell tickets; set a watch and we&rsquo;ll email you when the fare drops.
           </p>
         </header>

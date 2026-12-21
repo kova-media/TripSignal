@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Small airport guides: food, parking and when to arrive',
   description:
-    'Practical guides to small US airports the big travel sites skip. Whether there is food, what parking costs, which airlines fly there, and how early you really need to arrive.',
+    'Practical guides to small US airports the big travel sites skip. Whether there is food, what parking costs, which airlines fly there, and how early to arrive.',
   path: '/airports/small',
   image: {
     url: '/og/airports/small.jpg',

@@ -113,7 +113,7 @@ export default async function CheapestMonthRoutePage({ params }: { params: Promi
           </h1>
           <p>
             {fromName} to {toName}, economy round trip. Fares are grouped by the month the flight
-            departs, from checks TripSignal actually ran — no estimates, no made-up prices. A month
+            departs, from checks TripSignal actually ran. A month
             needs at least {MONTH_RANK_MIN_OBSERVATIONS} checks before we rank it.
           </p>
         </header>

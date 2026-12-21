@@ -97,7 +97,7 @@ export default function BlogPage() {
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Blog</h1>
-          <p>Notes on flight prices, fare alerts, and booking smarter. No hype, just what works.</p>
+          <p>Notes on flight prices, fare alerts, and booking smarter.</p>
         </header>
         <div className="legal-body listing-body">
           {(() => {

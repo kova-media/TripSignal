@@ -13,7 +13,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "Cheap flights to popular destinations",
-  description: "Cheap flights to every destination TripSignal tracks: cheapest economy round-trip fares we have actually checked, fare drops.",
+  description: "Cheap flights to every destination TripSignal tracks: cheapest economy round-trip fares we have checked, fare drops.",
   path: "/destinations",
 });
 
@@ -69,7 +69,7 @@ export default async function DestinationsPage() {
           <h1>Cheap flights to…</h1>
           <p>
             Every destination TripSignal tracks, cheapest observed fare first. Fares are economy
-            round trips we actually checked in the last 30 days — no estimates, and we don&rsquo;t
+            round trips we checked in the last 30 days, and we don&rsquo;t
             sell tickets; set a watch and we&rsquo;ll email you when the fare drops.
           </p>
         </header>

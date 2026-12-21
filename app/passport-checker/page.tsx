@@ -38,7 +38,7 @@ export default function PassportCheckerPage() {
           <PassportCheckerForm />
 
           <div className="explain-grid">
-          <details className="explain"><summary>The 6-month rule, explained</summary>
+          <details className="explain"><summary>How the 6-month rule works</summary>
 <p>
             A long list of countries requires your passport to be valid for at least six months
             beyond your arrival — or beyond your departure from that country. The rule exists so

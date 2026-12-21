@@ -43,7 +43,7 @@ export default function WhenToBookGuidePage() {
         <header className="legal-heading">
           <p className="section-kicker">TripSignal guides</p>
           <h1>When to book flights for the lowest fare</h1>
-          <p>There&rsquo;s no magic day. But there are patterns worth knowing — and a way to stop guessing.</p>
+          <p>There&rsquo;s no magic day. But there are patterns that show up in fare data.</p>
         </header>
         <ArticleHero slug="when-to-book" />
         <div className="legal-body">

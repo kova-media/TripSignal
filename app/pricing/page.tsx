@@ -54,7 +54,7 @@ export default function PricingPage() {
           </section>
           </div>
           <section className="info-card" style={{ marginTop: 18 }}>
-            <h2>Free and Pro, exactly</h2>
+            <h2>Free and Pro compared</h2>
             <p>Two things differ: how many watches you can start, and whether checks can run daily. Every search costs us real credits, so free checks run weekly at most. Everything else below works the same on both plans, and we&rsquo;d rather say that plainly than pad the table.</p>
             <div style={{ overflowX: 'auto' }}>
             <table className="plan-table">

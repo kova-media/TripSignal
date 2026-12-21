@@ -104,7 +104,7 @@ export default function GuidesPage() {
         <header className="legal-heading">
           <p className="section-kicker">TripSignal</p>
           <h1>Flight deal guides</h1>
-          <p>Practical advice on finding cheap flights and booking at the right time. No hype — just what works.</p>
+          <p>Practical advice on finding cheap flights and booking at the right time.</p>
         </header>
         <div className="legal-body listing-body">
           <div className="article-grid">

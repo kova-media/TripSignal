@@ -55,7 +55,7 @@ export default function PrivacyPage() {
 
           <h2>8. Cookies, sessions and analytics</h2>
           <p>TripSignal may use cookies or similar browser storage mechanisms that are necessary to keep you signed in, maintain sessions, remember service preferences, and protect the service. Disabling required browser storage may prevent parts of the service from working correctly.</p>
-          <p>We also run our own analytics, on our own server, so we can tell which pages and tools people actually use without handing that question to an ad company. Here is what it does, plainly:</p>
+          <p>We also run our own analytics, on our own server, so we can tell which pages and tools people use without handing that question to an ad company. Here is what it does:</p>
           <ul>
             <li>Your browser invents a random anonymous id and keeps it in browser storage, along with a second id for the current visit that disappears when you close the tab. We store only a one-way hash of the anonymous id, so the value in our database can&rsquo;t be turned back into the id in your browser. Clearing your browser storage erases it, and the next visit simply looks like a new visitor.</li>
             <li>We record the page path, the tool or filter you used, the referring site or campaign tags that brought you in, your device type, browser, operating system and screen width, and whether a watch, account or subscription was created. A quiet once-a-minute signal while a page is visible tells us how many people are on the site right now.</li>

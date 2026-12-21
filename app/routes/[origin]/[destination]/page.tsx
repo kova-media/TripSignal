@@ -170,7 +170,7 @@ export default async function RoutePage({ params }: { params: Promise<Params> })
         <header className="legal-heading">
           <p className="section-kicker">TripSignal · Price history</p>
           <h1>{o} → {d}</h1>
-          <p>{fromName} to {toName}, economy round trip. Every fare below is one TripSignal actually checked — no estimates, no made-up prices.</p>
+          <p>{fromName} to {toName}, economy round trip. Every fare below is one TripSignal checked.</p>
         </header>
         <div className="legal-body">
           {!stats || !latest ? (

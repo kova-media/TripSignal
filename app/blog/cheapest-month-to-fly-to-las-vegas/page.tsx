@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "Cheapest month to fly to Las Vegas",
-  description: "Cheapest month to fly to Las Vegas, from fares TripSignal actually checked: January leads from Kansas City so far. Live route data inside.",
+  description: "Cheapest month to fly to Las Vegas, from fares TripSignal checked: January leads from Kansas City so far. Live route data inside.",
   path: "/blog/cheapest-month-to-fly-to-las-vegas",
   type: 'article',
   image: articleOgImage('cheapest-month-to-fly-to-las-vegas'),
@@ -21,7 +21,7 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Cheapest month to fly to Las Vegas',
-  description: 'Cheapest month to fly to Las Vegas, from fares TripSignal actually checked, with sample sizes shown.',
+  description: 'Cheapest month to fly to Las Vegas, from fares TripSignal checked, with sample sizes shown.',
   datePublished: '2026-12-15',
   mainEntityOfPage: 'https://tripsignal.travel/blog/cheapest-month-to-fly-to-las-vegas',
   url: 'https://tripsignal.travel/blog/cheapest-month-to-fly-to-las-vegas',

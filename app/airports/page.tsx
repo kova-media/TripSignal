@@ -12,7 +12,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "Airports we track: fares and lounges",
-  description: "Every airport TripSignal tracks, with current fare drops, the cheapest destinations we have actually checked, and lounge counts. Pick your airport.",
+  description: "Every airport TripSignal tracks, with current fare drops, the cheapest destinations we have checked, and lounge counts. Pick your airport.",
   path: "/airports",
 });
 
@@ -42,7 +42,7 @@ export default async function AirportsPage() {
           <h1>Airports we track</h1>
           <p>
             Fare drops, cheapest destinations and lounges for every airport TripSignal watches.
-            Every fare is one we actually checked — no estimates.
+            Every fare is one we checked.
           </p>
         </header>
         <div className="legal-body">
@@ -61,7 +61,7 @@ export default async function AirportsPage() {
           </CollapsibleGrid>
           <p>
             Flying from a small field instead? Our <a href="/airports/small">small airport guides</a> cover
-            food, parking prices and how early you really need to arrive. Flying from somewhere else? Set a <a href="/alerts">fare watch</a> from any airport,
+            food, parking prices and how early to arrive. Flying from somewhere else? Set a <a href="/alerts">fare watch</a> from any airport,
             browse this week&rsquo;s <a href="/deals">fare drops</a>, or flip it around and see
             the cheapest ways into a place on the <a href="/destinations">destination pages</a>.
           </p>

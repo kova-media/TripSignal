@@ -112,7 +112,7 @@ export default async function AirportHubPage({ params }: { params: Promise<Param
           <p>
             {record?.name ? `${record.name}. ` : ''}
             Fare drops, cheapest destinations and lounges — every fare below is one TripSignal
-            actually checked, economy round trip.
+            checked, economy round trip.
           </p>
         </header>
         <CityHero code={code} label={`${city} (${code})`} />
