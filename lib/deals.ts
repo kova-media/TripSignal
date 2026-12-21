@@ -133,6 +133,35 @@ function dealsSql() {
 
 const DEALS_SQL = dealsSql();
 
+// Homepage hero pick. "Today" is the America/Chicago calendar day, the
+// same day boundary the analytics and deals digest already use. The
+// biggest percentage drop recorded today wins; when nothing qualifying
+// was recorded today, the most recent qualifying drop is returned with
+// isToday false so the card can date it instead of calling it today's.
+// Pure function over already-collected deals — no fare search runs here.
+export function pickDealOfTheDay(deals: Deal[], now: Date = new Date()): { deal: Deal; isToday: boolean } | null {
+  if (!deals.length) return null;
+  const dayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const today = dayFmt.format(now);
+  const todays = deals.filter((deal) => dayFmt.format(new Date(deal.observedAt)) === today);
+  if (todays.length) {
+    const deal = [...todays].sort((a, b) => b.dropPercent - a.dropPercent || +new Date(b.observedAt) - +new Date(a.observedAt))[0];
+    return { deal, isToday: true };
+  }
+  const deal = [...deals].sort((a, b) => +new Date(b.observedAt) - +new Date(a.observedAt) || b.dropPercent - a.dropPercent)[0];
+  return { deal, isToday: false };
+}
+
+// Same qualifying rules and 30-day window as getRecentDeals, but every
+// deduped drop is returned so today's biggest and the most recent are
+// both in the set even when older drops are larger. Reads stored
+// observations only; spends no fare search credits.
+export async function getDealOfTheDay(): Promise<{ deal: Deal; isToday: boolean } | null> {
+  await ensureSchema();
+  const result = await getDb().query<Deal>(DEALS_SQL, [null, null, 30, 10000]);
+  return pickDealOfTheDay(result.rows.map((row) => ({ ...row, lowest30d: false })));
+}
+
 export async function getDeals(filters?: { origin?: string; cabin?: string }): Promise<Deal[]> {
   await ensureSchema();
   const [result, lowest] = await Promise.all([

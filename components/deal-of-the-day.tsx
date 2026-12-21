@@ -1,4 +1,4 @@
-import { getDeals, getRecentDeals, type Deal } from '@/lib/deals';
+import { getDealOfTheDay, type Deal } from '@/lib/deals';
 
 function countryName(code: unknown) {
   const value = String(code ?? '').trim().toUpperCase();
@@ -47,32 +47,35 @@ function watchHref(deal: Deal) {
   return `/alerts?${params.toString()}`;
 }
 
-// The single biggest fare drop spotted recently, shown in the homepage
-// hero. Renders nothing when there is no deal to show — the hero stands
-// on its own. Any fetch failure also renders nothing, never an error.
+// The biggest percentage fare drop recorded today (America/Chicago),
+// shown in the homepage hero. When nothing qualifying was recorded
+// today, the most recent drop shows instead, labeled with its date and
+// never as today's deal. Renders nothing when there is no deal to
+// show — the hero stands on its own. Any fetch failure also renders
+// nothing, never an error.
 export default async function DealOfTheDay() {
-  let deal: Deal | null = null;
+  let picked: { deal: Deal; isToday: boolean } | null = null;
   try {
-    const deals = await getDeals();
-    deal = deals[0] ?? null;
-    if (!deal) deal = (await getRecentDeals())[0] ?? null;
+    picked = await getDealOfTheDay();
   } catch {
-    deal = null;
+    picked = null;
   }
-  if (!deal) return null;
+  if (!picked) return null;
+  const { deal, isToday } = picked;
 
   const watch = watchHref(deal);
   const dates = dateRangeLabel(deal);
+  const spotted = new Date(deal.observedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Chicago' });
 
   return (
     <div className="deal-day">
-      <p className="deal-day-kicker">Deal of the day</p>
+      <p className="deal-day-kicker">{isToday ? 'Deal of the day' : 'Latest fare drop'}</p>
       <p className="deal-day-route">
         {deal.origin} → {destinationLabel(deal)} · {priceLabel(deal.latestPrice)}{' '}
         <s>{priceLabel(deal.previousPrice)}</s> <strong>−{deal.dropPercent}%</strong>
       </p>
       {dates ? <p className="deal-day-dates">Fly {dates} · {deal.tripType === 'one-way' ? 'One way' : 'Round trip'}{deal.airlines ? ` · ${deal.airlines}` : ''}{deal.stops != null ? (deal.stops === 0 ? ' · Nonstop' : ` · ${deal.stops} stop${deal.stops === 1 ? '' : 's'}`) : ''}</p> : null}
-      <p className="deal-day-dates">Spotted {new Date(deal.observedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}. A sighting, not a live quote, so it can be gone by the time you look.</p>
+      <p className="deal-day-dates">{isToday ? `Spotted today, ${spotted}.` : `Most recent drop, spotted ${spotted}.`} A sighting, not a live quote, so it can be gone by the time you look.</p>
       <p className="deal-day-actions">
         {watch ? <a className="button button-primary" href={watch}>Watch this fare</a> : null}
         {deal.destinationMode === 'airport' ? <a className="text-link" href={`/routes/${deal.origin}/${deal.destination.toUpperCase()}`}>Price history</a> : null}
