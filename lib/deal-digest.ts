@@ -366,17 +366,25 @@ export function renderDealsWelcome(): { subject: string; html: string; text: str
   };
 }
 
-export async function sendWeeklyDealsDigest(): Promise<{ sent: number; deals: number }> {
-  const subscribers = await listDealSubscribers();
-  if (subscribers.length === 0) return { sent: 0, deals: 0 };
+// Stored sightings only — getDeals/getRecentDeals query fare_observations,
+// so neither the live send nor a test spends search credits.
+async function loadDigestDeals(): Promise<{ deals: DigestDeal[]; windowDays: 7 | 30 } | null> {
   let rows = await getDeals();
   let windowDays: 7 | 30 = 7;
   if (rows.length === 0) {
     rows = await getRecentDeals();
     windowDays = 30;
   }
-  if (rows.length === 0) return { sent: 0, deals: 0 };
-  const deals = await withCities(rows);
+  if (rows.length === 0) return null;
+  return { deals: await withCities(rows), windowDays };
+}
+
+export async function sendWeeklyDealsDigest(): Promise<{ sent: number; deals: number }> {
+  const subscribers = await listDealSubscribers();
+  if (subscribers.length === 0) return { sent: 0, deals: 0 };
+  const loaded = await loadDigestDeals();
+  if (!loaded) return { sent: 0, deals: 0 };
+  const { deals, windowDays } = loaded;
 
   const resend = getResend();
   let sent = 0;
@@ -388,4 +396,22 @@ export async function sendWeeklyDealsDigest(): Promise<{ sent: number; deals: nu
     if (!error) sent += 1;
   }
   return { sent, deals: deals.length };
+}
+
+// One test copy for the signed-in admin, through the same Resend path and
+// template as the real Monday send. The subscriber list is never read or
+// touched, the subject is marked as a test, and the unsubscribe token is
+// deliberately inert: it isn't a valid HMAC for any address, so tapping
+// it changes nothing.
+export async function sendWeeklyDealsDigestTest(to: string): Promise<{ subject: string; deals: number; windowDays: 7 | 30 }> {
+  const loaded = await loadDigestDeals();
+  if (!loaded) throw new Error('No stored fare drops to put in a test digest right now.');
+  const { deals, windowDays } = loaded;
+  const base = process.env.SITE_URL ?? 'https://tripsignal.travel';
+  const inertUnsubscribe = `${base}/api/deals/unsubscribe?email=${encodeURIComponent(to)}&token=TEST-INERT-TOKEN`;
+  const rendered = renderWeeklyDealsDigest(deals, windowDays, inertUnsubscribe);
+  const subject = `[Test] ${rendered.subject}`;
+  const { error } = await getResend().emails.send({ from: FROM, to, subject, html: rendered.html, text: rendered.text });
+  if (error) throw new Error(`Resend rejected the test digest: ${error.message}`);
+  return { subject, deals: deals.length, windowDays };
 }
