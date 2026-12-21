@@ -30,6 +30,7 @@ export const TOPIC_PHOTOS: Record<string, TopicPhoto> = {
   'before-you-book-that-cheap-fare': p('Suitcase and passport',20805603,'smartphone-and-passport-on-suitcase','Jacob','A passport and smartphone on top of a red suitcase'),
   'why-flight-prices-change': p('Cabin seats',19583595,'rows-of-seats-on-airplane','Clément Proust','Rows of empty seats with seatback screens inside an airplane cabin'),
   'when-your-fare-alert-fires': p('Phone in the dark',11341268,'a-person-holding-a-smartphone','Towfiqu barbhuiya','A hand using a smartphone in the dark, city lights blurred behind it'),
+  'how-to-set-a-target-price': p('Calculator and notebook',4386341,'composition-of-calculator-with-paper-money-and-notebook-with-pen','Karolina Grabowska','A calculator, a roll of dollar bills, a blank notebook and a pen on a white desk'),
 };
 // Fix the one source URL with no slug.
 TOPIC_PHOTOS['points-vs-cash'].source = 'https://www.pexels.com/photo/5198284/';

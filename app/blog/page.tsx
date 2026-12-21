@@ -19,6 +19,13 @@ export const metadata: Metadata = pageMetadata({
 
 const posts = [
   {
+    href: '/blog/how-to-set-a-target-price',
+    photo: 'how-to-set-a-target-price',
+    title: 'How to set a target price for your fare alert',
+    description: 'Too low and the alert never fires. Too high and it fires on an ordinary fare. How to pick the number in between.',
+    date: 'December 21, 2026',
+  },
+  {
     href: '/blog/cheapest-month-to-fly-to-las-vegas',
     photo: null,
     title: 'Cheapest month to fly to Las Vegas',
@@ -95,12 +102,12 @@ export default function BlogPage() {
         <div className="legal-body listing-body">
           {(() => {
             const [featured, ...rest] = posts;
-            const vegas = CITY_PHOTOS.LAS;
+            const featuredPhoto = featured.photo ? TOPIC_PHOTOS[featured.photo] : CITY_PHOTOS.LAS;
             return (
               <>
                 <a className="article-card article-featured" href={featured.href}>
                   <span className="article-card-photo">
-                    <Image src={cityPhotoUrl(vegas, 1080)} alt={vegas.alt} width={1080} height={608} sizes="(max-width: 980px) 100vw, 680px" loading="lazy" style={{ objectPosition: vegas.focal }} />
+                    <Image src={featured.photo ? topicPhotoUrl(TOPIC_PHOTOS[featured.photo], 1080) : cityPhotoUrl(CITY_PHOTOS.LAS, 1080)} alt={featuredPhoto.alt} width={1080} height={608} sizes="(max-width: 980px) 100vw, 680px" loading="lazy" style={{ objectPosition: featuredPhoto.focal }} />
                     <span className="article-chip">Latest</span>
                   </span>
                   <span className="article-card-body">
@@ -111,11 +118,11 @@ export default function BlogPage() {
                 </a>
                 <div className="article-grid">
                   {rest.map((post) => {
-                    const photo = TOPIC_PHOTOS[post.photo as string];
+                    const photo = post.photo ? TOPIC_PHOTOS[post.photo] : CITY_PHOTOS.LAS;
                     return (
                       <a className="article-card" key={post.href} href={post.href}>
                         <span className="article-card-photo">
-                          <Image src={topicPhotoUrl(photo, 720)} alt={photo.alt} width={720} height={405} sizes="(max-width: 640px) 112px, (max-width: 980px) 50vw, 400px" loading="lazy" style={{ objectPosition: photo.focal }} />
+                          <Image src={post.photo ? topicPhotoUrl(TOPIC_PHOTOS[post.photo], 720) : cityPhotoUrl(CITY_PHOTOS.LAS, 720)} alt={photo.alt} width={720} height={405} sizes="(max-width: 640px) 112px, (max-width: 980px) 50vw, 400px" loading="lazy" style={{ objectPosition: photo.focal }} />
                         </span>
                         <span className="article-card-body">
                           <h2>{post.title}</h2>

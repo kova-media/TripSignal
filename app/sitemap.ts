@@ -196,8 +196,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/blog`,
-      lastModified: '2026-12-15',
+      lastModified: '2026-12-21',
       changeFrequency: 'weekly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/blog/how-to-set-a-target-price`,
+      lastModified: '2026-12-21',
+      changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
