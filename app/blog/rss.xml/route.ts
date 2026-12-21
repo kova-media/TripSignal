@@ -1,3 +1,5 @@
+import { stat } from 'node:fs/promises';
+import path from 'node:path';
 import { BLOG_POSTS } from '@/lib/blog-posts';
 import { SMALL_AIRPORT_GUIDES } from '@/lib/small-airport-guides';
 import { articleOgImage } from '@/lib/article-heroes';
@@ -131,14 +133,45 @@ function guideItems(): FeedItem[] {
   });
 }
 
-export function GET() {
+/**
+ * Flipboard reads covers from <enclosure>, not media:content, so items
+ * carry both (Dec 21, 2026). The length has to be the real byte count:
+ * our own cards are measured on disk, and remote blog photos are fetched
+ * once at build time because their host doesn't send Content-Length on a
+ * HEAD. If a length can't be measured honestly, the item keeps
+ * media:content and goes out without an enclosure rather than a made-up
+ * number.
+ */
+async function enclosureTag(image: string): Promise<string> {
+  let length: number | null = null;
+  let type = 'image/jpeg';
+  try {
+    if (image.startsWith(`${BASE}/`)) {
+      const file = path.join(process.cwd(), 'public', image.slice(BASE.length + 1));
+      length = (await stat(file)).size;
+    } else {
+      const res = await fetch(image, { signal: AbortSignal.timeout(10000) });
+      if (res.ok) {
+        type = res.headers.get('content-type')?.split(';')[0] || type;
+        length = (await res.arrayBuffer()).byteLength;
+      }
+    }
+  } catch {
+    length = null;
+  }
+  if (!length) return '';
+  return `\n      <enclosure url="${escapeXml(image)}" length="${length}" type="${escapeXml(type)}" />`;
+}
+
+export async function GET() {
   const items = [...studyItem(), ...blogItems(), ...guideItems()].sort(
     (a, b) => b.date.getTime() - a.date.getTime() || a.rank - b.rank || a.title.localeCompare(b.title),
   );
   const updated = items[0]?.date ?? new Date();
 
+  const enclosures = await Promise.all(items.map((item) => enclosureTag(item.image)));
   const body = items
-    .map((item) => `    <item>
+    .map((item, i) => `    <item>
       <title>${escapeXml(item.title)}</title>
       <link>${escapeXml(item.link)}</link>
       <guid isPermaLink="false">${escapeXml(item.guid)}</guid>
@@ -148,7 +181,7 @@ export function GET() {
       <category>${escapeXml(item.category)}</category>
       <description>${escapeXml(item.description)}</description>
       <media:content url="${escapeXml(item.image)}" medium="image" type="image/jpeg" width="1200" height="630" />
-      <media:thumbnail url="${escapeXml(item.image)}" width="1200" height="630" />
+      <media:thumbnail url="${escapeXml(item.image)}" width="1200" height="630" />${enclosures[i]}
       <content:encoded>${cdata(item.content)}</content:encoded>
     </item>`)
     .join('\n');
