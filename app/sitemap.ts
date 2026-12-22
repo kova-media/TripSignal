@@ -142,7 +142,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/guides/cheap-flights`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -196,8 +196,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/blog`,
-      lastModified: '2026-12-21',
+      lastModified: '2026-12-22',
       changeFrequency: 'weekly',
+      priority: 0.6,
+    },
+    {
+      url: `${base}/blog/essential-air-service-december-2026`,
+      lastModified: '2026-12-22',
+      changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
