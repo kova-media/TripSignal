@@ -17,6 +17,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'essential-air-service-december-2026',
+    photo: 'essential-air-service-december-2026',
+    title: 'Essential Air Service changes in December 2026',
+    description: 'One federal memo changes grant money for airport projects. Two airlines asked for more per flight. Which towns are on which list.',
+    feedDescription:
+      'Two federal actions in December 2026 touch subsidized flights to small towns, and they do different things. On December 16, the FAA named the airports that qualify for a 95 percent federal share on airport project grants in fiscal year 2027, including 29 towns where we publish a guide, with Hays, Kansas new on the list. Seven airports drop off that grant list, including Presque Isle, Maine and Rhinelander, Wisconsin, which changes their local share on construction grants and says nothing about their flights. A day earlier, Contour Airlines and Surf Air Mobility asked the Department of Transportation for more compensation per flight because of fuel costs. This post names the towns on each list and separates what the documents say from speculation.',
+    date: '2026-12-22',
+  },
+  {
     slug: 'how-to-set-a-target-price',
     photo: 'how-to-set-a-target-price',
     title: 'How to set a target price for your fare alert',
