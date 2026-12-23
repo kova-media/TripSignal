@@ -24,7 +24,7 @@ const articleJsonLd = {
   description: 'Family flights cost more than the fare: seats together, bags, and school-break prices. How to keep a family trip affordable.',
   mainEntityOfPage: 'https://tripsignal.travel/guides/flying-with-kids',
   url: 'https://tripsignal.travel/guides/flying-with-kids',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('flying-with-kids').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -88,6 +88,12 @@ export default function FlyingWithKidsGuidePage() {
               a target price per person, and you&rsquo;ll get an email when a check finds
               the fare there. It costs nothing to watch while you&rsquo;re
               still deciding.
+            </p>
+          </section>
+          <section>
+            <h2>More guides</h2>
+            <p>
+              <a href="/guides/cheap-flights">How to find cheap flights</a> · <a href="/guides/cheap-southwest-flights">Cheap Southwest flights</a> · <a href="/guides/last-minute-flights">How to find last-minute flights</a>
             </p>
           </section>
           <p style={{ marginTop: 48 }}>

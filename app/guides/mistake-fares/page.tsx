@@ -25,7 +25,7 @@ const articleJsonLd = {
   description: 'What a mistake fare is, why it disappears fast, and how to catch one before the airline fixes the price.',
   mainEntityOfPage: 'https://tripsignal.travel/guides/mistake-fares',
   url: 'https://tripsignal.travel/guides/mistake-fares',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('mistake-fares').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -93,6 +93,12 @@ export default function MistakeFaresGuidePage() {
               hear about them. The way to catch one is the same as the way to catch any
               good fare: watch the routes you care about, and be ready to book the moment
               the price moves.
+            </p>
+          </section>
+          <section>
+            <h2>More guides</h2>
+            <p>
+              <a href="/guides/last-minute-flights">How to find last-minute flights</a> · <a href="/guides/cheap-flights">How to find cheap flights</a> · <a href="/guides/how-fare-alerts-work">How fare alerts work</a>
             </p>
           </section>
           <p style={{ marginTop: 48 }}>

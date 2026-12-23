@@ -70,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: base,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'weekly',
       priority: 1,
     },
@@ -136,7 +136,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/guides`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.6,
     },
@@ -148,49 +148,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/guides/when-to-book`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/mistake-fares`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/how-fare-alerts-work`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/cheap-southwest-flights`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/last-minute-flights`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/cheap-flights-to-europe`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/points-vs-cash`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/guides/flying-with-kids`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -256,7 +256,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/deal-map`,
-      lastModified: '2026-12-15',
+      lastModified: '2026-12-22',
       changeFrequency: 'daily',
       priority: 0.7,
     },
@@ -276,13 +276,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...routeEntries,
     {
       url: `${base}/cheapest-dates`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/weekend-getaways`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'weekly',
       priority: 0.6,
     },
@@ -332,14 +332,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/airports/small/study`,
-      lastModified: '2026-12-21',
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     },
     // Practical small-airport guides (Dec 18, 2026 strategy).
     ...SMALL_AIRPORT_GUIDES.map((g) => ({
       url: `${base}/airports/${g.code}/guide`,
-      lastModified: '2026-12-18',
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
@@ -415,7 +415,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}/install`,
-      lastModified: CONTENT_LASTMOD,
+      lastModified: '2026-12-22',
       changeFrequency: 'monthly',
       priority: 0.5,
     },

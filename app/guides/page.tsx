@@ -30,7 +30,7 @@ const guides = [
     tag: 'Timing',
     photo: 'when-to-book',
     title: 'When to book flights for the lowest fare',
-    description: 'What the research actually says about booking windows — and why watching beats guessing.',
+    description: 'What the research says about booking windows — and why watching beats guessing.',
   },
   {
     href: '/guides/mistake-fares',
@@ -58,21 +58,21 @@ const guides = [
     tag: 'Timing',
     photo: 'last-minute-flights',
     title: 'How to find last-minute flights',
-    description: 'Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.',
+    description: 'Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what helps.',
   },
   {
     href: '/guides/cheap-flights-to-europe',
     tag: 'Europe',
     photo: 'cheap-flights-to-europe',
     title: 'How to find cheap flights to Europe',
-    description: 'Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that actually cut the price.',
+    description: 'Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that cut the price.',
   },
   {
     href: '/guides/points-vs-cash',
     tag: 'Points',
     photo: 'points-vs-cash',
     title: 'Points vs. cash: how to decide',
-    description: 'Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.',
+    description: 'Should you pay with points or cash? Work out what a point is worth, and when each one wins.',
   },
   {
     href: '/guides/flying-with-kids',
@@ -127,7 +127,7 @@ export default function GuidesPage() {
           </div>
           <section className="listing-links">
             <h2>Tools behind the advice</h2>
-            <p>Real fares we checked, not estimates. Is a fare actually low for its route? Check it before you book.</p>
+            <p>Real fares we checked, not estimates. Is a fare low for its route? Check it before you book.</p>
             <div className="chip-row">
               <a href="/good-price-checker">Good price checker</a>
               <a href="/baggage-fees">Baggage fees</a>

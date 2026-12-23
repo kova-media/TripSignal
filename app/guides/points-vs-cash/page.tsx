@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "Points vs. Cash: How to Decide",
-  description: "Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.",
+  description: "Should you pay with points or cash? Work out what a point is worth, and when each one wins.",
   path: "/guides/points-vs-cash",
   type: 'article',
   image: articleOgImage('points-vs-cash'),
@@ -21,10 +21,10 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Points vs. cash: how to decide',
-  description: 'Should you pay with points or cash? Work out what a point is actually worth, and when each one wins.',
+  description: 'Should you pay with points or cash? Work out what a point is worth, and when each one wins.',
   mainEntityOfPage: 'https://tripsignal.travel/guides/points-vs-cash',
   url: 'https://tripsignal.travel/guides/points-vs-cash',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('points-vs-cash').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -42,7 +42,7 @@ export default function PointsVsCashGuidePage() {
         <header className="legal-heading">
           <p className="section-kicker">TripSignal guides</p>
           <h1>Points vs. cash: how to decide</h1>
-          <p>Points feel free, but they aren&rsquo;t. Here&rsquo;s how to work out what a point is actually worth — and when each way of paying wins.</p>
+          <p>Points feel free, but they aren&rsquo;t. Here&rsquo;s how to work out what a point is worth — and when each way of paying wins.</p>
         </header>
         <ArticleHero slug="points-vs-cash" />
         <div className="legal-body">
@@ -89,8 +89,38 @@ export default function PointsVsCashGuidePage() {
               at both prices.
             </p>
           </section>
+          <section>
+            <h2>Fees and flexibility count too</h2>
+            <p>
+              Compare totals, not headline prices. An award ticket can carry taxes and
+              carrier fees, and a cheap cash fare can stop being cheap once bags are
+              added, so run both through the same math with <a href="/baggage-fees">baggage
+              fees</a> included. Cancellation terms differ too: many award tickets can be
+              redeposited for free or a small fee, while the cheapest cash fares often
+              cannot be changed at all. If your plans might move, that flexibility has
+              real value even when the cents-per-point math is close.
+            </p>
+          </section>
+          <section>
+            <h2>A worked comparison</h2>
+            <p>
+              Say a flight costs $420 in cash or 30,000 points plus $11 in fees. The
+              points are covering $409 of the fare, so each point is worth about 1.36
+              cents. Now say the same route drops to $210 in cash while the award price
+              stays at 30,000 points. Each point is now worth about 0.66 cents, and cash
+              is the better deal by a wide margin. Same flight, same points price,
+              opposite answer. That is why the cash fare is the number to watch: set a
+              watch on it, and the comparison settles itself when the fare moves.
+            </p>
+          </section>
+          <section>
+            <h2>More guides</h2>
+            <p>
+              <a href="/guides/cheap-flights">How to find cheap flights</a> · <a href="/guides/cheap-southwest-flights">Cheap Southwest flights</a> · <a href="/guides/when-to-book">When to book flights for the lowest fare</a>
+            </p>
+          </section>
           <p style={{ marginTop: 48 }}>
-            <a href="/alerts">Set up a fare watch</a> on the cash price, and check whether that cash fare is actually good with the <a href="/good-price-checker">good price checker</a>.
+            <a href="/alerts">Set up a fare watch</a> on the cash price, and check whether that cash fare is good with the <a href="/good-price-checker">good price checker</a>.
           </p>
         </div>
       </article>

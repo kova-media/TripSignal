@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     .join(' ');
   return pageMetadata({
     title: `${guide.name} (${guide.code}): food, parking, airlines and when to arrive`,
-    description: `${hooks} What ${guide.code} in ${guide.city}, ${guide.state} actually has, checked against the airport's own site.`.trim(),
+    description: `${hooks} What ${guide.code} in ${guide.city}, ${guide.state} has, checked against the airport's own site.`.trim(),
     path: `/airports/${guide.code}/guide`,
     image: {
       url: `/og/airports/${guide.code}.jpg`,

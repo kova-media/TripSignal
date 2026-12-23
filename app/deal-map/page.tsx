@@ -6,6 +6,8 @@ import { getDealMapDeals, getDealOrigins, getCheapestObserved } from '@/lib/deal
 import { findAirportByCode } from '@/lib/airports';
 import { SEED_ORIGINS } from '@/lib/seed-routes';
 import { pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import { compareAirportPopularity } from '@/lib/airport-popularity';
 import { formatDateCT } from '@/lib/format-date';
 import { projectDealMap } from '@/lib/deal-map-projection';
@@ -94,6 +96,7 @@ export default async function DealMapPage({ searchParams }: { searchParams?: Pro
         ) : <p>No drops spotted from {originLabel} in the last {windowDays} days. <a href="/alerts">Set a watch</a> and we will email you when one lands, or check the <a href="/deals">full deals list</a>.</p>}
         <p>Want drops from everywhere? See <a href="/deals">all fare drops</a>, <a href="/destinations">cheap flights by destination</a>, or <a href="/layovers">layover guides</a> for 104 airports.</p>
       </main>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Deal Map', path: '/deal-map' }])} />
       <SiteFooter />
     </>
   );

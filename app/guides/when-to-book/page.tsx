@@ -12,7 +12,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "When to Book Flights for the Lowest Fare",
-  description: "What actually matters when timing a flight booking: booking windows, seasonality, and why fare monitoring beats guessing.",
+  description: "What matters when timing a flight booking: booking windows, seasonality, and why fare monitoring beats guessing.",
   path: "/guides/when-to-book",
   type: 'article',
   image: articleOgImage('when-to-book'),
@@ -22,10 +22,10 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'When to book flights for the lowest fare',
-  description: 'What actually matters when timing a flight booking: booking windows, seasonality, and why fare monitoring beats guessing.',
+  description: 'What matters when timing a flight booking: booking windows, seasonality, and why fare monitoring beats guessing.',
   mainEntityOfPage: 'https://tripsignal.travel/guides/when-to-book',
   url: 'https://tripsignal.travel/guides/when-to-book',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('when-to-book').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -83,6 +83,36 @@ export default function WhenToBookGuidePage() {
               an email when a fare on your route hits it. TripSignal checks fares weekly
               or monthly on free, daily on Pro — so instead of wondering whether today is the
               right day to buy, you&rsquo;ll hear when a check finds your price.
+            </p>
+          </section>
+          <section>
+            <h2>Use your route&rsquo;s own history</h2>
+            <p>
+              General windows are a starting point. Your route has its own pattern, and
+              TripSignal&rsquo;s checked fares show it: the <a href="/cheapest-month">cheapest
+              month</a> page ranks months by average fare for routes we track, the
+              <a href="/cheapest-dates"> cheapest dates</a> tool compares departure days inside
+              a month, and each <a href="/routes">route price history</a> shows the low, the
+              average, and how many checks those numbers rest on. If your route&rsquo;s low
+              sits well under its average, waiting for a drop is a reasonable bet. If the
+              fare barely moves, booking early costs you little.
+            </p>
+          </section>
+          <section>
+            <h2>Holidays and events break the pattern</h2>
+            <p>
+              Thanksgiving, Christmas, spring break, and a big event in the destination
+              city all pull the booking window earlier. Seats on those dates sell to
+              people with fixed plans, so the cheap inventory goes first and rarely comes
+              back. For a holiday trip, set the watch as soon as your dates are firm and
+              book when a fare lands near the route&rsquo;s recent low instead of holding
+              out for a drop that may not come.
+            </p>
+          </section>
+          <section>
+            <h2>More guides</h2>
+            <p>
+              <a href="/guides/cheap-flights">How to find cheap flights</a> · <a href="/guides/last-minute-flights">How to find last-minute flights</a> · <a href="/guides/points-vs-cash">Points vs. cash: how to decide</a>
             </p>
           </section>
           <p style={{ marginTop: 48 }}>

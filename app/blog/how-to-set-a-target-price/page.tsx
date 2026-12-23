@@ -25,7 +25,7 @@ const articleJsonLd = {
   datePublished: '2026-12-21',
   mainEntityOfPage: 'https://tripsignal.travel/blog/how-to-set-a-target-price',
   url: 'https://tripsignal.travel/blog/how-to-set-a-target-price',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('how-to-set-a-target-price').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };

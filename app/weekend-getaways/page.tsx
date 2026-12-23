@@ -8,6 +8,8 @@ import '../legal.css';
 import '../design-polish.css';
 import { PhotoStrip } from '@/components/photo-strip';
 import { pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 import { compareAirportPopularity } from '@/lib/airport-popularity';
 
 export const metadata: Metadata = pageMetadata({
@@ -89,6 +91,7 @@ export default async function WeekendGetawaysPage({ searchParams }: { searchPara
         .weekend-card .text-link{font-size:13px;font-weight:600;margin-top:4px}
         @media(max-width:560px){.weekend-form{grid-template-columns:1fr}}
       ` }} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Cheap weekend getaways', path: '/weekend-getaways' }])} />
     </main>
   );
 }

@@ -30,7 +30,7 @@ const articleJsonLd = {
   dateModified: '2026-12-22',
   mainEntityOfPage: 'https://tripsignal.travel/blog/essential-air-service-december-2026',
   url: 'https://tripsignal.travel/blog/essential-air-service-december-2026',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('essential-air-service-december-2026').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -289,6 +289,15 @@ export default function EssentialAirServiceDecember2026Page() {
                 federal record above and our guide list.
               </li>
             </ul>
+          </section>
+          <section>
+            <h2>What these airports are like to use</h2>
+            <p>
+              Our study of parking, food, and ticket counter hours at these airports is
+              at <a href="/airports/small/study">the small airport study</a>, and each
+              town named above has a guide with parking prices, food, airlines, and when
+              to arrive. Start from <a href="/airports/small">the airport guides index</a>.
+            </p>
           </section>
         </div>
       </article>

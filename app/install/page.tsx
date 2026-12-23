@@ -3,6 +3,8 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import InstallApp from '@/components/install-app';
 import { pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Install the TripSignal app',
@@ -29,6 +31,7 @@ export default function InstallPage() {
         <p>Tap Install above, or open the Chrome menu and choose “Install app”. Then enable push alerts in your profile.</p>
       </section>
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Install the TripSignal app', path: '/install' }])} />
     </main>
   );
 }

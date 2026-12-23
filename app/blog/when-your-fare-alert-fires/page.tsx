@@ -25,7 +25,7 @@ const articleJsonLd = {
   datePublished: '2026-11-30',
   mainEntityOfPage: 'https://tripsignal.travel/blog/when-your-fare-alert-fires',
   url: 'https://tripsignal.travel/blog/when-your-fare-alert-fires',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('when-your-fare-alert-fires').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };

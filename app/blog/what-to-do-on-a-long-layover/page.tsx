@@ -25,7 +25,7 @@ const articleJsonLd = {
   datePublished: '2026-12-15',
   mainEntityOfPage: 'https://tripsignal.travel/blog/what-to-do-on-a-long-layover',
   url: 'https://tripsignal.travel/blog/what-to-do-on-a-long-layover',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('what-to-do-on-a-long-layover').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };

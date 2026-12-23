@@ -24,7 +24,7 @@ const articleJsonLd = {
   description: 'Europe fares swing more than domestic ones. Shoulder season, booking windows, and routing choices that actually cut the price.',
   mainEntityOfPage: 'https://tripsignal.travel/guides/cheap-flights-to-europe',
   url: 'https://tripsignal.travel/guides/cheap-flights-to-europe',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('cheap-flights-to-europe').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -99,6 +99,12 @@ export default function CheapFlightsToEuropeGuidePage() {
               makes it the best case for a fare watch. Set your target price for
               the trip and let TripSignal check it — when the fare lands where
               you want it, you&rsquo;ll get the email the same day.
+            </p>
+          </section>
+          <section>
+            <h2>More guides</h2>
+            <p>
+              <a href="/guides/cheap-flights">How to find cheap flights</a> · <a href="/guides/when-to-book">When to book flights for the lowest fare</a> · <a href="/guides/points-vs-cash">Points vs. cash: how to decide</a>
             </p>
           </section>
           <p style={{ marginTop: 48 }}>

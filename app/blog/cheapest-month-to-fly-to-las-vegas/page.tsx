@@ -25,7 +25,7 @@ const articleJsonLd = {
   datePublished: '2026-12-15',
   mainEntityOfPage: 'https://tripsignal.travel/blog/cheapest-month-to-fly-to-las-vegas',
   url: 'https://tripsignal.travel/blog/cheapest-month-to-fly-to-las-vegas',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('cheapest-month-to-fly-to-las-vegas').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };

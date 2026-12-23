@@ -25,7 +25,7 @@ const articleJsonLd = {
   datePublished: '2026-12-15',
   mainEntityOfPage: 'https://tripsignal.travel/blog/flight-price-dropped-after-booking',
   url: 'https://tripsignal.travel/blog/flight-price-dropped-after-booking',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('flight-price-dropped-after-booking').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };

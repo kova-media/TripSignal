@@ -25,7 +25,7 @@ const articleJsonLd = {
   datePublished: '2026-12-14',
   mainEntityOfPage: 'https://tripsignal.travel/blog/cheapest-flight-different-airport',
   url: 'https://tripsignal.travel/blog/cheapest-flight-different-airport',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('cheapest-flight-different-airport').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };

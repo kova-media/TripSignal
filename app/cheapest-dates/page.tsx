@@ -4,6 +4,8 @@ import SiteFooter from '@/components/site-footer';
 import CheapestDatesForm from './form';
 import '../legal.css';
 import { pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
+import JsonLd from '@/components/json-ld';
 
 export const metadata: Metadata = pageMetadata({
   title: "Cheapest dates to fly",
@@ -62,6 +64,7 @@ export default async function CheapestDatesPage({ searchParams }: { searchParams
         .dates-row-price .text-link{display:block;font-size:13px;margin-top:4px}
         @media(max-width:560px){.dates-form{grid-template-columns:repeat(2,minmax(0,1fr))}.dates-day{min-height:48px;padding:6px 8px}.dates-day span{font-size:12px}}
       ` }} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Cheapest dates to fly', path: '/cheapest-dates' }])} />
     </main>
   );
 }

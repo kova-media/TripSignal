@@ -25,7 +25,7 @@ const articleJsonLd = {
   datePublished: '2026-12-07',
   mainEntityOfPage: 'https://tripsignal.travel/blog/before-you-book-that-cheap-fare',
   url: 'https://tripsignal.travel/blog/before-you-book-that-cheap-fare',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('before-you-book-that-cheap-fare').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };

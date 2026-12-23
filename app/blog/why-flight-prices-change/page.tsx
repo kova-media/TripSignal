@@ -26,7 +26,7 @@ const articleJsonLd = {
   dateModified: '2026-12-15',
   mainEntityOfPage: 'https://tripsignal.travel/blog/why-flight-prices-change',
   url: 'https://tripsignal.travel/blog/why-flight-prices-change',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('why-flight-prices-change').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };

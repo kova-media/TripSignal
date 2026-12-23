@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: "How to Find Last-Minute Flights",
-  description: "Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.",
+  description: "Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what helps.",
   path: "/guides/last-minute-flights",
   type: 'article',
   image: articleOgImage('last-minute-flights'),
@@ -21,10 +21,10 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'How to find last-minute flights',
-  description: 'Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what actually helps.',
+  description: 'Last-minute fares are usually the most expensive ones — but not always. When a late booking can work, and what helps.',
   mainEntityOfPage: 'https://tripsignal.travel/guides/last-minute-flights',
   url: 'https://tripsignal.travel/guides/last-minute-flights',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('last-minute-flights').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -42,7 +42,7 @@ export default function LastMinuteFlightsGuidePage() {
         <header className="legal-heading">
           <p className="section-kicker">TripSignal guides</p>
           <h1>How to find last-minute flights</h1>
-          <p>Last-minute fares are usually the most expensive ones. Here&rsquo;s when a late booking can work — and what actually helps.</p>
+          <p>Last-minute fares are usually the most expensive ones. Here&rsquo;s when a late booking can work — and what helps.</p>
         </header>
         <ArticleHero slug="last-minute-flights" />
         <div className="legal-body">
@@ -68,7 +68,7 @@ export default function LastMinuteFlightsGuidePage() {
             </p>
           </section>
           <section>
-            <h2>What actually helps</h2>
+            <h2>What helps</h2>
             <p>
               Check nearby airports, not just your home one — a short drive can open
               up a different set of flights. Try one-way tickets in each direction
@@ -86,6 +86,34 @@ export default function LastMinuteFlightsGuidePage() {
               get an email when a check finds it — which beats refreshing the booking
               page every few hours. If it never drops, you&rsquo;ve lost nothing and
               you still book when you have to.
+            </p>
+          </section>
+          <section>
+            <h2>Flexibility is the discount</h2>
+            <p>
+              The late fares worth booking are almost always on routes and dates you did
+              not start with. If the destination can move, scan <a href="/anywhere">anywhere
+              fares</a> from your home airport and take the cheap seat that exists instead
+              of the expensive one you wanted. The <a href="/deal-map">Deal Map</a> shows
+              where fares just dropped, with the price and the date we saw it, which is
+              the fastest way to see whether a late trip is worth taking at all.
+            </p>
+          </section>
+          <section>
+            <h2>Know when to stop waiting</h2>
+            <p>
+              A fare can look high and still be the best price that route is going to
+              offer. Before you gamble on another day, run it through the
+              <a href="/good-price-checker"> good price checker</a> to see how it compares
+              with fares we have checked on that route. If it sits near the recent low,
+              book it. Waiting past that point usually trades a known fare for a worse
+              one, and the closer departure gets, the fewer seats are left to discount.
+            </p>
+          </section>
+          <section>
+            <h2>More guides</h2>
+            <p>
+              <a href="/guides/when-to-book">When to book flights for the lowest fare</a> · <a href="/guides/cheap-flights">How to find cheap flights</a> · <a href="/guides/mistake-fares">Mistake fares: how to spot one</a>
             </p>
           </section>
           <p style={{ marginTop: 48 }}>

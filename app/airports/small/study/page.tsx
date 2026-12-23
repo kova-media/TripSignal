@@ -208,6 +208,16 @@ export default function SmallAirportStudyPage() {
         </section>
 
         <section className="study-card">
+          <h2>December 2026 subsidy news</h2>
+          <p>
+            Federal decisions in December 2026 changed airport grant shares for some of
+            these towns and raised the per-flight subsidy question for others. Our
+            explainer maps both to the guide towns they touch:{' '}
+            <a href="/blog/essential-air-service-december-2026">
+              Essential Air Service in December 2026
+            </a>
+            .
+          </p>
           <h2>Download the data</h2>
           <p>
             The counts above come from one table, and you can have the table. Each of the 100 airports gets a

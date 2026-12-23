@@ -25,7 +25,7 @@ const articleJsonLd = {
   description: 'How a fare alert watches a route for you, what makes it fire, and how to set one up so you only hear about it when the price is right.',
   mainEntityOfPage: 'https://tripsignal.travel/guides/how-fare-alerts-work',
   url: 'https://tripsignal.travel/guides/how-fare-alerts-work',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('how-fare-alerts-work').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -92,6 +92,12 @@ export default function HowFareAlertsWorkGuidePage() {
               you are flexible, you can watch a whole region instead and let the alert tell
               you where the cheap fares are. Either way, the principle is the same: decide
               your price in advance, and let the alert do the waiting.
+            </p>
+          </section>
+          <section>
+            <h2>More guides</h2>
+            <p>
+              <a href="/guides/cheap-flights">How to find cheap flights</a> · <a href="/guides/when-to-book">When to book flights for the lowest fare</a> · <a href="/guides/mistake-fares">Mistake fares: how to spot one</a>
             </p>
           </section>
           <p style={{ marginTop: 48 }}>

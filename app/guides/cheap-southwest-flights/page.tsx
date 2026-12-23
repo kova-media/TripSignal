@@ -25,7 +25,7 @@ const articleJsonLd = {
   description: 'Southwest changed its fares, bags, and seating in 2025–2026. Here is how the new system works and how to get the lowest fare on it.',
   mainEntityOfPage: 'https://tripsignal.travel/guides/cheap-southwest-flights',
   url: 'https://tripsignal.travel/guides/cheap-southwest-flights',
-  image: 'https://tripsignal.travel/og-image.png',
+  image: articleOgImage('cheap-southwest-flights').url,
   author: { '@id': 'https://tripsignal.travel/#organization' },
   publisher: { '@id': 'https://tripsignal.travel/#organization' },
 };
@@ -95,6 +95,12 @@ export default function CheapSouthwestFlightsGuidePage() {
               lowest fare on a route often appears and disappears within days. Watch the
               route rather than guessing the day. Set a target price below today&rsquo;s fare
               and let the alert tell you when it drops.
+            </p>
+          </section>
+          <section>
+            <h2>More guides</h2>
+            <p>
+              <a href="/guides/points-vs-cash">Points vs. cash: how to decide</a> · <a href="/guides/cheap-flights">How to find cheap flights</a> · <a href="/guides/flying-with-kids">Flying with kids</a>
             </p>
           </section>
           <p style={{ marginTop: 48 }}>
