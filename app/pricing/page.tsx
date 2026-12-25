@@ -8,6 +8,7 @@ import ProUpgrade from '@/components/pro-upgrade';
 import '../legal.css';
 import '../listing-cards.css';
 import { pageMetadata } from '@/lib/seo';
+import { isChristmasProWindow } from '@/lib/entitlements';
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing: Free and Pro",
@@ -17,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
 
 
 export default function PricingPage() {
+  const christmasOffer = isChristmasProWindow();
   return (
     <main className="legal-page">
       <SiteHeader />
@@ -25,6 +27,9 @@ export default function PricingPage() {
           <p className="section-kicker">TripSignal</p>
           <h1>Pricing</h1>
           <p>Free to start. Pro when you want every route watched.</p>
+          {christmasOffer && (
+            <p><strong>Christmas offer:</strong> sign up by December 31, 2026 and Pro is free for your first year. No card. It ends a year after you sign up, and nothing renews on its own. <a href="/signup">Create your account</a>.</p>
+          )}
         </header>
         <div className="legal-body listing-body">
           <div className="info-grid info-grid-2">

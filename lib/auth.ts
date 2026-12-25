@@ -3,6 +3,7 @@ import { promisify } from 'node:util';
 import { cookies } from 'next/headers';
 import { getDb, ensureSchema } from '@/lib/db';
 import { recordUserLocation } from '@/lib/location';
+import { CHRISTMAS_PRO_STATUS, isChristmasProWindow } from '@/lib/entitlements';
 
 const scrypt = promisify(nodeScrypt);
 const SESSION_COOKIE = 'tripsignal_session';
@@ -124,6 +125,19 @@ export async function createMagicLink(email: string, name?: string): Promise<Mag
   // Capture coarse signup location only for a brand-new account;
   // requesting a link for an existing email must not move their record.
   if (isNewUser) await recordUserLocation(userId, { signup: true });
+  // Christmas offer (Dec 25, 2026): a brand-new account created
+  // Dec 25-31 Central gets Pro free for a year, no card. Existing
+  // accounts are untouched. ensureSchema backfills anyone who
+  // signed up earlier on Dec 25, before this deployed.
+  if (isNewUser && isChristmasProWindow()) {
+    await db.query(
+      `update users
+       set plan = 'pro', subscription_status = $2,
+           subscription_current_period_end = now() + interval '1 year'
+       where id = $1 and plan = 'free' and subscription_status = 'inactive'`,
+      [userId, CHRISTMAS_PRO_STATUS],
+    );
+  }
 
   // Only sweep expired tokens. A fresh link must NOT invalidate tokens
   // issued earlier — the user may have several live links (e.g. requested

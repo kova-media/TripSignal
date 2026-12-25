@@ -64,7 +64,9 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
   const billing = billingResult.rows[0];
   // ONE Pro definition, used for the heading, the upgrade button, and the
   // watches-left cap alike: plan='pro' or any live/lifetime status.
-  const isPro = billing?.plan === 'pro' || ['active', 'trialing', 'lifetime'].includes(billing?.subscription_status ?? '');
+  const isPro = billing?.subscription_status === 'christmas_2026'
+    ? Boolean(billing?.subscription_current_period_end && new Date(billing.subscription_current_period_end).getTime() > Date.now())
+    : billing?.plan === 'pro' || ['active', 'trialing', 'lifetime'].includes(billing?.subscription_status ?? '');
   // Monthly usage counts ALL alerts created this month, including
   // soft-deleted ones, so delete-and-recreate cannot reset the free cap.
   const createdThisMonthResult = await db.query<{ count: string }>(`select count(*)::text as count from alerts where user_id = $1 and created_at >= date_trunc('month', now())`, [user.id]);
@@ -90,7 +92,7 @@ export default async function ProfilePage({ searchParams }: { searchParams?: Pro
       <section className={styles.section}>
         {checkout === 'success' ? <p className={styles.billingText} style={{ marginBottom: 18, color: 'var(--success)' }}>Welcome to TripSignal Pro — your subscription is active.</p> : checkout === 'cancelled' ? <p className={styles.billingText} style={{ marginBottom: 18 }}>Checkout was cancelled — no charge was made. You can upgrade whenever you&rsquo;re ready.</p> : null}
         <div className={styles.billing}>
-          <div><p className={styles.eyebrow}>TripSignal plan</p><h2 className={styles.billingTitle}>{billing?.subscription_status === 'lifetime' ? 'You have lifetime Pro access.' : isPro ? 'Your subscription is active.' : 'Upgrade to TripSignal Pro.'}</h2><p className={styles.billingText}>{billing?.subscription_status === 'lifetime' ? 'Unlimited alerts. No payment required. No expiration.' : isPro && billing?.subscription_current_period_end ? `Renews ${formatDateCT(billing.subscription_current_period_end)}.` : isPro ? 'Unlimited alerts, with daily, weekly, or monthly fare checks.' : 'Unlimited alerts, with daily, weekly, or monthly fare checks, for $19.99/year.'}</p></div>
+          <div><p className={styles.eyebrow}>TripSignal plan</p><h2 className={styles.billingTitle}>{billing?.subscription_status === 'lifetime' ? 'You have lifetime Pro access.' : billing?.subscription_status === 'christmas_2026' ? 'Pro is free for your first year.' : isPro ? 'Your subscription is active.' : 'Upgrade to TripSignal Pro.'}</h2><p className={styles.billingText}>{billing?.subscription_status === 'lifetime' ? 'Unlimited alerts. No payment required. No expiration.' : billing?.subscription_status === 'christmas_2026' && billing?.subscription_current_period_end ? `Unlimited alerts with daily checks, free until ${formatDateCT(billing.subscription_current_period_end)}. No card on file, and nothing renews on its own.` : isPro && billing?.subscription_current_period_end ? `Renews ${formatDateCT(billing.subscription_current_period_end)}.` : isPro ? 'Unlimited alerts, with daily, weekly, or monthly fare checks.' : 'Unlimited alerts, with daily, weekly, or monthly fare checks, for $19.99/year.'}</p></div>
           <BillingButton active={isPro} />
         </div>
       </section>

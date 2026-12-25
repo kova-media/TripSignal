@@ -43,7 +43,9 @@ export default async function AdminUserBillingPage({ params }: { params: Promise
     // 'inactive' until the Stripe webhook arrives, so that combination is a
     // pending webhook, not a mismatch.
     const pendingWebhook = user.plan === 'pro' && user.subscription_status === 'inactive';
-    const stateMatches = user.subscription_status === 'lifetime'
+    const stateMatches = user.subscription_status === 'christmas_2026'
+      ? user.plan === 'pro' && !user.stripe_subscription_id && Boolean(user.subscription_current_period_end)
+      : user.subscription_status === 'lifetime'
       ? user.plan === 'pro' && !user.stripe_subscription_id && !user.subscription_current_period_end
       : (user.plan === 'pro' && ['active', 'trialing'].includes(user.subscription_status)) || (user.plan === 'free' && !['active', 'trialing'].includes(user.subscription_status));
     const periodEnded = user.subscription_current_period_end ? new Date(user.subscription_current_period_end).getTime() < Date.now() : false;

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { getDb, ensureSchema } from '@/lib/db';
+import { isProAccount } from '@/lib/entitlements';
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -8,16 +9,15 @@ export async function GET() {
   try {
     await ensureSchema();
     const sql = getDb();
-    const result = await sql.query<{ subscription_status: string | null; search_credits: number; plan: string | null }>(
-      'select subscription_status, plan, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1',
+    const result = await sql.query<{ subscription_status: string | null; subscription_current_period_end: string | null; search_credits: number; plan: string | null }>(
+      'select subscription_status, subscription_current_period_end, plan, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1',
       [user.id],
     );
-    const status = result.rows[0]?.subscription_status;
     return NextResponse.json({
       authenticated: true,
       email: user.email,
-      isPro: (result.rows[0]?.plan != null && result.rows[0].plan !== 'free') || status === 'active' || status === 'trialing' || status === 'lifetime',
-      subscriptionActive: status === 'active' || status === 'trialing' || status === 'lifetime',
+      isPro: isProAccount(result.rows[0]),
+      subscriptionActive: isProAccount(result.rows[0]),
       searchCredits: Number(result.rows[0]?.search_credits ?? 0),
     });
   } catch (error) {

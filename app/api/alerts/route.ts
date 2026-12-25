@@ -124,8 +124,7 @@ export async function POST(request: Request) {
     try {
       await client.query('BEGIN');
       await client.query('select pg_advisory_xact_lock(hashtextextended($1, 0))', [userId]);
-      const accountResult = await client.query<{ plan: string; subscription_status: string; bonus_watches: number; search_credits: number }>('select plan, subscription_status, coalesce(bonus_watches, 0) as bonus_watches, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1', [userId]);
-      const plan = accountResult.rows[0]?.plan ?? 'free';
+      const accountResult = await client.query<{ plan: string; subscription_status: string; subscription_current_period_end: string | null; bonus_watches: number; search_credits: number }>('select plan, subscription_status, subscription_current_period_end, coalesce(bonus_watches, 0) as bonus_watches, coalesce(search_credits, 0) as search_credits from users where id = $1 limit 1', [userId]);
       const monthlyLimit = 1 + Number(accountResult.rows[0]?.bonus_watches ?? 0);
       // Daily checks are Pro-only, enforced here and not just in the
       // form: a tampered payload gets rejected, before any monthly
@@ -137,7 +136,7 @@ export async function POST(request: Request) {
         await client.query('ROLLBACK');
         return NextResponse.json({ error: DAILY_PRO_ERROR, code: 'DAILY_PRO_ONLY' }, { status: 403 });
       }
-      if (plan !== 'pro') {
+      if (!isProAccount(accountResult.rows[0])) {
         // Counts ALL alerts created this month, including soft-deleted ones —
         // deleting must not reset the free cap.
         const alertCountResult = await client.query<{ count: string }>(`select count(*)::text as count from alerts where user_id = $1 and created_at >= date_trunc('month', now())`, [userId]);

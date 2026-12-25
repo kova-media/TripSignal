@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     const db = getDb();
     // Cadence is by plan (free weekly, Pro daily) and enforced in the
     // worker; it's read here only so the confirmation says the truth.
-    const account = await db.query<{ plan: string; subscription_status: string }>('select plan, subscription_status from users where id = $1 limit 1', [userId]);
+    const account = await db.query<{ plan: string; subscription_status: string; subscription_current_period_end: string | null }>('select plan, subscription_status, subscription_current_period_end from users where id = $1 limit 1', [userId]);
     const checkFrequency = isProAccount(account.rows[0]) ? 'daily' : 'weekly';
     const inserted = await db.query<{ id: string }>(
       isAnonymous

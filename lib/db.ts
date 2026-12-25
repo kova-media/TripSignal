@@ -118,6 +118,31 @@ export async function ensureSchema() {
       create index if not exists alerts_user_idx on alerts (user_id, created_at desc);
       create index if not exists alerts_due_idx on alerts (active, last_checked_at, frequency);
 
+      -- Christmas offer (Dec 25, 2026): accounts created Dec 25-31,
+      -- 2026 Central (Dec 25 06:00 UTC to Jan 1 06:00 UTC) get Pro
+      -- free for a year from signup, no card. This backfills signups
+      -- from earlier on Dec 25, before the grant deployed, and any
+      -- path that created the row without granting. Paid and
+      -- lifetime accounts are excluded by the status check.
+      update users
+      set plan = 'pro', subscription_status = 'christmas_2026',
+          subscription_current_period_end = created_at + interval '1 year'
+      where plan = 'free'
+        and subscription_status = 'inactive'
+        and stripe_subscription_id is null
+        and created_at >= timestamptz '2026-12-25 06:00:00+00'
+        and created_at < timestamptz '2027-01-01 06:00:00+00';
+
+      -- The free year ends. Flip expired Christmas grants back to
+      -- free; the daily-watch downgrade below then moves their
+      -- Daily watches to Weekly in the same run. Period end stays
+      -- set, so the lifetime repair above never touches them.
+      update users
+      set plan = 'free', subscription_status = 'canceled'
+      where subscription_status = 'christmas_2026'
+        and subscription_current_period_end is not null
+        and subscription_current_period_end <= now();
+
       -- Daily fare-watch checks are Pro-only (Dec 17, 2026). Watches
       -- already set to Daily on a free (or ownerless) account move to
       -- Weekly, column and criteria both, so the account page never

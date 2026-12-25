@@ -4,6 +4,7 @@ import { FormEvent, useState } from 'react';
 import Brand from '@/components/brand';
 import AuthBack from '@/components/auth-back';
 import SiteFooter from '@/components/site-footer';
+import { isChristmasProWindow } from '@/lib/entitlements';
 
 export default function SignUpPage() {
   const [name, setName] = useState('');
@@ -46,6 +47,9 @@ export default function SignUpPage() {
               <p className="eyebrow">New to TripSignal</p>
               <h1>Create your account.</h1>
               <p>Enter your name and email. We’ll send you a secure link to verify your address and finish setting up your account.</p>
+              {isChristmasProWindow() && (
+                <p><strong>Christmas offer:</strong> sign up by December 31, 2026 and Pro is free for your first year. No card, and nothing renews on its own.</p>
+              )}
               <form onSubmit={submit} className="auth-form">
                 <label><span>Full name</span><input type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" autoComplete="name" minLength={2} maxLength={100} required /></label>
                 <label><span>Email address</span><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" required /></label>

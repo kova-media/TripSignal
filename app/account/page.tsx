@@ -50,8 +50,10 @@ export default async function AccountPage({ searchParams }: { searchParams?: Pro
   // the list shows valid watches (paused ones included), the counts use
   // the shared active-watch definition.
   const watches = result.rows.filter(isValidWatch);
-  const planResult = await db.query<{ plan: string }>('select plan from users where id = $1 limit 1', [user.id]);
+  const planResult = await db.query<{ plan: string; subscription_status: string; subscription_current_period_end: string | null }>('select plan, subscription_status, subscription_current_period_end from users where id = $1 limit 1', [user.id]);
   const plan = planResult.rows[0]?.plan ?? 'free';
+  const christmasPro = planResult.rows[0]?.subscription_status === 'christmas_2026';
+  const christmasProEnd = planResult.rows[0]?.subscription_current_period_end;
 
   const activeCount = watches.filter(isActiveWatch).length;
   const pausedCount = watches.length - activeCount;
@@ -124,7 +126,7 @@ export default async function AccountPage({ searchParams }: { searchParams?: Pro
             </div>
             <div className={styles.empty}>
               <h3 className={styles.emptyTitle}>{plan === 'pro' ? 'Pro is active.' : 'Upgrade to TripSignal Pro.'}</h3>
-              <p className={styles.emptyText}>{plan === 'pro' ? 'Your account has unlimited alerts with daily, weekly, or monthly checks.' : 'Get unlimited alerts with daily, weekly, or monthly checks for $19.99 per year.'}</p>
+              <p className={styles.emptyText}>{christmasPro && christmasProEnd ? `Pro is free for your first year, until ${new Date(christmasProEnd).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' })}. Unlimited alerts with daily, weekly, or monthly checks. No card on file, and nothing renews on its own.` : plan === 'pro' ? 'Your account has unlimited alerts with daily, weekly, or monthly checks.' : 'Get unlimited alerts with daily, weekly, or monthly checks for $19.99 per year.'}</p>
               {plan !== 'pro' && <BillingButton active={false} />}
             </div>
           </section>

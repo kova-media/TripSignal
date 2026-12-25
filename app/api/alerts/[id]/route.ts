@@ -68,7 +68,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (frequency === 'Daily') {
     // Daily checks are Pro-only; the edit form disables the option for
     // free accounts, and this is the backstop for a tampered payload.
-    const account = await getDb().query<{ plan: string; subscription_status: string }>('select plan, subscription_status from users where id = $1 limit 1', [user.id]);
+    const account = await getDb().query<{ plan: string; subscription_status: string; subscription_current_period_end: string | null }>('select plan, subscription_status, subscription_current_period_end from users where id = $1 limit 1', [user.id]);
     if (!isProAccount(account.rows[0])) return NextResponse.json({ error: DAILY_PRO_ERROR, code: 'DAILY_PRO_ONLY' }, { status: 403 });
   }
   if (!['economy', 'premium_economy', 'business', 'first'].includes(cabin)) return NextResponse.json({ error: 'Choose a valid cabin.' }, { status: 400 });
