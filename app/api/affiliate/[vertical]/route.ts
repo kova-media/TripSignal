@@ -34,10 +34,15 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   let signalId = rawSignalId && uuidPattern.test(rawSignalId) ? rawSignalId : undefined;
 
   const metadata = destination ? await resolveDestination(destination) : null;
+  // The search form also passes the selected airport's city/country;
+  // use them when the autocomplete lookup comes back empty, so a card
+  // that showed for that city does not redirect to a generic page.
+  const paramCity = request.nextUrl.searchParams.get('destinationCity')?.trim().slice(0, 80) || undefined;
+  const paramCountry = request.nextUrl.searchParams.get('destinationCountryCode')?.trim().toUpperCase() || undefined;
   const targetUrl = buildAffiliateUrl(vertical, {
     destination,
-    destinationCity: metadata?.city,
-    destinationCountryCode: metadata?.countryCode,
+    destinationCity: metadata?.city ?? paramCity,
+    destinationCountryCode: metadata?.countryCode ?? (paramCountry && /^[A-Z]{2}$/.test(paramCountry) ? paramCountry : undefined),
     origin,
     departureDate,
     returnDate,

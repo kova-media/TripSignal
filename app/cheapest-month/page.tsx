@@ -151,12 +151,13 @@ export default async function CheapestMonthIndexPage() {
         dangerouslySetInnerHTML={{
           __html: `
         .route-list{margin-top:8px}
-        .route-row-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink)}.route-card-body{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
+        .route-row-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink)}.route-card-body{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;min-width:0}
+        .route-card-body>span:first-child{flex:1 1 auto;min-width:0}
         .route-row-card:hover{border-color:var(--accent)}
         .route-row-card strong{font-size:17px;letter-spacing:-.02em}
         .route-row-card small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-        .route-row-prices{text-align:right;flex:none}
-        .route-row-prices small{color:var(--muted)}
+        .route-row-prices{text-align:right;flex:0 1 auto;min-width:0}
+        .route-row-prices small{color:var(--muted);overflow-wrap:break-word}
         .legal-body section{margin-bottom:32px}
         .legal-body section h2{font-size:22px;margin:0 0 4px}
       `,

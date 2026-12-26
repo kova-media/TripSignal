@@ -46,7 +46,7 @@ export default function LayoversIndexPage() {
             {guides.map((guide) => (
               <a className="route-row-card" key={guide.code} href={`/layovers/${guide.code}`} data-search={`${guide.city} ${guide.code}`}>
                 <LayoverThumb code={guide.code} />
-                <span style={{ flex: 1 }}>
+                <span className="route-row-main">
                   <strong>
                     {guide.city} ({guide.code})
                   </strong>
@@ -81,12 +81,19 @@ export default function LayoversIndexPage() {
         dangerouslySetInnerHTML={{
           __html: `
         .route-list{margin-top:8px}
-        .route-row-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 14px;text-decoration:none;color:var(--ink)}
+        .route-row-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 14px;text-decoration:none;color:var(--ink);min-width:0;overflow:hidden}
         .route-row-card:hover{border-color:var(--accent)}
         .route-row-card strong{font-size:17px;letter-spacing:-.02em}
         .route-row-card small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-        .route-row-prices{text-align:right;flex:none}
-        .route-row-prices small{color:var(--muted)}
+        .route-row-main{flex:1 1 auto;min-width:0}
+        .route-row-prices{text-align:right;flex:0 1 auto;min-width:0}
+        .route-row-prices small{color:var(--muted);overflow-wrap:break-word}
+        @media(max-width:700px){
+          .route-row-card{flex-wrap:wrap;align-items:flex-start;gap:10px 12px;padding:12px 14px}
+          .route-row-prices{flex:1 1 100%;text-align:left}
+          .route-row-prices strong{display:inline}
+          .route-row-prices small{display:inline;margin:0 0 0 6px}
+        }
       `,
         }}
       />

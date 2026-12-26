@@ -142,6 +142,13 @@ export default function TripDiscovery({ hideDestinationSearch = false, tripType 
   const [region, setRegion] = useState('Europe');
   const [destinationAirport, setDestinationAirport] = useState('');
   const [typedDestination, setTypedDestination] = useState('');
+  // City/country of the selected destination airport, for the
+  // after-flight cards: the affiliate maps key on city, and an airport
+  // outside the covered set (Paris Orly, a small guide town) still
+  // resolves when its city is mapped. Code-only metadata in
+  // lib/affiliates.ts wins over these when both exist.
+  const [destinationCity, setDestinationCity] = useState('');
+  const [destinationCountry, setDestinationCountry] = useState('');
   const [destinationSearch, setDestinationSearch] = useState('');
   const [destinationCoordinate, setDestinationCoordinate] = useState<Coordinate | undefined>();
   const [cabin, setCabin] = useState('Economy');
@@ -210,6 +217,8 @@ export default function TripDiscovery({ hideDestinationSearch = false, tripType 
         setDestinationMode('airport');
         setDestinationAirport(airport.iata_code);
         setTypedDestination(airport.iata_code);
+        setDestinationCity((airport.municipality || '').split(',')[0].replace(/\s*\(.*$/, '').trim());
+        setDestinationCountry(airport.iso_country || '');
         setDestinationSearch(`${airport.municipality || airport.name} (${airport.iata_code})`);
         setDestinationCoordinate(
           airport.latitude != null && airport.longitude != null
@@ -223,6 +232,8 @@ export default function TripDiscovery({ hideDestinationSearch = false, tripType 
       setDestinationSearch(detail.country.name);
       setDestinationAirport('');
       setTypedDestination('');
+      setDestinationCity('');
+      setDestinationCountry('');
       setDestinationCoordinate(undefined);
     };
 
@@ -292,6 +303,10 @@ export default function TripDiscovery({ hideDestinationSearch = false, tripType 
       const target = event.target as HTMLElement | null;
       if (!target || target.id !== 'airport-destination') return;
       setTypedDestination(parseAirportCode((target as HTMLInputElement).value));
+      // Typing over a selection invalidates its city/country; a fresh
+      // dropdown selection sets them again through the change event.
+      setDestinationCity('');
+      setDestinationCountry('');
     };
     document.addEventListener('input', handleInput);
     return () => document.removeEventListener('input', handleInput);
@@ -302,6 +317,8 @@ export default function TripDiscovery({ hideDestinationSearch = false, tripType 
 
   const affiliateContext: AffiliateContext = {
     ...(typedDestination ? { destination: typedDestination } : {}),
+    ...(destinationCity ? { destinationCity } : {}),
+    ...(destinationCountry ? { destinationCountryCode: destinationCountry } : {}),
     ...(origin ? { origin } : {}),
     ...(passengers ? { passengers } : {}),
     // Specific dates give a real stay: check-in on departure, check-out
@@ -336,7 +353,7 @@ export default function TripDiscovery({ hideDestinationSearch = false, tripType 
             {locateError && <small className="discovery-locate-error">{locateError}</small>}
           </div>
           <div className="discovery-field"><label>Where</label><div className="discovery-options"><button type="button" className={destinationMode === 'region' ? 'active' : ''} onClick={() => setDestinationMode('region')}>Region</button><button type="button" className={destinationMode === 'airport' ? 'active' : ''} onClick={() => setDestinationMode('airport')}>Specific airport</button></div></div>
-          {!hideDestinationSearch && (destinationMode === 'region' ? <div className="discovery-field"><label htmlFor="discovery-region">Region</label><select id="discovery-region" value={region} onChange={(event) => setRegion(event.target.value)}>{regions.map((item) => <option key={item} value={item}>{item}</option>)}</select></div> : <AirportSearch label="To" value={destinationSearch} code={destinationAirport} onSelect={(airport) => { setDestinationAirport(airport.iata_code); setDestinationSearch(`${airport.municipality || airport.name} (${airport.iata_code})`); setDestinationCoordinate(airport.latitude != null && airport.longitude != null ? [airport.longitude, airport.latitude] : undefined); }} placeholder="Search city or airport" />)}
+          {!hideDestinationSearch && (destinationMode === 'region' ? <div className="discovery-field"><label htmlFor="discovery-region">Region</label><select id="discovery-region" value={region} onChange={(event) => setRegion(event.target.value)}>{regions.map((item) => <option key={item} value={item}>{item}</option>)}</select></div> : <AirportSearch label="To" value={destinationSearch} code={destinationAirport} onSelect={(airport) => { setDestinationAirport(airport.iata_code); setTypedDestination(airport.iata_code); setDestinationCity((airport.municipality || '').split(',')[0].replace(/\s*\(.*$/, '').trim()); setDestinationCountry(airport.iso_country || ''); setDestinationSearch(`${airport.municipality || airport.name} (${airport.iata_code})`); setDestinationCoordinate(airport.latitude != null && airport.longitude != null ? [airport.longitude, airport.latitude] : undefined); }} placeholder="Search city or airport" />)}
           <div className="discovery-field"><label htmlFor="discovery-budget">Target price</label><div className="input-prefix"><b>$</b><input id="discovery-budget" inputMode="numeric" placeholder="250" required aria-required="true" value={budget} onChange={(event) => setBudget(event.target.value.replace(/[^0-9]/g, ''))} /></div></div>
           <div className="discovery-field"><label>Travel window</label><DateModeToggle mode={dateMode} onModeChange={(mode) => { setDateMode(mode); setDateError(''); }} dateRange={dateRange} onDateRangeChange={setDateRange} departure={specificDate} onDepartureChange={(value) => { setSpecificDate(value); setDateError(''); }} returnDate={returnDate} onReturnDateChange={(value) => { setReturnDate(value); setDateError(''); }} tripType={tripType} idPrefix="discovery" />{dateError && <small role="alert" style={{ color: '#d88a8a', fontSize: 13 }}>{dateError}</small>}</div>
           <details className="discovery-advanced">
